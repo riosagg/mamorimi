@@ -145,16 +145,16 @@ ZIPを新しいフォルダに展開し、隠しファイルも含めて内容�
 
 ## OSSサイトに載せる紹介文とリンク
 
-OSSの総合紹介サイト用に `toolu.co.uk` を取得済みです。mamorimi専用のCloudflare Pagesプロジェクトには、公開先の候補として `mamorimi.toolu.co.uk` を想定しています。一括ZIPにはドメイン名を固定していません。
+OSSの総合紹介サイトは `tooluu.co.uk` です。mamorimiのガイドと書き込みページは専用のCloudflare Pagesプロジェクトで `mamorimi.tooluu.co.uk` に配置する予定です。一括ZIPにはドメイン名を固定していません。
 
-公開先を確定し、HTTPSで各ページの表示を確認してから、下の紹介文のリンクを実際のURLに置き換えます。
+HTTPSで各ページの表示を確認してから、下の紹介文のリンクを実際のURLに置き換えます。
 
-| 置き換える箇所 | 一括ZIPを使う場合のURL案 |
+| 置き換える箇所 | 一括ZIPを使う場合の公開予定URL |
 | --- | --- |
-| `INSTALLER_URL` | `https://mamorimi.toolu.co.uk/writer/` |
-| `GUIDE_URL` | `https://mamorimi.toolu.co.uk/guide/` |
-| `DATA_URL` | `https://mamorimi.toolu.co.uk/data/` |
-| `LICENSES_URL` | `https://mamorimi.toolu.co.uk/writer/licenses` |
+| `INSTALLER_URL` | `https://mamorimi.tooluu.co.uk/writer/` |
+| `GUIDE_URL` | `https://mamorimi.tooluu.co.uk/guide/` |
+| `DATA_URL` | `https://mamorimi.tooluu.co.uk/data/` |
+| `LICENSES_URL` | `https://mamorimi.tooluu.co.uk/writer/licenses` |
 
 ```markdown
 ## mamorimi
