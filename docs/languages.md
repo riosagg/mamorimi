@@ -15,9 +15,9 @@ QRカードは `python3 tools/qr-label.py --port PORT --setup --lang ja` で作�
 
 ## English
 
-Follow the complete setup and Telegram walkthrough in the [English user guide](../user-guide/en.html).
+Follow the complete setup and Telegram walkthrough in the [English user guide](https://mamorimi.tooluu.co.uk/guide/en).
 
-Choose **English** at the top of the setup page or dashboard. Your choice is saved in your browser. During first-time setup, set a device password, test and save your home 2.4 GHz Wi-Fi, then reconnect your phone to that network and open the dashboard.
+Choose **English** at the top of the setup page or dashboard. Your choice is saved in your browser. During first-time setup, set a device password, test and save your home 2.4 GHz Wi-Fi, then reconnect your phone to that network. [Check the certificate](https://mamorimi.tooluu.co.uk/guide/en#certificate-warning) before logging in. When you see “Check OK” and the address matches, return to the browser where you copied the fingerprint and log in on the dashboard tab.
 
 To use English in Telegram, open **⚙️ Settings → Telegram**, select **English** under **Language for notifications and replies**, then choose **Save language**. Use **Send control buttons** under **Control from Telegram** to get a new set of buttons. Enter notification schedules and travel mode dates in Japan Standard Time (JST).
 

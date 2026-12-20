@@ -258,9 +258,19 @@ def distribution_markdown(text):
     return re.sub(r"\]\((?:\.\./){1,2}([^)]+)\)", target, text)
 
 
-def writer_source():
+def writer_source(distribution_url=None):
     files = load_source(INSTALLER / "site", INSTALLER_SOURCE)
     files["README.md"] = distribution_markdown(files["README.md"].decode()).encode()
+    if distribution_url is not None:
+        # The template already links to the public releases, including in local previews.
+        page, count = re.subn(
+            r'(<a\b[^<>]*\bid="distribution-link"[^<>]*\bhref=")[^"]*"',
+            lambda match: match[1] + html.escape(distribution_url, quote=True) + '"',
+            files["index.html"].decode("utf-8"),
+        )
+        if count != 1:
+            raise ValueError("Expected exactly one GitHub distribution link.")
+        files["index.html"] = page.encode("utf-8")
     return files
 
 
@@ -632,7 +642,7 @@ def main():
         version = args.local_update or release["usbVersion"]
         sources = release_source(bool(args.local_update))
         tag = build_firmware(writing, sources, version, args.signing_key)
-        writing.update(writer_source())
+        writing.update(writer_source(args.distribution_url))
         if not args.local_update:
             for name in ("index.html", "assets/ui.js"):
                 writing[name] = usb_only_page(writing[name])
@@ -641,7 +651,6 @@ def main():
         writing[DOCS_LICENSE] = guide["LICENSE"]
         guide["LICENSE-CODE"] = writing["LICENSE"]
         link_installer_and_guide(writing, guide, args.installer_url, args.guide_url)
-        add_link(writing, "distribution-link", args.distribution_url)
         writing[SOURCE_ARCHIVE] = corresponding_source(writing, sources)
 
         files = release_archives(writing, guide, tag, cloudflare_pages=args.cloudflare_pages)

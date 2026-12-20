@@ -226,6 +226,35 @@ class ReleaseNavigationTest(unittest.TestCase):
                 self.assertEqual(links[link]["href"], f"../writer/?lang={lang}#{section}")
             self.assertEqual(links["release-licenses-link"]["href"], "../writer/licenses.html")
 
+    def test_readers_can_open_the_published_pages(self):
+        origin = "https://mamorimi.tooluu.co.uk"
+        pages = {"/guide/": self.guides["index.html"], "/guide/en": self.guides["en.html"],
+                 "/data/": self.guides["data.html"], "/writer/": self.writer,
+                 "/writer/licenses": Links((builder["INSTALLER"] / "site/licenses.html").read_bytes())}
+        for path in ("README.md", "docs/releases/v0.1.md", "docs/languages.md"):
+            text = (builder["ROOT"] / path).read_text(encoding="utf-8")
+            links = re.findall(r"\]\(([^)]+)\)", text)
+            with self.subTest(path=path):
+                self.assertFalse(any("user-guide/" in link and ".html" in link for link in links))
+                if path != "docs/languages.md":
+                    for route in pages:
+                        self.assertIn(origin + route, links)
+                for link in links:
+                    if link.startswith(origin + "/"):
+                        url = urlsplit(link)
+                        self.assertIn(url.path, pages)
+                        if url.fragment:
+                            self.assertIn(url.fragment, pages[url.path].ids)
+
+    def test_distribution_link(self):
+        link = self.writer.by_id["distribution-link"]
+        self.assertEqual(link["href"], "https://github.com/riosagg/mamorimi/releases")
+        self.assertEqual(link["target"], "_blank")
+        self.assertIn("noopener", link["rel"].split())
+        override = "https://downloads.example/releases?edition=usb&lang=en"
+        page = builder["writer_source"](override)["index.html"]
+        self.assertEqual(Links(page).by_id["distribution-link"]["href"], override)
+
     def test_placement_and_data_navigation(self):
         link = self.writer.by_id["data-link"]
         self.assertEqual(link["href"], "../guide/data.html")

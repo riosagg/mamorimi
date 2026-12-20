@@ -1,39 +1,43 @@
 # mamorimi
 
-[English](docs/languages.md#english) · [简体中文](docs/languages.md#简体中文) · [Español](docs/languages.md#español) · [画面の言語設定](docs/languages.md#日本語)
+**ESP32を使ったWi-Fi見守りセンサー**
 
-mamorimiは、カメラやマイクを使わずに、離れて暮らす家族を見守るための無償ソフトです。Wi-Fiの電波の変化から、室内の動きの目安をスマホで確認できます。
+mamorimiは、カメラやマイクを使わずに、離れて暮らす家族を見守るための無償ソフトです。お手持ちのESP32（マイコン）を家庭のWi-Fiにつなぐと、電波の変化から室内の動きの目安をスマホで確認できます。
 
-通知を受け取るには、ESP32（マイコン）を家庭のWi-Fiにつなぎ、Telegramの通知先を登録します。「[朝、最初に横切ったときだけ知らせる](user-guide/index.html#activity-alert)」「[24時間反応がなければ知らせる](user-guide/index.html#inactivity-alert)」など、暮らしに合わせて通知を設定できます。
+[セットアップガイド](https://mamorimi.tooluu.co.uk/guide/) · [PCでUSB書き込み](https://mamorimi.tooluu.co.uk/writer/) · [設置例と検証データ](https://mamorimi.tooluu.co.uk/data/) · [English guide](https://mamorimi.tooluu.co.uk/guide/en)
 
-Wi-FiルーターとESP32を結ぶ線の近くを通ると、動きに反応しやすくなります。「横切り」や「動き」の感度は、設置場所に合わせて個別に調整できます。
+**v0.1 試験公開版 · USB版 `usb-20261220-01`**　[リリースノートと機種別の確認状況](docs/releases/v0.1.md) · [ライセンスと対応ソース](https://mamorimi.tooluu.co.uk/writer/licenses)
 
-今回の検証では、厚さ約3cmの木製の引き戸を挟んでルーターとESP32を設置しました。引き戸を閉めたままでも、リビングでの動きに反応しました。
+## どんなことができる？
 
-[設置例と検証データを見る](user-guide/data.html)
+- 朝、ルーターと本体の間を[最初に横切ったときだけ通知を受け取る](https://mamorimi.tooluu.co.uk/guide/#activity-alert)
+- [24時間反応がなければ通知を受け取る](https://mamorimi.tooluu.co.uk/guide/#inactivity-alert)
+- [Telegram](https://mamorimi.tooluu.co.uk/guide/#telegram)で最近の反応を確認する
+- [かんたん設置チェック](https://mamorimi.tooluu.co.uk/guide/#placement-check)で、部屋に合わせて検知感度を調整する
 
-**v0.1 試験公開版 · USB版 `usb-20261220-01`**　[リリースノートと機種別の確認状況](docs/releases/v0.1.md)
+Wi-FiルーターとESP32を結ぶ線の近くを通ると、動きに反応しやすくなります。[検証した部屋](https://mamorimi.tooluu.co.uk/data/)では、間にある厚さ約3cmの木製の引き戸を閉めたままでも、リビングでの動きに反応しました。
 
 ## 使い始める
-
-パソコンで本体にmamorimiを書き込み、スマホで計測を始めます。通知を受け取りたい場合は、計測を確認してからTelegramを設定します。
 
 ESP32-C3またはESP32-S3の対応基板（フラッシュメモリ4 MiB以上）、データ通信対応のUSBケーブル、ChromeかEdgeを使えるPC、スマホを用意します。Telegram通知を使う場合は、インターネットにつながる家庭の2.4 GHz Wi-Fiを用意します。
 
 初めて使う方には **ESP32-C3** をおすすめします。実機で設定を残した更新、Wi-Fiの再接続、計測の再開、Telegramの中断通知を確認しました。**ESP32-S3は試験対応**です。この版ではビルドと模擬試験まで確認しています。[機種別の試験記録](docs/development-status.md#v01-試験公開に向けた確認)
 
-ルーターが対応していれば、**家庭内の機器と分離できるゲストWi-Fi**をおすすめします。ダッシュボードを開くときは、スマホも本体と同じゲストWi-Fiにつなぎます。[ゲストWi-Fiの設定と確認](user-guide/index.html#guest-wifi)
+ルーターが対応していれば、**家庭内の機器と分離できるゲストWi-Fi**をおすすめします。ダッシュボードを開くときは、スマホも本体と同じゲストWi-Fiにつなぎます。[ゲストWi-Fiの設定と確認](https://mamorimi.tooluu.co.uk/guide/#guest-wifi)
 
-1. PCの書き込みページで手元の基板を選び、USBで書き込みます。
-2. QR①でスマホをESP32の設定用Wi-Fiにつなぎ、「家庭のWi-Fi（通常）」を選びます。[スマホのボタン①〜④](user-guide/index.html#wifi)を順に押します。アドレスのコピー後も、④「Wi-Fi設定を保存」が終わるまでスマホのWi-Fiはそのままです。
-3. 保存後、スマホをESP32に登録したルーターのWi-Fiに戻し、PCの書き込みページの[手順4でアドレスと証明書を確認](user-guide/index.html#certificate-warning)します。「確認OK」が出たブラウザーでログインし、[置き場所での反応を確認](user-guide/index.html#measure)します。必要に応じて[かんたん設置チェック](user-guide/index.html#placement-check)で感度を調べます。
-4. Telegramを使う場合はテスト通知を受け取り、ダッシュボードで受信を確認して登録します。自動通知は初期設定でオフです。[受け取りたい通知を選んで保存](user-guide/index.html#notification-rules)します。
+1. PCで[書き込みページ](https://mamorimi.tooluu.co.uk/writer/)を開き、手元の基板を選んでUSBで書き込みます。ログインが終わるまで、このページは開いたままにします。
+2. QR①でスマホをESP32の設定用Wi-Fiにつなぎ、「家庭のWi-Fi（通常）」を選びます。[スマホのボタン①〜④](https://mamorimi.tooluu.co.uk/guide/#wifi)を順に押します。アドレスのコピー後も、④「Wi-Fi設定を保存」が終わるまでスマホのWi-Fiはそのままです。
+3. 保存後、スマホを本体と同じルーターのWi-Fiに戻し、PCの書き込みページの[手順4から証明書を確認](https://mamorimi.tooluu.co.uk/guide/#certificate-warning)します。
+4. 「確認OK」が出てアドレスも一致したら、**証明書の番号をコピーしたブラウザー**に戻ります。本体のアドレスを開いたタブでログインし、[置き場所での反応を確認](https://mamorimi.tooluu.co.uk/guide/#measure)します。
+5. Telegramを使う場合はテスト通知を受け取り、ダッシュボードで受信を確認して登録します。自動通知は初期設定でオフです。[受け取りたい通知を選んで保存](https://mamorimi.tooluu.co.uk/guide/#notification-rules)します。
 
 > **試験公開版について**　実際の動きと反応が合わないことや、通知が届かないことがあります。安否確認や緊急連絡には別の手段も用意してください。
 
-「反応がなかったら」では、Wi-Fiの切断や計測の途切れを無反応の時間に加えません。復帰確認を含めて5分以内なら続きから、5分を超えるとゼロから数え直します。電源を切った場合もゼロに戻ります。[無反応の通知](user-guide/index.html#inactivity-alert)・[中断のお知らせが届いたら](user-guide/index.html#measurement-interrupted)
+「反応がなかったら」では、Wi-Fiの切断や計測の途切れを無反応の時間に加えません。復帰確認を含めて5分以内なら続きから、5分を超えるとゼロから数え直します。電源を切った場合もゼロに戻ります。[無反応の通知](https://mamorimi.tooluu.co.uk/guide/#inactivity-alert)・[中断のお知らせが届いたら](https://mamorimi.tooluu.co.uk/guide/#measurement-interrupted)
 
-本体の更新は、設置先でPCとUSBケーブルを使って行います。再起動でログは消えるので、必要なCSVは更新前に保存してください。[USB更新の手順](user-guide/index.html#firmware-update) · [日本語の利用者ガイド](user-guide/index.html) · [English user guide](user-guide/en.html)
+本体の更新は、設置先でPCとUSBケーブルを使って行います。再起動でログは消えるので、必要なCSVは更新前に保存してください。[USB更新の手順](https://mamorimi.tooluu.co.uk/guide/#firmware-update)
+
+[画面の言語設定](docs/languages.md#日本語) · [English](docs/languages.md#english) · [简体中文](docs/languages.md#简体中文) · [Español](docs/languages.md#español)
 
 ## 免責事項
 
