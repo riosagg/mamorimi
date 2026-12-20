@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title data-i18n="title">mamorimiでみまもる</title>
+  <link rel="icon" type="image/svg+xml" href="brand/mamorimi-favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/mamorimi-touch.png">
+  <link rel="stylesheet" href="assets/site.css?v=12">
+  <script type="module" src="assets/ui.js?v=19"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><img src="brand/mamorimi-logo.svg" width="438" height="80" alt="mamorimi"></a>
+      <div class="languages" role="group" aria-label="言語 / Language">
+        <button type="button" data-language="ja" lang="ja" aria-pressed="true">日本語</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <h1 id="intro-title"><span data-i18n="titleLead">mamorimiで</span><br><span data-i18n="titleEnd">みまもる</span></h1>
+        <p data-i18n="intro">初めての書き込みも、本体の更新も、パソコンとUSBケーブルで行います。</p>
+        <div class="actions">
+          <a class="button primary" href="#install" data-i18n="begin">初めて書き込む</a>
+          <a class="button quiet" href="#usb-update" data-i18n="usbUpdate">本体を更新する</a>
+          <!-- local-update -->
+          <a class="button quiet" id="update-downloads-link" href="#updates" data-i18n="updateDownloads" hidden>スマホ用の更新ファイル</a>
+          <!-- /local-update -->
+        </div>
+        <a href="#dashboard-address" data-i18n="findAddress">設定済みの本体のアドレスを確認</a>
+      </div>
+      <div class="hero-art">
+        <figure class="network-figure">
+          <figcaption>
+            <strong><span class="network-caption-icon house-icon" aria-hidden="true"></span><span data-i18n="home">家庭のWi-Fi（通常）</span></strong>
+            <span data-i18n="diagramRemoteUse">外出先で通知・状態確認</span>
+          </figcaption>
+          <div class="network-diagram home-network" role="img" aria-label="1台以上のESP32が2.4 GHz Wi-Fiで家庭用ルーターにつながります。外出先のスマホで、ネット回線を通してTelegramの通知や状態を確認できます。" data-i18n-label="diagramHome">
+            <span class="network-zone home-zone" data-i18n="diagramHomeZone">自宅</span>
+            <span class="network-zone away-zone" data-i18n="diagramAwayZone">外出先</span>
+            <div class="network-node home-board">
+              <span class="network-picture"><span class="network-board board-stack"><i></i></span></span>
+              <strong>ESP32</strong><small data-i18n="diagramOneOrMore">1台から</small>
+            </div>
+            <span class="network-wire home-wire">2.4 GHz</span>
+            <div class="network-node home-router">
+              <span class="network-picture"><span class="network-router"><i></i><b></b></span></span>
+              <strong data-i18n="diagramRouter">ルーター</strong>
+            </div>
+            <div class="internet-hop">
+              <span class="internet-path" aria-hidden="true"><span class="network-globe"></span></span>
+              <span data-i18n="diagramInternet">ネット回線</span>
+            </div>
+            <div class="network-node home-phone">
+              <span class="network-picture"><span class="network-phone notification-phone"><span class="phone-message"></span><span class="phone-message"></span></span></span>
+              <strong data-i18n="diagramPhone">スマホ</strong><small>Telegram</small>
+            </div>
+          </div>
+          <p class="network-local"><span class="dashboard-icon" aria-hidden="true"></span><span data-i18n="diagramAtHome">ダッシュボードは自宅のWi-Fiで開く</span></p>
+        </figure>
+        <figure class="network-figure">
+          <figcaption>
+            <strong><span class="network-caption-icon direct-icon" aria-hidden="true"></span><span data-i18n="direct">スマホと直結（実験用）</span></strong>
+            <span data-i18n="diagramWithoutRouter">ルーター不要・ESP32は1〜2台</span>
+          </figcaption>
+          <div class="network-diagram" role="img" aria-label="スマホをESP32が出すWi-Fiにつなぎます。同じWi-FiにESP32をもう1台追加できます。" data-i18n-label="diagramDirect">
+            <div class="network-node optional-node">
+              <span class="network-picture"><span class="network-board"><i></i></span></span>
+              <strong>ESP32</strong><small data-i18n="diagramOptional">追加の1台</small>
+            </div>
+            <span class="network-wire optional-wire">Wi-Fi</span>
+            <div class="network-node">
+              <span class="network-picture"><span class="network-board"><i></i></span></span>
+              <strong>ESP32</strong><small data-i18n="diagramHost">Wi-Fiを出す</small>
+            </div>
+            <span class="network-wire">Wi-Fi</span>
+            <div class="network-node">
+              <span class="network-picture"><span class="network-phone"><i></i><i></i><i></i><i></i><i></i></span></span>
+              <strong data-i18n="diagramPhone">スマホ</strong><small data-i18n="diagramLiveView">計測画面</small>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project" aria-labelledby="project-title">
+      <div class="project-copy">
+        <h2 id="project-title" data-i18n="projectTitle">mamorimi について</h2>
+        <p data-i18n="projectAbout">mamorimiは、カメラやマイクを使わずに、離れて暮らす家族を見守るための無償ソフトです。Wi-Fiの電波の変化から室内の動きの目安をスマホで確認でき、Telegramで通知を受け取れます。</p>
+      </div>
+      <div class="project-resources">
+        <a class="project-resource" id="data-link" target="_blank" rel="noopener noreferrer">
+          <strong data-i18n="projectData">設置例と検証データ</strong><span class="project-pending" data-i18n="projectPending">準備中</span>
+        </a>
+        <a class="project-resource" id="distribution-link">
+          <strong data-i18n="projectDistribution">GitHub 配布ページ</strong><span class="project-pending" data-i18n="projectPending">準備中</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="steps" aria-label="セットアップ手順" data-i18n-label="stepsLabel">
+      <a href="#install"><span>1</span><span data-i18n="write">USB書き込み</span></a>
+      <a href="#setup"><span>2</span><span data-i18n="scan">QRを読み取る</span></a>
+      <a href="#connect"><span>3</span><span data-i18n="connect">接続方法を選ぶ</span></a>
+      <a href="#certificate-check"><span>4</span><span data-i18n="tlsHelp">確認してログイン</span></a>
+    </nav>
+
+    <section class="step" id="install" aria-labelledby="install-title">
+      <div class="section-intro" id="usb-update" tabindex="-1">
+        <span class="step-number" aria-hidden="true">1</span>
+        <h2 id="install-title" data-i18n="write">USB書き込み</h2>
+        <p data-i18n="writeIntro">ESP32をデータ通信対応のUSBケーブルでパソコンにつなぎます。</p>
+        <p class="muted" data-i18n="browserInfo">パソコンの Chrome または Edge を使用。</p>
+        <p class="first-install" data-i18n="factoryGuide">新品のESP32にも、出荷時のソフトが入っていることがあります。</p>
+        <div class="usb-update">
+          <h3 data-i18n="usbUpdateHeading">お使いの本体を更新するには</h3>
+          <p id="usb-version" hidden><span data-i18n="usbVersion">書き込む版</span> <code id="usb-version-value"></code></p>
+          <p data-i18n="usbUpdateHow">機種を選び、「USBを選んで書き込む」を押します。更新中は計測と通知が止まります。</p>
+          <p data-i18n="usbUpdateKeep">保存した設定を引き継げる本体だけを更新します。初期設定は不要です。</p>
+          <p><a href="#install" data-i18n="backToInstall">初めて書き込む場合はこちら</a></p>
+        </div>
+      </div>
+      <div class="card install-card">
+        <fieldset id="boards">
+          <legend data-i18n="chooseBoard">機種を選ぶ</legend>
+          <div class="board-options">
+            <label class="board-option">
+              <input type="radio" name="board" value="esp32c3" checked>
+              <span class="mini-board" aria-hidden="true"></span>
+              <span><strong>ESP32-C3</strong><small data-i18n="c3Option">USB Serial/JTAG</small></span>
+            </label>
+            <label class="board-option">
+              <input type="radio" name="board" value="esp32s3">
+              <span class="mini-board" aria-hidden="true"></span>
+              <span><strong>ESP32-S3</strong><small data-i18n="s3Option">USB-UART</small></span>
+            </label>
+          </div>
+        </fieldset>
+        <p id="board-hint" class="board-hint" data-i18n="c3Hint">本体の USB Serial/JTAG 端子を使います。</p>
+        <p id="port-guide" data-i18n="portGuide">ボタンを押すと、ブラウザーにUSB機器の一覧が開きます。「USB JTAG/serial debug unit」や「USB Single Serial」など、つないだ基板の行を選び、「接続」を押してください。QRやIPを読み取るときも、一覧が出たら同じ基板を選びます。</p>
+        <div class="actions">
+          <button class="button primary" id="install-button" aria-describedby="port-guide" type="button" data-i18n="selectPort">USBを選んで書き込む</button>
+          <button class="button quiet" id="already-button" aria-describedby="port-guide" type="button" data-i18n="alreadyInstalled">書き込み済みの本体を読む</button>
+        </div>
+        <p class="muted install-guide" id="install-guide" data-i18n="installGuide">書き込み後もUSBはつないだままにしてください。初回は、Wi-Fi設定を守る鍵を基板に保存するか確認します。手順2のQR①をスマホで読み取り、手順4までこのページを開いておきます。</p>
+        <p class="muted install-guide update-guide" data-i18n="usbFinish">更新完了の表示が出るまで、USBケーブルを抜かずにお待ちください。再起動後、いつものダッシュボードで計測を確認します。</p>
+        <a class="update-guide" href="#dashboard-address" data-i18n="findAddress">設定済みの本体のアドレスを確認</a>
+        <div id="installation-feedback" class="feedback" hidden>
+          <progress id="flash-meter" max="100" data-i18n-label="progress" aria-label="書き込みの進行状況" hidden></progress>
+          <p id="install-status" role="status" aria-atomic="true"></p>
+          <a href="#certificate-check" id="resume-check" data-i18n="toCheck" hidden>手順4へ　ログインの準備 ↓</a>
+        </div>
+        <noscript><p lang="ja">USB書き込みとQR表示にはJavaScriptが必要です。 <span lang="en">Enable JavaScript to flash and show QR codes.</span></p></noscript>
+        <details class="small-detail">
+          <summary data-i18n="usbHelp">USBを選べないとき</summary>
+          <p data-i18n="usbHelpText">どの行が基板か分からないときは、書き込みを始める前にUSBケーブルを抜き差しし、一覧に現れる行を選んでください。何も表示されないときはケーブルと端子を確認し、シリアルモニターを開いていれば閉じてください。</p>
+          <p data-i18n="bootHelpText">書き込みモードに入らないときは、BOOTを押しながらEN／RESETを一度押し、BOOTを離してやり直します。</p>
+        </details>
+      </div>
+    </section>
+
+    <dialog id="factory-dialog" aria-labelledby="factory-title" aria-describedby="factory-impact factory-reuse">
+      <form method="dialog">
+        <h2 id="factory-title" data-i18n="factoryTitle">mamorimiに入れ替えますか？</h2>
+        <p id="factory-impact"></p>
+        <p id="factory-reuse" data-i18n="factoryReuse">あとからUSBで別のソフトも書き込めます。</p>
+        <details id="factory-details" class="small-detail">
+          <summary data-i18n="factoryDetails">詳しく見る</summary>
+          <p id="factory-size" hidden></p>
+          <p data-i18n="factoryKey">Wi-Fi設定を守る暗号鍵は、書き込み後に別途確認します。一度保存した鍵は消去・交換できません。</p>
+        </details>
+        <div class="actions">
+          <button class="button quiet" type="submit" value="cancel" autofocus data-i18n="factoryCancel">書き込まずに中止</button>
+          <button class="button primary" type="submit" value="replace" id="factory-accept"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <section class="step" id="setup" aria-labelledby="setup-title">
+      <div class="section-intro">
+        <span class="step-number" aria-hidden="true">2</span>
+        <h2 id="setup-title" tabindex="-1" data-i18n="scan">QRを読み取る</h2>
+        <p data-i18n="scanIntro">スマホのWi-Fi設定でQR①を読み、ESP32の設定用Wi-Fi（mamorimi-…）につなぎます。「インターネットなし」と出ても接続を続けます。</p>
+        <a class="setup-guide-link" id="setup-guide-link" target="_blank" rel="noopener noreferrer" data-i18n="setupGuide">スマホの設定ガイドを開く</a>
+        <p id="device-id" data-board-result class="device-id" hidden><span data-i18n="deviceId">本体ID</span> <code id="device-id-value"></code></p>
+      </div>
+      <div>
+        <div class="setup-cards">
+          <article class="card qr-card">
+            <h3 data-i18n="setupWifi">QR① ESP32の設定用Wi-Fi</h3>
+            <div class="qr-slot" id="setup-wifi" data-board-result>
+              <canvas hidden role="img" data-i18n-label="setupWifiQr" aria-label="本体専用の設定用Wi-Fi QR"></canvas>
+              <div class="qr-empty"><span class="scan-icon" aria-hidden="true"></span><span data-i18n="afterFlash">本体の準備ができると表示</span></div>
+            </div>
+            <p class="qr-caption" id="setup-ssid" data-board-result hidden></p>
+            <p class="muted qr-caption" data-i18n="setupJoin">「Wi-Fiに接続」を選ぶ。Androidで「Wi-Fiネットワークにログイン」と出たらタップ</p>
+          </article>
+          <details class="card qr-card setup-backup" id="setup-backup">
+            <summary data-i18n="setupOpen">設定画面が開かないときだけ使う予備のQR②</summary>
+            <p class="muted qr-caption" data-i18n="setupLocal">AndroidではWi-Fi設定から本体を選び、「ログイン」を押します。それでも開かないときは、本体Wi-Fiにつないだまま②を読み取ってください。</p>
+            <div class="qr-slot" id="setup-url">
+              <canvas hidden role="img" data-i18n-label="setupUrlQr" aria-label="初期設定ページのQR"></canvas>
+              <div class="qr-empty"><span class="scan-icon" aria-hidden="true"></span><span data-i18n="qrLoading">QRを準備中</span></div>
+            </div>
+            <a class="qr-link" href="http://192.168.4.1/" target="_blank" rel="noopener noreferrer">http://192.168.4.1/</a>
+          </details>
+        </div>
+        <a class="button quiet next-step" href="#connect" data-i18n="toConnect">設定画面が開いたら手順3へ ↓</a>
+        <p class="footnote" data-i18n="privateQr">①と直結用のWi-Fi QRは、この本体の接続情報を含みます。</p>
+        <details class="small-detail qr-help">
+          <summary data-i18n="scanHelp">QRが読めない・画面が開かないとき</summary>
+          <p data-i18n="scanHelpText">QRを1つずつカメラに映すか、②のURLを直接入力します。テザリングはオフにします。「インターネットなし」でも本体Wi-Fiへの接続を維持してください。</p>
+          <p data-i18n="setupWifiRetry">接続済みでも②が開かないときは、スマホのWi-Fi設定で「デュアルWi-Fi」や「デュアルバンドWi-Fi速度ブースト」など、2つのWi-Fiを同時に使う機能がオンなら一時的にオフにして、①の本体Wi-Fiにつなぎ直します。Androidでは「Wi-Fiネットワークにログイン」の通知をタップしてください。通知がなければ②をもう一度読み取ります。</p>
+          <p data-i18n="scanMobileHelp">それでも開けない場合は、モバイルデータ通信も一時的にオフにして試してください。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" id="connect" aria-labelledby="connect-title">
+      <div class="section-intro">
+        <span class="step-number" aria-hidden="true">3</span>
+        <h2 id="connect-title" data-i18n="connect">接続方法を選ぶ</h2>
+        <p data-i18n="connectIntro">スマホの設定画面で接続方法を選び、このページでも同じ項目を選びます。</p>
+      </div>
+      <div class="card connection-card">
+        <fieldset class="mode-picker" id="connection-picker">
+          <legend class="visually-hidden" data-i18n="connect">接続方法を選ぶ</legend>
+          <label><input type="radio" name="mode" value="home" checked aria-controls="home-panel"><span class="mode-icon" aria-hidden="true">🏠</span><span data-i18n="home">家庭のWi-Fi（通常）</span></label>
+          <label><input type="radio" name="mode" value="direct" aria-controls="direct-panel"><span class="mode-icon" aria-hidden="true">📱</span><span data-i18n="direct">スマホと直結（実験用）</span></label>
+        </fieldset>
+
+        <div class="mode-panel" id="home-panel">
+          <div class="home-guest-note">
+            <p><strong data-i18n="homeGuest">家庭内の機器と分離できるゲストWi-Fiがおすすめです</strong></p>
+            <p data-i18n="homeGuestReason">ルーターで家庭内の機器への通信を制限すると、本体に問題が起きても影響が広がりにくくなります。</p>
+            <a class="setup-guide-link" id="guest-wifi-guide-link" target="_blank" rel="noopener noreferrer" data-i18n="homeGuestGuide">ゲストWi-Fiの設定と確認</a>
+          </div>
+          <p><strong data-i18n="homeDuring">④の保存が終わるまで、スマホはESP32の設定用Wi-Fiのままです。</strong></p>
+          <ol class="short-steps home-steps">
+            <li data-i18n="homeStep1">① パスワードを保存　ダッシュボード用に12文字以上で決めます。</li>
+            <li data-i18n="homeStep2">② 接続を確認　ルーターのWi-Fi名（2.4 GHz）とパスワードを入力して押します。</li>
+            <li data-i18n="homeStep3">③ アドレスをコピー　まだ開きません。</li>
+            <li data-i18n="homeStep4">④ Wi-Fi設定を保存　同じ画面で押します。</li>
+          </ol>
+          <p data-i18n="homeAfterSave">保存後、スマホを登録したルーターのWi-Fiに戻します。設定画面が閉じても、このページの「手順4へ」を押します。</p>
+          <a href="#dashboard-address" data-i18n="findAddress">設定済みの本体のアドレスを確認</a>
+        </div>
+
+        <div class="mode-panel" id="direct-panel" hidden>
+          <ol class="short-steps">
+            <li data-i18n="directStep1">1台目でダッシュボード用のパスワードを保存し、直結用のWi-Fi名とパスワードを控えてから「Wi-Fiを開始」を押します。</li>
+            <li data-i18n="directStep2">スマホで確認する場合は、再起動後にいったんインターネットにつなぎます。直結は手順4で行います。</li>
+          </ol>
+          <details class="small-detail">
+            <summary data-i18n="directSecond">2台目を追加する場合</summary>
+            <p data-i18n="directAdd">2台目で「既存の直結Wi-Fiに本体を追加」を選びます。1台目の直結用Wi-Fiに接続し、2台目のアドレスを控えて保存します。</p>
+          </details>
+        </div>
+        <a class="button primary next-step" href="#certificate-check" data-i18n="toCheck">手順4へ　ログインの準備 ↓</a>
+      </div>
+    </section>
+
+    <section class="step" id="certificate-check" aria-labelledby="tls-title">
+      <div class="section-intro">
+        <span class="step-number" aria-hidden="true">4</span>
+        <h2 id="tls-title" data-i18n="tlsHelp">確認してログイン</h2>
+        <p data-i18n="tlsIntro">初回や証明書が変わったとき、警告が出たときに、ログインする端末で確認します。</p>
+        <a href="#connect" data-i18n="backToMode">接続方法を選び直す ↑</a>
+      </div>
+      <div class="card tls-check">
+        <div id="tls-empty">
+          <p data-i18n="tlsEmpty">USBをつないで、手順1の「書き込み済みの本体を読む」で同じ基板を選んでください。</p>
+          <a href="#already-button" data-i18n="readAgain">本体の番号を読み取る ↑</a>
+        </div>
+        <div id="tls-ready" data-board-result hidden>
+          <p class="tls-ready"><span aria-hidden="true">🔌</span> <span data-i18n="tlsReady">本体の番号はUSBから取得済みです。</span></p>
+          <fieldset class="mode-picker" id="check-picker" hidden>
+            <legend class="visually-hidden" data-i18n="checkWhere">どちらでログインしますか？</legend>
+            <label><input type="radio" name="check-on" value="phone" aria-controls="check-phone" checked><span data-i18n="checkPhone">スマホで確認</span></label>
+            <label><input type="radio" name="check-on" value="computer" aria-controls="check-computer"><span data-i18n="checkComputer">パソコンで確認</span></label>
+          </fieldset>
+          <p id="check-local" data-i18n="checkLocal" hidden>この環境では確認用QRを使えません。下の手順をパソコンで進めます。</p>
+          <div id="check-phone" class="dashboard-grid" hidden>
+            <div class="qr-slot" id="phone-qr">
+              <canvas hidden role="img" data-i18n-label="phoneQr" aria-label="スマホで本体を確認するためのQR"></canvas>
+              <div class="qr-empty" hidden></div>
+            </div>
+            <div class="dashboard-address">
+              <h3 data-i18n="scanCheck">スマホのカメラで確認用QRを読む</h3>
+              <p id="scan-home" data-i18n="scanHome">④の保存後、スマホをルーターのWi-Fiに戻してこのQRを読みます。確認画面を残し、別のタブで③のアドレスを開きます。</p>
+              <p id="scan-direct" data-i18n="scanDirect" hidden>確認画面を先に開きます。1台目は下の「直結用Wi-Fiにつなぐ」で①を読み取ります。2台目は1台目の直結用Wi-Fiを選びます。</p>
+              <p class="muted" data-i18n="scanTrust">自分のパソコンに表示したQRだけを使います。開けない場合は「パソコンで確認」を選びます。</p>
+            </div>
+          </div>
+          <details id="direct-codes" class="small-detail" hidden>
+            <summary data-i18n="joinDirect">直結用Wi-Fiにつなぐ</summary>
+            <p id="direct-join-phone" data-i18n="directStep3">1台目は①で接続し、「インターネットなし」でも接続を維持します。スマホの確認画面に戻り、②と同じアドレスを開きます。</p>
+            <p id="direct-join-computer" data-i18n="directPc" hidden>1台目は手順3で控えたWi-Fi名とパスワードでパソコンを接続します。インターネットなしでも接続を続け、②のアドレスを開きます。</p>
+            <div class="qr-grid direct-grid">
+              <article class="qr-card">
+                <h3 data-i18n="directWifi">① 直結用Wi-Fi</h3>
+                <div class="qr-slot" id="direct-wifi" data-board-result>
+                  <canvas hidden role="img" data-i18n-label="directWifiQr" aria-label="本体専用の直結用Wi-Fi QR"></canvas>
+                  <div class="qr-empty"><span data-i18n="directSaved">保存済みの直結用Wi-Fiを選ぶか、初期設定で控えたWi-Fi名とパスワードで接続します。</span></div>
+                </div>
+                <p class="qr-caption" id="direct-ssid" data-board-result hidden></p>
+              </article>
+              <article class="qr-card">
+                <h3 data-i18n="directOpen">② ダッシュボード</h3>
+                <div class="qr-slot" id="direct-url">
+                  <canvas hidden role="img" data-i18n-label="directUrlQr" aria-label="直結時のダッシュボードQR"></canvas>
+                  <div class="qr-empty"><span class="scan-icon" aria-hidden="true"></span><span data-i18n="qrLoading">QRを準備中</span></div>
+                </div>
+                <a class="qr-link" href="https://192.168.8.1/" target="_blank" rel="noopener noreferrer">https://192.168.8.1/</a>
+              </article>
+            </div>
+            <p class="footnote" data-i18n="directNote">2台目は①と②を使わず、1台目の直結用Wi-Fiで2台目のアドレスを開きます。計測中はダッシュボードを開いておきます。</p>
+          </details>
+          <div id="check-computer">
+            <ol class="short-steps">
+              <li data-i18n="tlsOpen">パソコンを本体と同じWi-Fiにつなぎます。別のタブかFirefoxで控えたアドレスを開き、アドレスが同じか確認します。</li>
+              <li data-i18n="tlsCopy">ブラウザーの警告画面で「詳細設定」→「証明書を表示」を開きます。「フィンガープリント」のSHA-256をすべてコピーします（Firefoxの例）。</li>
+              <li data-i18n="tlsReturn">この画面に戻り、下のボタンを押します。パスワードは貼り付けないでください。</li>
+            </ol>
+            <button class="button primary" id="tls-paste" type="button"><span aria-hidden="true">📋</span> <span data-i18n="tlsPaste">貼り付けて確認</span></button>
+            <p id="tls-result" role="status" aria-atomic="true"></p>
+            <label id="tls-manual" hidden>
+              <span data-i18n="tlsManual">この欄に右クリックか長押しで貼り付けると、自動で確認します。</span>
+              <input id="tls-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="tls-result">
+            </label>
+            <p id="tls-next" data-i18n="tlsNext" hidden>ログイン後、「本体の状態」に「計測中」「受信中」が出たら完了です。</p>
+            <p class="muted" data-i18n="tlsHint">このパソコン内で照合します。確認できなければログインしないでください。</p>
+          </div>
+        </div>
+
+        <details class="small-detail" id="dashboard-wifi-help">
+          <summary data-i18n="dashboardWifiHelp">Wi-Fiに接続済みなのにダッシュボードが開かないとき</summary>
+          <p data-i18n="dashboardWifiCause">スマホが2つのWi-Fiに同時につながると、ブラウザーがもう一方のWi-Fiで本体にアクセスしようとして、タイムアウトすることがあります。</p>
+          <p data-i18n="dashboardWifiSetting">スマホの設定で「デュアル」を検索し、「デュアルWi-Fi」などの機能がオンなら一時的にオフにします。名前や場所は機種によって異なります。Xiaomiの一部の機種では「設定」→「Wi-Fi」→「ネットワークアクセラレーション」→「デュアルバンドWi-Fi速度ブースト」です。</p>
+          <ul class="short-steps">
+            <li data-i18n="dashboardWifiDirect">直結の場合は、1台目の「mamorimi-direct-」で始まるWi-Fiを選び直します。1台目は https://192.168.8.1/ 、2台目は控えたアドレスを開きます。</li>
+            <li data-i18n="dashboardWifiHome">「家庭のWi-Fi（通常）」では、スマホをESP32に登録したルーターのWi-Fiに戻します。初回は手順4の確認画面を開いてから、別のタブで控えたアドレスを開きます。</li>
+          </ul>
+          <p data-i18n="dashboardWifiRestore">使い終わったら、スマホの速度ブースト設定を元に戻せます。</p>
+        </details>
+      </div>
+    </section>
+    <!-- local-update -->
+    <section class="step" id="updates" aria-labelledby="updates-title" hidden>
+      <div class="section-intro">
+        <h2 id="updates-title" data-i18n="updateDownloads">スマホ用の更新ファイル</h2>
+        <p><span data-i18n="updateVersion">配布版</span> <code id="update-version"></code></p>
+      </div>
+      <div class="card">
+        <div class="actions">
+          <a class="button quiet" id="esp32c3-update" lang="en">ESP32-C3 (.bin)</a>
+          <a class="button quiet" id="esp32s3-update" lang="en">ESP32-S3 (.bin)</a>
+        </div>
+        <p class="footnote" data-i18n="updateUse">基板に合うファイルを選びます。スマホを本体と同じWi-Fiにつなぎ、ダッシュボードの「設定」→「本体の更新」でファイルを開きます。</p>
+        <p class="footnote" data-i18n="updateFirstUsb">初めて更新機能を使う本体には、手順1でUSBから対応版を書き込みます。</p>
+      </div>
+    </section>
+    <!-- /local-update -->
+    <section class="step" id="dashboard-address" aria-labelledby="address-title">
+      <div class="section-intro">
+        <h2 id="address-title" data-i18n="findAddress">設定済みの本体のアドレスを確認</h2>
+        <p data-i18n="homeIpHelp">家庭のWi-Fiを保存した後、アドレスを忘れたときや変わったときに使います。本体をUSBでつなぎ、「USBから現在のIPを読む」を押して同じ基板を選んでください。</p>
+      </div>
+      <div class="card">
+        <button type="button" class="button quiet" id="ip-button" aria-describedby="port-guide" data-i18n="refreshIp">USBから現在のIPを読む</button>
+        <p id="ip-status" role="status" aria-atomic="true" hidden></p>
+        <div class="dashboard-grid" data-board-result id="home-result" hidden>
+          <div class="qr-slot" id="home-url">
+            <canvas hidden role="img" data-i18n-label="homeQr" aria-label="家庭Wi-FiのダッシュボードQR"></canvas>
+            <div class="qr-empty" hidden></div>
+          </div>
+          <div class="dashboard-address">
+            <p data-i18n="homeIp">現在のダッシュボードのアドレス</p>
+            <a class="qr-link" id="home-link" target="_blank" rel="noopener noreferrer" hidden></a>
+            <a href="#certificate-check" data-i18n="toCheck">手順4へ　ログインの準備 ↓</a>
+            <p class="muted" data-i18n="homeScan">これはアドレス用のQRです。初回は先に手順4の確認用QRを読みます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <img class="footer-brand" src="brand/mamorimi-logo.svg" width="438" height="80" alt="mamorimi">
+    <span id="release-label"></span>
+    <a href="LICENSE" data-i18n="license">ライセンス</a>
+    <a href="LICENSE-EXCEPTION" data-i18n="licenseException">リンク例外</a>
+    <a href="source/mamorimi-source.zip" data-i18n="correspondingSource">対応ソースを取得</a>
+    <a href="licenses.html" data-i18n="releaseLicenses">ライセンス・使用ライブラリ</a>
+    <a class="project-resource" id="guide-link">
+      <strong data-i18n="guideLink">利用ガイドに戻る（Telegram通知の設定）</strong>
+      <span class="project-pending" data-i18n="projectPending">準備中</span>
+    </a>
+  </footer>
+</body>
+</html>

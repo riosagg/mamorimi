@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how an ESP32 performed across a closed wooden door, with a day of readings, an overnight stability test and examples of Telegram alerts.">
+  <title>Placement and test results | mamorimi</title>
+  <link rel="alternate" hreflang="ja" href="data.html">
+  <link rel="icon" type="image/svg+xml" href="brand/mamorimi-favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/mamorimi-touch.png">
+  <link rel="stylesheet" href="guide.css?v=6">
+  <link rel="stylesheet" href="data.css">
+  <script src="day.js" defer></script>
+  <script src="data.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="en.html"><img src="brand/mamorimi-logo.svg" width="438" height="80" alt="mamorimi user guide"></a>
+      <span class="mast-label">Test results</span>
+      <nav class="mast-actions" aria-label="Related pages">
+        <a class="help-link" href="en.html">User guide</a>
+        <a class="help-link" id="data-installer-link">Installer</a>
+        <a class="help-link" href="data.html" lang="ja" hreflang="ja">日本語</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="placement">
+      <div class="wrap intro-inner">
+        <div>
+          <p class="eyebrow">Placement and test results</p>
+          <h1 id="placement">What happens when you <span>walk between the router and the ESP32?</span></h1>
+          <p class="intro-copy">We placed an ESP32 against the wall in Room A and connected it to the living room router. Movement near the dotted line registered even with a wooden sliding door about 3 cm thick closed between them.</p>
+          <div class="intro-links">
+            <a class="start" href="#readings">Readings <span aria-hidden="true">↓</span></a>
+            <a href="#overnight">Overnight stability <span aria-hidden="true">↓</span></a>
+            <a href="#alerts">Alerts <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure class="plan">
+          <div class="map" role="img" aria-label="The dotted line from the ESP32 in Room A at the top left to the router in the living room passes through one wooden door. Room B is below Room A, away from the line.">
+            <img src="images/placement.svg" width="600" height="316" alt="">
+            <b class="board">ESP32-C3</b><b class="router">Wi-Fi router</b>
+            <span class="a">Room A</span><span class="b">Room B</span><span class="living">Living room</span>
+          </div>
+          <figcaption><span class="signal">ESP32 to router</span><span class="door">Wooden sliding door</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap results">
+      <section id="readings" aria-labelledby="readings-title">
+        <p class="eyebrow">ESP32-C3 development build</p>
+        <h2 id="readings-title">A day of readings</h2>
+        <p>The device recorded no crossings or motion between 09:00 and 19:00. Most detections came when someone returned home after 19:00 and the following morning after 07:00.</p>
+        <figure class="chart" hidden>
+          <figcaption>Dec 15, 2026, 08:51 – Dec 16, 08:57 (JST)</figcaption>
+          <div class="chart-head">
+            <div id="series" role="group" aria-label="Reading for both charts">
+              <button type="button" aria-pressed="true"><span>Crossing</span> <strong></strong></button>
+              <button type="button" aria-pressed="false"><span>Motion</span> <strong></strong></button>
+            </div>
+            <span class="rule">Threshold <strong id="limit"></strong></span>
+          </div>
+          <div class="axis-title">Peak score per minute</div>
+          <svg id="overview" aria-hidden="true">
+            <defs><pattern id="gap" width="7" height="7" patternUnits="userSpaceOnUse">
+              <path d="M0 7L7 0" stroke="#b5aea0" stroke-width="2"/>
+            </pattern></defs>
+            <g></g>
+          </svg>
+          <p class="missing">Hatching marks a gap in the saved logs (about 19:32–20:58).</p>
+          <div class="zoom">
+            <h3>Explore a 15-minute window</h3>
+            <div id="periods" role="group" aria-label="Time to explore">
+              <button type="button" data-minute="720" aria-pressed="false">Midday<small>12:00</small></button>
+              <button type="button" data-minute="1151" aria-pressed="true">Return<small>19:11</small></button>
+              <button type="button" data-minute="1617" aria-pressed="false">Night<small>02:57</small></button>
+              <button type="button" data-minute="1908" aria-pressed="false">Morning<small>07:48</small></button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <p class="context" hidden>Both scores stayed below their thresholds around noon. No crossings or motion were recorded.</p>
+              <p class="context">Both readings rose when someone stood between the router and the ESP32 after coming home.</p>
+              <p class="context" hidden>One motion event and no crossings were recorded in this window. The readings alone cannot identify the cause.</p>
+              <p class="context" hidden>A series of crossing and motion events began around 07:48 the next morning.</p>
+              <p class="comparison"><strong id="reading"></strong><span>Prior 5 min peak <b id="before"></b></span><span><time id="focus-time"></time> peak <b id="peak"></b></span></p>
+            </div>
+            <svg id="plot" aria-hidden="true"><g></g></svg>
+          </div>
+        </figure>
+        <p class="note">The score reflects changes in the Wi-Fi signal. Counts include new detections during usable measurements. One person can trigger several detections.</p>
+        <noscript>Enable JavaScript to see the charts and the hourly and 15-minute tables.</noscript>
+        <aside class="tip">
+          <h3>Try it at home</h3>
+          <p>In Room B, farther from the dotted line, walking sometimes went undetected. Try placing the ESP32 across a frequently used hallway or doorway from the router, then walk through to check the response.</p>
+          <a href="en.html#placement-check">Check sensitivity with Quick placement check →</a>
+        </aside>
+      </section>
+
+      <section id="overnight" aria-labelledby="overnight-title">
+        <p class="eyebrow">ESP32-C3 · December 19 USB build</p>
+        <h2 id="overnight-title">Overnight stability</h2>
+        <p>We used the setup shown above. The ESP32 stood against the wall in Room A and connected to the living room router over 2.4 GHz Wi-Fi. The wooden sliding door between them, about 3 cm thick, stayed closed.</p>
+        <p>The log spans <strong>11 hours, 59 minutes and 16 seconds</strong>, from <time datetime="2026-12-19T18:37:13+09:00">18:37:13</time> on December 19 to <time datetime="2026-12-20T06:36:29+09:00">06:36:29</time> on December 20, 2026. All times are Japan Standard Time (UTC+9). The log shows no sign of a restart.</p>
+        <div class="coverage">
+          <h3>Overnight (6 h 17 min) <small>December 20, <time datetime="2026-12-20T00:00:13+09:00">00:00:13</time>–<time datetime="2026-12-20T06:17:13+09:00">06:17:13</time></small></h3>
+          <dl>
+            <div><dt>Crossing coverage</dt><dd>99.89%</dd></div>
+            <div><dt>Motion coverage</dt><dd>99.81%</dd></div>
+            <div><dt>Mean frame rate</dt><dd>9.88<small> frames/s</small></dd></div>
+          </dl>
+          <p>Coverage is the percentage of time the device had enough data to check for a crossing or motion. This test did not measure how accurately it detected people’s movements.</p>
+        </div>
+        <p><strong>04:01</strong> We received an inactivity alert on Telegram. We had set the alert for four consecutive hours without a crossing between 00:00 and 08:30.</p>
+        <p><strong>Around 04:18</strong> Wi-Fi dropped for 4 seconds. The inactivity timer paused for 41 seconds, including the recovery check, then resumed from its previous count.</p>
+        <details id="overnight-details">
+          <summary>Test setup and log details</summary>
+          <div class="body">
+            <p>We installed USB build <code>usb-20261219-01</code> on an ESP32-C3 with 4 MiB of flash and enabled debug logging. The thresholds were 110 for crossing, 120 for motion and 150 for possible breathing.</p>
+            <h3>Overnight sample (6 h 17 min)</h3>
+            <p>Of the 22,620 seconds, 22,595 had usable crossing readings and 22,578 had usable motion readings. For the mean frame rate, we divided the number of Wi-Fi frames that passed filtering (223,525) by 22,620 seconds.</p>
+            <p>The device recorded no crossings and four motion events, all around 01:53–01:55. The log alone cannot tell us what triggered them.</p>
+            <table class="stability">
+              <caption>Full log (11 h 59 min 16 s)</caption>
+              <tbody>
+                <tr><th scope="row">Uptime at the end of the log</th><td>≈16 h 12 min</td></tr>
+                <tr><th scope="row">Wi-Fi disconnections</th><td>1 (4 s)</td></tr>
+                <tr><th scope="row">Longest measurement gap</th><td>12 s</td></tr>
+                <tr><th scope="row">Longest timer pause, including recovery</th><td>41 s</td></tr>
+                <tr><th scope="row">Inactivity timer resets due to gaps</th><td>0</td></tr>
+                <tr><th scope="row">Lowest free RAM while logging</th><td>≈68.3 KiB</td></tr>
+              </tbody>
+            </table>
+            <p class="note">The device was already running when this log window began. The free RAM figure is the lowest value sampled once per second since we enabled debug logging.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="wifi-recovery" aria-labelledby="wifi-recovery-title">
+        <p class="eyebrow">ESP32-C3 · December 20 USB build</p>
+        <h2 id="wifi-recovery-title">What happens if Wi-Fi drops?</h2>
+        <p>The inactivity timer pauses while the device is offline and while it checks that measurements are stable. What happens next depends on how long that takes.</p>
+        <div class="examples">
+          <article>
+            <h3>Within 5 minutes, the timer resumes</h3>
+            <p>The device was offline for <time datetime="PT212S">3 min 32 sec</time>. Measurements resumed after <time datetime="PT249S">4 min 09 sec</time> in total. The timer picked up where it left off at 11 min 18 sec. We received no interruption alert.</p>
+          </article>
+          <article>
+            <h3>After 5 minutes, the timer resets</h3>
+            <p>The device was offline for <time datetime="PT438S">7 min 18 sec</time>. The timer reset just after 5 minutes. We received one Telegram alert when Wi-Fi returned. The timer started again from zero about <time datetime="PT475S">7 min 55 sec</time> after the connection dropped.</p>
+          </article>
+        </div>
+        <details id="wifi-recovery-details">
+          <summary>Test conditions and how to read the alert</summary>
+          <div class="body">
+            <p>On December 20, 2026, we set USB build <code>usb-20261220-01</code> to alert us after four hours without a crossing. We blocked just this device at the router for about one minute, then for about six minutes. It took extra time to reconnect each time we lifted the block.</p>
+            <p>The second test reported an interruption of at least 7 min 18 sec and a previous quiet time of 11 min 59 sec. The device can send an alert as soon as Wi-Fi returns, even while it is still checking measurements. The full pause can therefore be longer.</p>
+            <a href="en.html#measurement-interrupted">How interruption alerts work →</a>
+          </div>
+        </details>
+      </section>
+
+      <section id="alerts" aria-labelledby="alerts-title">
+        <h2 id="alerts-title">Telegram alerts</h2>
+        <p>Once you’ve registered a recipient, choose when to send alerts. Here are two examples.</p>
+        <div class="examples">
+          <article>
+            <h3>The first crossing each morning</h3>
+            <p>Get one alert for the first crossing detected between 6 am and noon, Japan time.</p>
+            <a href="en.html#activity-alert">Set up a morning alert →</a>
+          </article>
+          <article>
+            <h3>A full day with no activity</h3>
+            <p>Get an alert after 24 hours of measurements with no crossing or motion detected. Gaps in measurement do not count.</p>
+            <a href="en.html#inactivity-alert">Set up a 24-hour alert →</a>
+          </article>
+        </div>
+        <p class="note"><strong>Alerts we received in separate development tests.</strong> We received four crossing alerts with a one-minute minimum gap between them. We also received an inactivity alert with the waiting period set to four hours.</p>
+      </section>
+
+      <section id="method" aria-labelledby="method-title">
+        <h2 id="method-title">Test details</h2>
+        <details id="hourly">
+          <summary>Detections and log coverage by hour</summary>
+          <div class="body">
+            <p>Rows are grouped by the start time of each sample. Coverage is the total duration in the saved logs. The 19:00 hour contains 31 minutes and 23 seconds of data and the 20:00 hour contains two minutes.</p>
+            <table hidden>
+              <caption>December 15–16 (JST)</caption>
+              <thead><tr><th scope="col">Hour</th><th scope="col">Coverage</th><th scope="col">Crossing</th><th scope="col">Motion</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="note">Coverage is in minutes and seconds. Poor signal quality can prevent a reading even within a recorded interval.</p>
+          </div>
+        </details>
+        <details id="measurements">
+          <summary>Scores and detections in the selected 15 minutes</summary>
+          <div class="body">
+            <p>The table follows the selected window above. Each row shows the peak score and new detections for one minute.</p>
+            <table hidden>
+              <caption></caption>
+              <thead>
+                <tr><th rowspan="2" scope="col">Time</th><th colspan="2" scope="colgroup">Crossing</th><th colspan="2" scope="colgroup">Motion</th></tr>
+                <tr><th scope="col">Peak</th><th scope="col">Count</th><th scope="col">Peak</th><th scope="col">Count</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p class="note">Usable seconds out of 900　Crossing <strong id="walk-valid"></strong> · Motion <strong id="motion-valid"></strong></p>
+          </div>
+        </details>
+        <details id="conditions">
+          <summary>Test conditions and trial release checks</summary>
+          <div class="body">
+            <h3>How we collected the readings</h3>
+            <p>An ESP32-C3 development build recorded this example in one home. Thresholds were 110 for crossing and 120 for motion. Two CSV exports provided 1,361 intervals totaling 22 hours, 39 minutes and 34 seconds. We excluded the gap between exports.</p>
+            <p>The 15-minute return window contained 8,858 usable Wi-Fi frames, about 9.84 per second. In the six hours (21,600 seconds) before 19:11, 21,529 had usable crossing readings and 21,536 had usable motion readings. Both counts were zero.</p>
+            <h3>v0.1 USB trial release</h3>
+            <p>After the December 20 update, the ESP32-C3 retained its settings, reconnected to Wi-Fi and resumed measurement. The lowest free RAM reading during the log that included the <a href="#wifi-recovery">Wi-Fi interruption tests</a> was about 68.2 KiB, sampled once a second. For the ESP32-S3 we verified the build and simulated USB installation.</p>
+            <p>On the December 19 build, the C3 received 10 frames per second just after logging started and had 81 KiB of free RAM, with a minimum of 53 KiB since boot.</p>
+            <a href="en.html#debug-log">Record your own readings →</a>
+          </div>
+        </details>
+        <p class="note">This example shows the response in one home. <a href="en.html#measure">Learn how to interpret readings and what to keep in mind.</a></p>
+      </section>
+      <footer class="end">
+        <a href="en.html">← User guide</a>
+        <a href="IMAGE_NOTICES.txt">Image credits</a>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

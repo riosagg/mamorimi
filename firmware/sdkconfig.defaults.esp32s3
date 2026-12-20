@@ -1,0 +1,2 @@
+# USB-UART ブリッジからログ受信とコマンド入力を行う。
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y

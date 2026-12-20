@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>ESP32 に書き込む | Mimamori</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./install.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">Mimamori</p>
+      <h1>ESP32 に書き込む</h1>
+    </header>
+    <section class="card" id="install-panel">
+      <div id="intro">
+        <h2>基板をつなぐ</h2>
+        <p>お手持ちの ESP32-C3 または ESP32-S3 を、データ通信できる USB ケーブルで PC につないでください。</p>
+        <button type="button" id="connect" disabled>ESP32 を接続</button>
+      </div>
+      <p id="status" class="status" role="status" hidden></p>
+      <progress id="progress" max="1" aria-label="書き込みの進み具合" hidden></progress>
+      <div id="confirmation" hidden>
+        <h2 id="board-model"></h2>
+        <p id="confirm-note"></p>
+        <div class="actions">
+          <button type="button" id="confirm"></button>
+          <button class="secondary" type="button" id="cancel">キャンセル</button>
+        </div>
+      </div>
+      <noscript><p>このページで書き込むには JavaScript を有効にしてください。</p></noscript>
+    </section>
+
+    <section class="card" id="done" hidden aria-labelledby="done-title">
+      <h2 id="done-title" tabindex="-1">書き込みが完了しました</h2>
+      <p id="phone-steps">スマホで QR コードを順番に読み取ってください。</p>
+      <p id="already-configured" hidden>この基板は保存済みの Wi-Fi 設定で起動しました。</p>
+      <div class="qr-grid">
+        <figure>
+          <figcaption>1. 本体の Wi-Fi につなぐ</figcaption>
+          <img id="wifi-qr" width="192" height="192" alt="本体の設定用 Wi-Fi に接続する QR コード">
+          <p id="network" class="detail"></p>
+        </figure>
+        <figure>
+          <figcaption>2. 設定画面を開く</figcaption>
+          <img id="setup-qr" width="192" height="192" alt="本体の設定画面を開く QR コード">
+          <p class="detail">http://192.168.4.1/</p>
+        </figure>
+      </div>
+      <section class="code-panel" aria-labelledby="code-title">
+        <h3 id="code-title">管理コード</h3>
+        <code id="admin-code"></code>
+        <p>スマホの設定画面にこのコードを入力してから、自宅の Wi-Fi を設定します。</p>
+      </section>
+      <button class="secondary" type="button" id="another">別の基板を接続</button>
+    </section>
+  </main>
+</body>
+</html>

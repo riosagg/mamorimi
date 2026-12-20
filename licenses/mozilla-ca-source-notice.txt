@@ -1,0 +1,7 @@
+Mozilla CA certificate data, extracted by curl; ESP-IDF v5.4.1 snapshot dated 2024-09-24.
+License: MPL-2.0.
+Source code form: https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/mbedtls/esp_crt_bundle/cacrt_all.pem
+Deprecated source: https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/mbedtls/esp_crt_bundle/cacrt_deprecated.pem
+Bundle conversion/filter code: https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/mbedtls/esp_crt_bundle/gen_crt_bundle.py
+License provenance: https://curl.se/docs/caextract.html#license
+The source certificates are unchanged in this project. Include the modified source if distributing a changed certificate dataset.

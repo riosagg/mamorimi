@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.65 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
+  color: #152b22;
+  background: #edf3ee;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+
+main {
+  width: min(100% - 2rem, 45rem);
+  margin: clamp(1.6rem, 6vw, 4rem) auto;
+}
+
+header { margin-block: 0 1.5rem; }
+h1, h2, h3 { margin: 0; line-height: 1.35; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.65rem); }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.05rem; }
+p { margin-block: .7rem 1.15rem; }
+
+.brand {
+  color: #176044;
+  font-weight: 750;
+  margin-block: 0 .3rem;
+}
+
+.card {
+  background: white;
+  border: 1px solid #c8d9cf;
+  border-radius: 1.15rem;
+  box-shadow: 0 .75rem 2rem #143e2410;
+  padding: clamp(1.1rem, 5vw, 2rem);
+}
+
+button {
+  min-height: 3rem;
+  padding: .6rem 1rem;
+  border-radius: .5rem;
+  border: 1px solid #14553d;
+  background: #14553d;
+  color: white;
+  font: inherit;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+button:hover { background: #103e2e; }
+button.secondary { color: #14553d; background: #f4f8f5; border-color: #8ba89a; }
+button.secondary:hover { background: #e6f0e9; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #147657; outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+.status {
+  background: #eaf4ec;
+  padding: .8rem 1rem;
+  border-radius: .55rem;
+}
+
+.status.error { background: #fff0ec; color: #792326; }
+progress { width: 100%; accent-color: #176044; }
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1rem 1.2rem;
+}
+
+figure {
+  margin: 0;
+  padding: .75rem;
+  min-width: 0;
+  text-align: center;
+  border: 1px solid #d5e3da;
+  border-radius: .7rem;
+}
+figcaption { font-weight: 680; }
+figure img { display: block; width: min(100%, 12rem); height: auto; margin: .45rem auto; }
+.detail { font-size: .875rem; color: #40594d; margin-block: .45rem 0; overflow-wrap: anywhere; }
+
+.code-panel { background: #edf5ef; border-radius: .7rem; padding: 1rem; margin-block-end: 1rem; }
+.code-panel p { margin-block-end: 0; }
+#admin-code { display: block; margin-block-start: .35rem; font-size: clamp(1.1rem, 5vw, 1.5rem); overflow-wrap: anywhere; }
+
+@media (max-width: 34rem) {
+  .qr-grid { grid-template-columns: 1fr; }
+}

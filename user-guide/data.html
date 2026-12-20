@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="木製の引き戸を挟んでESP32とWi-Fiルーターを置いた例。朝から翌朝までの実測グラフ、一晩の動作安定性、Telegramの通知例を紹介します。">
+  <title>設置例と検証データ | mamorimi</title>
+  <link rel="alternate" hreflang="en" href="data-en.html">
+  <link rel="icon" type="image/svg+xml" href="brand/mamorimi-favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/mamorimi-touch.png">
+  <link rel="stylesheet" href="guide.css?v=6">
+  <link rel="stylesheet" href="data.css">
+  <script src="day.js" defer></script>
+  <script src="data.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="index.html"><img src="brand/mamorimi-logo.svg" width="438" height="80" alt="mamorimi 利用者ガイド"></a>
+      <span class="mast-label">検証データ</span>
+      <nav class="mast-actions" aria-label="関連ページ">
+        <a class="help-link" href="index.html">ガイド</a>
+        <a class="help-link" id="data-installer-link">書き込み</a>
+        <a class="help-link" href="data-en.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="placement">
+      <div class="wrap intro-inner">
+        <div>
+          <p class="eyebrow">設置例と検証データ</p>
+          <h1 id="placement">ルーターと本体の間を<br><span>通るとどうなる？</span></h1>
+          <p class="intro-copy">部屋Aの壁際にESP32を置き、リビングのWi-Fiルーターにつなぎました。厚さ約3cmの木製の引き戸を閉めたままでも、点線の近くで動くと反応しました。</p>
+          <div class="intro-links">
+            <a class="start" href="#readings">実際の反応 <span aria-hidden="true">↓</span></a>
+            <a href="#overnight">一晩の安定性 <span aria-hidden="true">↓</span></a>
+            <a href="#alerts">通知の例 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure class="plan">
+          <div class="map" role="img" aria-label="左上の部屋AにあるESP32と、右のリビングにあるルーターを結ぶ点線は木製の引き戸を1枚通ります。左下の部屋Bは点線から離れています。">
+            <img src="images/placement.svg" width="600" height="316" alt="">
+            <b class="board">ESP32-C3</b><b class="router">Wi-Fiルーター</b>
+            <span class="a">部屋A</span><span class="b">部屋B</span><span class="living">リビング</span>
+          </div>
+          <figcaption><span class="signal">本体とルーターを結ぶ線</span><span class="door">木製の引き戸</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap results">
+      <section id="readings" aria-labelledby="readings-title">
+        <p class="eyebrow">ESP32-C3 開発版での記録</p>
+        <h2 id="readings-title">朝から翌朝までの反応</h2>
+        <p>9時台から18時台は「横切り」「動き」ともに0回でした。帰宅した19時台と、翌朝の7時台から8時台に反応が集中しています。</p>
+        <figure class="chart" hidden>
+          <figcaption>2026年12月15日 8:51 〜 翌朝 8:57 <span>（日本時間）</span></figcaption>
+          <div class="chart-head">
+            <div id="series" role="group" aria-label="2つのグラフに表示する反応">
+              <button type="button" aria-pressed="true"><span>横切り</span> <strong></strong>回</button>
+              <button type="button" aria-pressed="false"><span>動き</span> <strong></strong>回</button>
+            </div>
+            <span class="rule">基準 <strong id="limit"></strong></span>
+          </div>
+          <div class="axis-title">強さ（1分ごとの最大値）</div>
+          <svg id="overview" aria-hidden="true">
+            <defs><pattern id="gap" width="7" height="7" patternUnits="userSpaceOnUse">
+              <path d="M0 7L7 0" stroke="#b5aea0" stroke-width="2"/>
+            </pattern></defs>
+            <g></g>
+          </svg>
+          <p class="missing">斜線は記録がない時間です（19:32〜20:58ごろ）。</p>
+          <div class="zoom">
+            <h3>15分間を拡大して見る</h3>
+            <div id="periods" role="group" aria-label="拡大する時間帯">
+              <button type="button" data-minute="720" aria-pressed="false">日中<small>12:00</small></button>
+              <button type="button" data-minute="1151" aria-pressed="true">帰宅<small>19:11</small></button>
+              <button type="button" data-minute="1617" aria-pressed="false">夜間<small>02:57</small></button>
+              <button type="button" data-minute="1908" aria-pressed="false">翌朝<small>07:48</small></button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <p class="context" hidden>昼ごろは強さが基準を下回り、横切りも動きも記録されませんでした。</p>
+              <p class="context">帰宅してルーターと本体の間に立ったころ、横切りと動きの両方に反応しました。</p>
+              <p class="context" hidden>夜間のこの時間帯は、動きが1回、横切りが0回でした。何に反応したかは記録だけでは分かりません。</p>
+              <p class="context" hidden>翌朝7時48分ごろから、横切りと動きが続けて記録されました。</p>
+              <p class="comparison"><strong id="reading"></strong><span>直前5分の最大 <b id="before"></b></span><span><time id="focus-time"></time>の最大 <b id="peak"></b></span></p>
+            </div>
+            <svg id="plot" aria-hidden="true"><g></g></svg>
+          </div>
+        </figure>
+        <p class="note">強さはWi-Fiの電波の変化を示す数値です。回数は計測できた範囲で新たに反応した回数で、1人の動きでも複数回記録されることがあります。</p>
+        <noscript>グラフと時間帯別の表を見るにはJavaScriptを有効にしてください。</noscript>
+        <aside class="tip">
+          <h3>自宅で試すときは</h3>
+          <p>本体とルーターを結ぶ線から離れた部屋Bでは、歩いても反応しないことがありました。廊下や出入り口など、よく通る場所を挟んで置き、実際に歩いて試してください。</p>
+          <a href="index.html#placement-check">かんたん設置チェックで感度を調べる →</a>
+        </aside>
+      </section>
+
+      <section id="overnight" aria-labelledby="overnight-title">
+        <p class="eyebrow">ESP32-C3 · 12月19日のUSB版</p>
+        <h2 id="overnight-title">一晩の動作安定性</h2>
+        <p>図と同じく、部屋Aの壁際に本体を置き、リビングのルーターに2.4 GHzのWi-Fiで接続しました。間にある厚さ約3cmの木製の引き戸は閉めたままです。</p>
+        <p>2026年12月19日 <time datetime="2026-12-19T18:37:13+09:00">18:37:13</time> から翌20日 <time datetime="2026-12-20T06:36:29+09:00">06:36:29</time> まで（日本時間）、<strong>11時間59分16秒</strong>のログを確認しました。この間に再起動の形跡はありませんでした。</p>
+        <div class="coverage">
+          <h3>夜間の6時間17分 <small>12月20日 <time datetime="2026-12-20T00:00:13+09:00">00:00:13</time>〜<time datetime="2026-12-20T06:17:13+09:00">06:17:13</time></small></h3>
+          <dl>
+            <div><dt>横切りの判定可能率</dt><dd>99.89%</dd></div>
+            <div><dt>動きの判定可能率</dt><dd>99.81%</dd></div>
+            <div><dt>平均受信数</dt><dd>9.88<small> 件/秒</small></dd></div>
+          </dl>
+          <p>判定可能率は、反応の有無を判定できた時間の割合です。人の動きをどれだけ正しく検知できたかは、この試験では測っていません。</p>
+        </div>
+        <p><strong>04:01</strong>　Telegramに「反応がありません」が届きました。00:00〜08:30の間に、横切りがない状態が4時間続いたら通知する設定です。</p>
+        <p><strong>04:18ごろ</strong>　Wi-Fiが4秒間切れました。復帰確認までの41秒間はカウントを一時停止し、それまでに計測した無反応の時間を引き継ぎました。</p>
+        <details id="overnight-details">
+          <summary>測定条件とログの内訳</summary>
+          <div class="body">
+            <p>ESP32-C3（フラッシュ4 MiB）にUSB版 <code>usb-20261219-01</code> を書き込み、デバッグログをオンにしました。検知の基準は横切り110、動き120、呼吸の候補150です。</p>
+            <h3>夜間の6時間17分</h3>
+            <p>22,620秒のうち、横切りを判定できたのは22,595秒、動きは22,578秒でした。平均受信数は、選別後の電波データ223,525件を22,620秒で割った値です。</p>
+            <p>横切りは0回、動きは4回でした。動きは01:53〜01:55ごろに集中しており、何に反応したかはログだけでは分かりません。</p>
+            <table class="stability">
+              <caption>ログ全体（11時間59分16秒）</caption>
+              <tbody>
+                <tr><th scope="row">連続稼働時間（記録終了時）</th><td>約16時間12分</td></tr>
+                <tr><th scope="row">Wi-Fi切断</th><td>1回（4秒）</td></tr>
+                <tr><th scope="row">最長の計測中断</th><td>12秒</td></tr>
+                <tr><th scope="row">無反応カウントの最長保留（復帰確認を含む）</th><td>41秒</td></tr>
+                <tr><th scope="row">中断による無反応カウントのリセット</th><td>0回</td></tr>
+                <tr><th scope="row">ログ記録中の最小空きRAM</th><td>約68.3 KiB</td></tr>
+              </tbody>
+            </table>
+            <p class="note">本体はこのログの開始時刻より前から動いていました。空きRAMはデバッグログをオンにしてから毎秒測った値のうち、最も小さい値です。</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="wifi-recovery" aria-labelledby="wifi-recovery-title">
+        <p class="eyebrow">ESP32-C3 · 12月20日のUSB版</p>
+        <h2 id="wifi-recovery-title">Wi-Fiが切れたらどうなる？</h2>
+        <p>Wi-Fiが切れている間と計測の準備中は、無反応の時間を数えません。計測が再開するまでの時間によって、次のように変わります。</p>
+        <div class="examples">
+          <article>
+            <h3>5分以内なら続きから</h3>
+            <p>Wi-Fiが<time datetime="PT212S">3分32秒</time>切れ、計測の再開までに計<time datetime="PT249S">4分09秒</time>かかりました。切断前の無反応時間は11分18秒。その続きから数え、中断通知は届きませんでした。</p>
+          </article>
+          <article>
+            <h3>5分を超えたら数え直し</h3>
+            <p>Wi-Fiが<time datetime="PT438S">7分18秒</time>切れました。5分を超えたところで計時がリセットされ、再接続後にTelegramに中断通知が1通届きました。切断から約<time datetime="PT475S">7分55秒</time>後にゼロから数え始めました。</p>
+          </article>
+        </div>
+        <details id="wifi-recovery-details">
+          <summary>試験条件と通知の見方</summary>
+          <div class="body">
+            <p>2026年12月20日、USB版 <code>usb-20261220-01</code> で実施しました。横切りが4時間なければ通知する設定で、ルーターから本体1台の接続を約1分と約6分止めました。接続を許可してから本体がつなぎ直すまでにも時間がかかります。</p>
+            <p>2回目の通知には「少なくとも7分18秒」「中断前の無反応時間11分59秒」と表示されました。Wi-Fiが戻ると計測の準備中でも通知できるため、表示時間より実際の中断が長くなることがあります。</p>
+            <a href="index.html#measurement-interrupted">中断通知の仕組みを見る →</a>
+          </div>
+        </details>
+      </section>
+
+      <section id="alerts" aria-labelledby="alerts-title">
+        <h2 id="alerts-title">Telegramで受け取れる通知</h2>
+        <p>通知先を登録したら、知りたいことに合わせて条件を選びます。次の2つは設定例です。</p>
+        <div class="examples">
+          <article>
+            <h3>朝の最初の横切りを知りたい</h3>
+            <p>朝6時から正午までに「横切り」を1回検知したら、その朝は1通だけ届きます。</p>
+            <a href="index.html#activity-alert">朝の通知を設定する →</a>
+          </article>
+          <article>
+            <h3>丸一日反応がなければ知りたい</h3>
+            <p>「横切り」と「動き」のどちらもない状態が、計測できた時間で24時間続くと届きます。</p>
+            <a href="index.html#inactivity-alert">24時間の通知を設定する →</a>
+          </article>
+        </div>
+        <p class="note"><strong>実際に届いた通知</strong>　開発版を使った別の試験では、再通知の間隔を1分に設定し、横切りの通知を4通受け取りました。無反応の試験では、4時間の設定で「反応がありません」が届きました。</p>
+      </section>
+
+      <section id="method" aria-labelledby="method-title">
+        <h2 id="method-title">詳しい検証データ</h2>
+        <details id="hourly">
+          <summary>1時間ごとの検知回数と記録時間</summary>
+          <div class="body">
+            <p>各区間の開始時刻で集計しています。記録時間は保存された区間の合計です。19時台は31分23秒、20時台は2分の記録があります。</p>
+            <table hidden>
+              <caption>12月15日〜16日（日本時間）</caption>
+              <thead><tr><th scope="col">時間帯</th><th scope="col">記録時間</th><th scope="col">横切り</th><th scope="col">動き</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="note">記録時間は分・秒で表示します。記録のある区間でも、電波の状態によって反応を判定できない秒があります。</p>
+          </div>
+        </details>
+        <details id="measurements">
+          <summary>選んだ15分間の強さと検知回数</summary>
+          <div class="body">
+            <p>上のグラフで選んだ時間帯の記録です。1分ごとの強さの最大値と、新たに反応した回数を示します。</p>
+            <table hidden>
+              <caption></caption>
+              <thead>
+                <tr><th rowspan="2" scope="col">時刻</th><th colspan="2" scope="colgroup">横切り</th><th colspan="2" scope="colgroup">動き</th></tr>
+                <tr><th scope="col">最大</th><th scope="col">回数</th><th scope="col">最大</th><th scope="col">回数</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p class="note">900秒のうち判定できた時間　横切り <strong id="walk-valid"></strong>秒、動き <strong id="motion-valid"></strong>秒</p>
+          </div>
+        </details>
+        <details id="conditions">
+          <summary>測定条件と、配布版で確認したこと</summary>
+          <div class="body">
+            <h3>グラフの測定条件</h3>
+            <p>1軒の住宅で取得したESP32-C3開発版の記録です。基準は横切り110、動き120。2つのCSVを合わせて1,361区間、計22時間39分34秒です。記録のない時間は集計から外しました。</p>
+            <p>帰宅前後の15分間で、電波のデータを8,858件（毎秒約9.84件）解析しました。19時11分の記録の直前6時間は、21,600秒のうち横切りを21,529秒、動きを21,536秒判定でき、どちらも0回でした。</p>
+            <h3>v0.1 試験公開版（USB）</h3>
+            <p>12月20日版のESP32-C3では設定を残した更新後、Wi-Fiに再接続して計測を再開しました。<a href="#wifi-recovery">Wi-Fiの中断試験</a>を含むログで、毎秒測った空きRAMの最小値は約68.2 KiBでした。ESP32-S3はビルドと模擬USB試験まで確認しました。</p>
+            <p>前日の12月19日版では、C3のログ開始直後の受信は毎秒10件、空きRAMは81 KiB、起動後の最小値は53 KiBでした。</p>
+            <a href="index.html#debug-log">自分の本体でログを取る →</a>
+          </div>
+        </details>
+        <p class="note">ここで紹介したのは、ひとつの住まいでの反応の例です。<a href="index.html#measure">反応の見方と利用上の注意</a></p>
+      </section>
+      <footer class="end">
+        <a href="index.html">← 利用者ガイドへ</a>
+        <a href="IMAGE_NOTICES.txt">掲載画像の出典</a>
+        <a href="#top">先頭へ戻る ↑</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

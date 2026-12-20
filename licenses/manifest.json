@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "reviewed": "2026-11-27",
+  "files": [
+    {
+      "file": "licenses/esp-idf-APACHE-2.0.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/LICENSE",
+      "method": "verbatim",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "licenses/esp-idf-COPYRIGHT.rst",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/docs/en/COPYRIGHT.rst",
+      "method": "verbatim",
+      "sha256": "7e11873d5448a330ceaa55aee238796f448e08d20c14f83bd6b34c5b6be5ef04"
+    },
+    {
+      "file": "licenses/freertos-MIT.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/freertos/FreeRTOS-Kernel/LICENSE.md",
+      "method": "verbatim",
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+    },
+    {
+      "file": "licenses/lwip-BSD-3-Clause.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/lwip/lwip/COPYING",
+      "method": "verbatim",
+      "sha256": "ef4aac92e05e87cd1cdc140870ed52206ba03d4a7fe46c1e11d7ffa6c87d252b"
+    },
+    {
+      "file": "licenses/lwip-linked-notices.txt",
+      "source": "https://github.com/espressif/esp-lwip/tree/fa4dffdfac52587a26c1f29258376df750cf8474",
+      "method": "verbatim notice blocks from linked source files and their headers, grouped by identical text",
+      "sha256": "e3f23b3dc76f1c1c1fb1e3cf2d37b089e0d01f5bc0a79a1e192190de934ab9cc"
+    },
+    {
+      "file": "licenses/mbedtls-APACHE-2.0.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/mbedtls/mbedtls/LICENSE",
+      "method": "verbatim",
+      "sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b"
+    },
+    {
+      "file": "licenses/cjson-MIT.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/json/cJSON/LICENSE",
+      "method": "verbatim",
+      "sha256": "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c"
+    },
+    {
+      "file": "licenses/http-parser-MIT.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/http_parser/LICENSE.txt",
+      "method": "verbatim",
+      "sha256": "3aced2d086d3f59cafb6589770c30c1e45a5bdf50c1d4375060b81a615db604c"
+    },
+    {
+      "file": "licenses/wpa-supplicant-BSD-3-Clause.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/wpa_supplicant/README",
+      "method": "verbatim",
+      "sha256": "17ccbcf4b17a910795292fb4a95f4742d2ecda37d06fcf20d60ffbd70cfbc609"
+    },
+    {
+      "file": "licenses/wpa-supplicant-COPYING.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/wpa_supplicant/COPYING",
+      "method": "verbatim",
+      "sha256": "a87ac4e333d0f120408a9d814e40c3672cd27f365af89b4f2f6631f7a9338953"
+    },
+    {
+      "file": "licenses/wpa-supplicant-linked-notices.txt",
+      "source": "https://github.com/espressif/esp-idf/tree/4c2820d377d1375e787bcef612f0c32c1427d183/components/wpa_supplicant",
+      "method": "verbatim notice blocks from linked source files and their headers, grouped by identical text",
+      "sha256": "020a7369cad4dcbb6d724baa69cb17922b0dfb3aa15f42105dca5778da4399f1"
+    },
+    {
+      "file": "licenses/newlib-COPYING.NEWLIB",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/newlib/COPYING.NEWLIB",
+      "method": "verbatim",
+      "sha256": "0681089a556e93791da82718d68011ba452de245f7f59c3846936304756ac0c0"
+    },
+    {
+      "file": "licenses/esp-wifi-APACHE-2.0.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/esp_wifi/lib/LICENSE",
+      "method": "verbatim",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "licenses/net80211-BSD-2-Clause.txt",
+      "source": "https://github.com/freebsd/freebsd-src/blob/de87d1678ddc0d2f34f916f4ee157beccf274ae7/sys/net80211/ieee80211_crypto.c",
+      "method": "verbatim leading copyright and license comment from the public FreeBSD source; see licenses/esp-idf-COPYRIGHT.rst for Espressif's attribution",
+      "sha256": "d1ae5354a6a5570ea9d382331cadb2f0eb95aa33556850570ff61f2abe74d066"
+    },
+    {
+      "file": "licenses/esp-phy-APACHE-2.0.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/esp_phy/lib/LICENSE",
+      "method": "verbatim",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "licenses/esp-coex-APACHE-2.0.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/esp_coex/lib/LICENSE",
+      "method": "verbatim",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "licenses/micro-ecc-BSD-2-Clause.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/bootloader/subproject/components/micro-ecc/micro-ecc/LICENSE.txt",
+      "method": "verbatim",
+      "sha256": "ffd8b033d2df7568c25a98866bd92b1656f7da82d7f813c0b2eb85ec36611193"
+    },
+    {
+      "file": "licenses/mdns-APACHE-2.0.txt",
+      "source": "https://github.com/espressif/esp-protocols/blob/587888b46aa6a6fd31d69144a6d36079b7adcbb0/components/mdns/LICENSE",
+      "method": "verbatim",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "licenses/xtensa-MIT.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/xtensa/include/xtensa_api.h",
+      "method": "copyright/license comment blocks extracted without changing their text",
+      "sha256": "ede7fe8b1a8aafabe81f565ef6b6391cdbbb3787f291cef4acd9b6153aa16445"
+    },
+    {
+      "file": "licenses/xtensa-hal-MIT.txt",
+      "source": "https://github.com/foss-xtensa/xtensa-hal/blob/b014610edd0096a0fbba4adbbbe124aa0d4a9158/LICENSE",
+      "method": "verbatim upstream LICENSE and copyright/license notices from src/hal/int_asm.S, interrupts.c, state_asm.S, and windowspill_asm.S at the same commit",
+      "sha256": "127c14349654d5070e60307f8aab512bd843b43245d0379dc04e23af5be458de"
+    },
+    {
+      "file": "licenses/sdmmc-ISC-notices.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/sdmmc/sdmmc_init.c",
+      "method": "copyright/license comment blocks extracted without changing their text",
+      "sha256": "de73fa325ac15f22ab2046df659f47eb58636fb8bd43041126582c192d384a02"
+    },
+    {
+      "file": "licenses/sdmmc-protocol-ISC-notices.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/sdmmc/include/sd_protocol_types.h",
+      "method": "copyright/license comment blocks extracted without changing their text",
+      "sha256": "22b4a6e2e4593d40932c1f4d832c3795cd546904e440a1d9c17d257f843684ef"
+    },
+    {
+      "file": "licenses/ubsan-BSD-2-Clause.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/esp_system/ubsan.c",
+      "method": "leading copyright/license comment retained",
+      "sha256": "703fcd8809a453bd9a5ffe846788a5cb17e7086044f0b325ccae168a7fd3d652"
+    },
+    {
+      "file": "licenses/CC0-1.0.txt",
+      "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC0-1.0.txt",
+      "method": "verbatim",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "file": "licenses/fastpbkdf2-copyright.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/wpa_supplicant/esp_supplicant/src/crypto/fastpbkdf2.c",
+      "method": "copyright/license comment blocks extracted without changing their text",
+      "sha256": "1433d7e65aa9df41aa201eca61783e62b6e589225f12e9adb503dfa07acaa9c0"
+    },
+    {
+      "file": "licenses/tlsf-BSD-3-Clause.txt",
+      "source": "https://raw.githubusercontent.com/mattconte/tlsf/master/tlsf.h",
+      "method": "original upstream header copyright/license block; copyright and license match the pinned Espressif fork SPDX header",
+      "sha256": "1b1c2502cdd0b824a7a6c44543e028a861c9f734cb72e2ff9b4f012925a3555f"
+    },
+    {
+      "file": "licenses/newlib-toolchain-COPYING.NEWLIB",
+      "source": "https://github.com/espressif/crosstool-NG/releases/tag/esp-14.2.0_20241119",
+      "method": "verbatim share/licenses/newlib/COPYING.NEWLIB from the installed toolchain; bytes match both RISC-V and Xtensa packages",
+      "sha256": "422aa40293093fb54fc66e692a0d68fd0b24ed5602e5d1d33ad05ba3909057e9"
+    },
+    {
+      "file": "licenses/gcc-runtime-GPL-3.0.txt",
+      "source": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14.2.0/COPYING3",
+      "method": "verbatim",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "file": "licenses/gcc-runtime-exception-3.1.txt",
+      "source": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14.2.0/COPYING.RUNTIME",
+      "method": "verbatim",
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    {
+      "file": "licenses/MPL-2.0.txt",
+      "source": "https://www.mozilla.org/media/MPL/2.0/index.txt",
+      "method": "verbatim",
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    },
+    {
+      "file": "licenses/mozilla-ca-source-notice.txt",
+      "source": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/mbedtls/esp_crt_bundle/cacrt_all.pem",
+      "method": "source availability and license notice for the upstream public CA dataset",
+      "sha256": "18e7deb575023ff069fa03b4fbedfa60117c293d256bd94eb1574faf1881cae1"
+    },
+    {
+      "file": "licenses/qrcode-LICENSE.txt",
+      "source": "https://github.com/lincolnloop/python-qrcode/tree/v8.2",
+      "method": "verbatim",
+      "sha256": "40dfb903c94ee3f789500131311186548ecba5cefd3557623d7700e2522ab994",
+      "distributionFile": "qrcode-8.2.dist-info/LICENSE",
+      "distributionVersion": "8.2"
+    },
+    {
+      "file": "licenses/pillow-LICENSE.txt",
+      "source": "https://github.com/python-pillow/Pillow/tree/13.0.0",
+      "method": "verbatim",
+      "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce",
+      "distributionFile": "pillow-13.0.0.dist-info/licenses/LICENSE",
+      "distributionVersion": "13.0.0"
+    },
+    {
+      "file": "licenses/pyserial-LICENSE.txt",
+      "source": "https://github.com/pyserial/pyserial/tree/v3.5",
+      "method": "verbatim",
+      "sha256": "f91cb9813de6a5b142b8f7f2dede630b5134160aedaeaf55f4d6a7e2593ca3f3",
+      "distributionFile": "pyserial-3.5.dist-info/licenses/LICENSE.txt",
+      "distributionVersion": "3.5"
+    },
+    {
+      "file": "licenses/colorama-LICENSE.txt",
+      "source": "https://github.com/tartley/colorama/tree/0.4.6",
+      "method": "verbatim",
+      "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318",
+      "distributionFile": "colorama-0.4.6.dist-info/licenses/LICENSE.txt",
+      "distributionVersion": "0.4.6"
+    },
+    {
+      "file": "licenses/esptool-GPL-2.0.txt",
+      "source": "https://github.com/espressif/esptool/blob/v4.14.0/LICENSE",
+      "method": "verbatim",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    }
+  ]
+}

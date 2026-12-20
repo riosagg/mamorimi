@@ -1,0 +1,6 @@
+# ESP32-S3 board with a USB-to-UART bridge
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+
+# Adopted S3 setting after the login measurements (baseline: 160 MHz).
+# C3 keeps its existing 160 MHz setting.
+CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240=y

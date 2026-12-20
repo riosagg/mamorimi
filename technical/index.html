@@ -1,0 +1,293 @@
+<!doctype html>
+<!-- 本文・画像 SPDX-License-Identifier: MIT / Copyright (c) 2026 riosagg -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="mamorimiの技術紹介。ESP32と家庭のWi-Fiで動きを捉えるしくみを、住宅での設置例、受信の実測記録、通知の比較、電力と通信量の試算から紹介します。">
+  <title>Wi-Fiでどこまで動きがわかる？｜mamorimi 技術紹介</title>
+  <link rel="icon" type="image/svg+xml" href="brand/mamorimi-favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/mamorimi-touch.png">
+  <link rel="stylesheet" href="technical.css">
+  <script src="technical.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="brand" href="#top" aria-label="mamorimi 技術紹介の先頭へ">
+        <img src="brand/mamorimi-logo.svg" width="438" height="80" alt="mamorimi">
+      </a>
+      <span class="site-name">技術紹介</span>
+      <nav aria-label="ページ内の目次">
+        <a href="#placement">設置例</a>
+        <a href="#principle">しくみ</a>
+        <a href="#measured">実測結果</a>
+        <a href="#replay">再現試験</a>
+        <a href="#estimates">試算</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="placement" aria-labelledby="hero-title">
+      <svg class="waves" viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <defs>
+          <path id="ripple" d="M-10 40C172 72 285 205 548 104S827 15 1015 83 1322 152 1466 34"/>
+        </defs>
+        <g stroke="currentColor" stroke-width="1">
+          <use href="#ripple"/><use href="#ripple" x="6" y="8"/><use href="#ripple" x="12" y="16"/>
+          <use href="#ripple" x="18" y="24"/><use href="#ripple" x="24" y="32"/><use href="#ripple" x="30" y="40"/>
+          <use href="#ripple" x="36" y="48"/><use href="#ripple" x="42" y="56"/><use href="#ripple" x="48" y="64"/>
+          <use href="#ripple" x="54" y="72"/><use href="#ripple" x="60" y="80"/><use href="#ripple" x="66" y="88"/>
+        </g>
+      </svg>
+      <div class="wrap hero-row">
+        <div class="hero-text">
+          <p class="eyebrow">住宅での検証 <time datetime="2026-12-11">2026年12月11日</time></p>
+          <h1 id="hero-title">Wi-Fiでどこまで<br><span>動きがわかる？</span></h1>
+          <p>検証に使ったのは、それぞれ約6畳の3部屋です。部屋Aの壁際に<span class="keep">ESP32-C3</span>を1台置き、リビングの<span class="keep">Wi-Fiルーター</span>につなぎました。</p>
+          <p>厚さ約3cmの木製の引き戸を2枚とも閉め、<strong class="keep">リビング</strong>と<strong class="keep">部屋B</strong>で順に動いてみました。どちらの部屋でも、mamorimiは反応しました。</p>
+        </div>
+        <figure class="plan">
+          <a href="images/c3-placement-example.webp" class="enlarge" aria-label="設置図を拡大する">
+            <img src="images/c3-placement-example.webp" width="1536" height="1024" fetchpriority="high"
+              alt="左上の部屋Aの上端にESP32-C3、右のリビングの右端にルーターを設置。左下の部屋Bとリビングで人が動いたときに反応を確認。">
+            <span class="zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M7 10h6m-3-3v6"/></svg></span>
+          </a>
+          <figcaption>実際の配置を簡略化しています。チェックは人が動いて試した場所です。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap spread" id="principle" aria-labelledby="principle-title">
+      <div class="label">
+        <p class="tag">計測のしくみ</p>
+        <h2 id="principle-title">人が動くと、<wbr>電波の届き方が変わる</h2>
+        <p>mamorimiは、カメラやマイクを使わずに、離れて暮らす家族を見守るための試作です。</p>
+      </div>
+      <div class="body">
+        <p>Wi-Fiの電波は、壁や家具に反射しながらいくつもの経路を通って届きます。人が動くと、その重なり方が変わります。ESP32は受信した電波の状態を表すデータ（CSI）から、この変化を読み取ります。</p>
+        <p><strong>誰がどの部屋で動いたかは特定できません。</strong>本体では、直近のデータを次の3つの時間幅で分析しています。</p>
+        <dl class="windows">
+          <div><dt>動き</dt><dd class="period">2秒</dd><dd>短い間に電波の強さがどれだけ変わったかを見ます。</dd></div>
+          <div><dt>横切り</dt><dd class="period">4秒</dd><dd>少し長い時間で変化の大きさを見ます。進んだ方向はわかりません。</dd></div>
+          <div><dt>呼吸の候補</dt><dd class="period">38秒</dd><dd>小さな変化の繰り返しを探します。大きな動きの影響が残る間は判定を保留します。</dd></div>
+        </dl>
+        <details>
+          <summary>ゲストWi-Fiでどうやって電波を測る？</summary>
+          <p>本体はルーターに短い通信（ping）を送り、返事を受け取るたびに電波の状態を調べます。今回のゲストWi-Fiではpingに返事が来なかったため、ルーターへのDNS問い合わせに切り替えて測りました。</p>
+          <p>3.5秒以上にわたって10回以上続けて応答がなく、同じネットワーク内のルーターがDNSサーバーにも指定されているときに、自動で切り替わります。問い合わせる名前は <code>localhost.</code> に固定し、外部への名前解決を求めません。</p>
+          <p>計測のために送る回数は2方式を合わせて毎秒最大10回。応答が途切れると間隔を延ばします。どちらにも応答しないルーターでは、計測に必要なデータが集まらないことがあります。</p>
+        </details>
+        <details>
+          <summary>本体に残る情報と、家族に届く情報</summary>
+          <p>電波の変化は本体で解析します。Wi-FiやTelegramの登録情報は、本体の暗号化した保存領域（NVS）に記録します。ダッシュボードは同じネットワークから開きます。</p>
+          <p>Telegramを有効にすると、通知や「状態を確認」への返信がインターネット経由で登録先に届きます。直近6時間の反応は本体のメモリに記録し、再起動すると集計を始め直します。</p>
+          <p>無反応の通知では、Wi-Fiや計測が途切れた時間を数えません。復帰確認を含めて5分以内なら続きから数えます。5分を超えると進行中の計時をリセットし、中断を知らせます。Wi-Fi切断中は再接続後に送信を試みます。電源が切れた場合も計時はゼロに戻り、中断のお知らせは送れません。</p>
+          <p>ゲストWi-Fiで普段使う機器と分けておくと、万一の影響を抑えられます。今回の環境では、スマホを本体と同じゲストWi-Fiに接続すると画面が開きました。ゲスト端末どうしの通信まで遮断する設定では開けません。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="measured" id="measured" aria-labelledby="measured-title">
+      <div class="wrap">
+        <header class="chapter">
+          <p class="tag">実測結果</p>
+          <h2 id="measured-title">計測の安定性と、本体への負荷</h2>
+          <p>設置例の動作確認とは別に、ESP32-C3を家庭のゲストWi-Fi（2.4 GHz）につなぎ、DNS方式で計測しました。以下は試験ごとに異なる版での測定値です。試験公開用のファイルでの結果ではありません。</p>
+        </header>
+        <section class="spread observation" aria-labelledby="reception-title">
+          <div class="label">
+            <h3 id="reception-title">30分間の受信記録</h3>
+            <p class="version">ESP32-C3 ／ 2026年12月11日・07版</p>
+            <p>計測開始後の1,800秒間、毎秒の記録はすべて「計測中」でした。Wi-Fiの再接続もありませんでした。</p>
+          </div>
+          <div class="body">
+            <div class="readings">
+              <div><span>平均受信件数</span><strong>9.88</strong> 件/秒</div>
+              <div><span>計測待ちに戻った回数</span><strong>0</strong> 回</div>
+            </div>
+            <figure class="distribution">
+              <figcaption>1秒ごとの受信件数の内訳 <span>全1,800秒</span></figcaption>
+              <ul>
+                <li><span>8件</span><meter min="0" max="1800" value="6" aria-label="8件だった秒数"></meter><b>6秒</b></li>
+                <li><span>9件</span><meter min="0" max="1800" value="216" aria-label="9件だった秒数"></meter><b>216秒</b></li>
+                <li><span>10件</span><meter min="0" max="1800" value="1573" aria-label="10件だった秒数"></meter><b>1,573秒</b></li>
+                <li><span>11件</span><meter min="0" max="1800" value="5" aria-label="11件だった秒数"></meter><b>5秒</b></li>
+              </ul>
+            </figure>
+            <p class="note">受信件数は、計測に使えた電波のデータ数です。人が動いた回数とは別に数えます。前の秒に送った問い合わせの返事が重なると、1秒に11件届くこともあります。</p>
+            <details>
+              <summary>画面表示中と再起動後の記録</summary>
+              <p>AndroidのFirefoxでダッシュボードを表示したまま比較しました。01版では18分19秒の間に3回、計約77秒間「計測待ち」になりました。受信データの選び方を見直した05版では、18分40秒間に一度も戻らず、画面の更新1,120回すべてで本体の記録と一致しました。</p>
+              <p>通知の処理も変更した08版では、再起動から約42秒で「計測中」に移り、その後60秒間の平均は毎秒9.90件でした。いずれも2026年12月11日の試験です。</p>
+            </details>
+          </div>
+        </section>
+        <section class="spread" aria-labelledby="rate-title">
+          <div class="label">
+            <h3 id="rate-title">毎秒10回にした理由</h3>
+            <p class="version">ESP32-C3 ／ 2026年12月10日・比較用の版</p>
+            <p>通信を減らすために送信の上限を毎秒5回まで下げると、計測に必要なデータが足りず、待ち時間が増えました。</p>
+          </div>
+          <div class="body">
+            <figure class="rate-chart">
+              <figcaption>「計測中」だった時間 <span>各条件148秒</span></figcaption>
+              <div><span>毎秒10回</span><meter min="0" max="148" value="147" aria-label="毎秒10回の計測時間"></meter><b>147秒</b></div>
+              <div><span>毎秒5回</span><meter min="0" max="148" value="54" aria-label="毎秒5回の計測時間"></meter><b>54秒</b></div>
+            </figure>
+            <p>歩いて戻る合図と、椅子から立って座る合図を、各条件で4回ずつ鳴らしました。毎秒10回では8回とも合図の後に反応がありました。毎秒5回では4回で反応し、残りの4回は計測待ちでした。</p>
+            <p class="note">毎秒10回の試験では、8回とも合図の直前3秒間にも反応がありました。合図後の動作で新たに反応したかは区別できず、検知率は算出できません。</p>
+            <details>
+              <summary>比較の手順と毎秒15回の試験</summary>
+              <p>同じC3と設定で、上限を毎秒10回、5回、5回、10回の順に切り替えました。各2分間のうち開始直後と切り替え時を除く74秒間を集計し、合図の後の10秒間に「横切り」か「動き」が一度でも基準を超えたかを調べました。</p>
+              <p>別の試験では、毎秒15回で60秒間の計測を最後まで記録できたのは3回中1回、毎秒10回では3回中3回でした。途中で止まった試験があるため、同じ長さの記録で検知精度を比較できていません。</p>
+            </details>
+          </div>
+        </section>
+        <section class="spread" aria-labelledby="telegram-title">
+          <div class="label">
+            <h3 id="telegram-title">Telegram通知とCPU負荷</h3>
+            <p class="version">ESP32-C3 ／ 2026年12月11日・負荷計測用の版</p>
+            <p>本体がTelegramのボタン操作を待つ時間を最長10秒に延ばし、接続し直す回数を減らしました。通知が発生したら、待ち受けを中断して送信を優先します。</p>
+          </div>
+          <div class="body">
+            <p>平均CPU使用率は<strong>33.62%から23.38%</strong>に下がり、変更前に比べて約30%減りました。通知が発生してからTelegramが受け付けるまでの時間も、6.00秒から3.50秒に短くなりました。</p>
+            <table class="timings">
+              <caption>受信待ちの設定と通知にかかった時間</caption>
+              <thead>
+                <tr><th scope="col">受信待ち</th><th scope="col">平均CPU<br>使用率</th><th scope="col">送信開始<br>まで</th><th scope="col">受付<br>まで</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2秒</th><td>33.62%</td><td>2.98秒</td><td>6.00秒</td></tr>
+                <tr><th scope="row">10秒</th><td>22.81%</td><td>11.01秒</td><td>14.02秒</td></tr>
+                <tr><th scope="row">20秒</th><td>20.24%</td><td>20.98秒</td><td>23.99秒</td></tr>
+                <tr class="adopted"><th scope="row">10秒<span>（通知優先）</span></th><td>23.38%</td><td>0.53秒</td><td>3.50秒</td></tr>
+              </tbody>
+            </table>
+            <p class="note">CPU使用率は4分間の平均です。通知は受信待ちを始めて約2秒後に各条件で1通発生させました。受付までの時間はスマホに表示されるまでの時間とは異なります。</p>
+            <details>
+              <summary>チップの温度と2通目の通知結果</summary>
+              <p>通知優先の4分間で、チップ内部の温度は平均55.1℃、最高55.6℃でした。室温やケース表面の温度は測っていません。1秒ごとのCPU使用率は最大84.2%に達しましたが、240秒を通じて「計測中」が続きました。</p>
+              <p>受信待ちを始めて約7秒後にも試しました。通知発生から0.03秒で送信を始め、2.98秒でTelegramが受け付けました。優先送信した2通は、スマホに各1通ずつ届いたことを確認しました。</p>
+              <p>2秒待ちのCPU使用率は、比較の最初と最後に測った各4分間の平均です。他の条件はそれぞれ4分間を1回測りました。</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="wrap spread" id="replay" aria-labelledby="replay-title">
+      <div class="label">
+        <p class="tag">再現試験</p>
+        <h2 id="replay-title">受信が途切れたら</h2>
+        <p class="version">ESP32-C3 ／ 2026年12月11日・07版相当</p>
+        <p>30分間の実測では受信が途切れなかったため、C3のメモリ上で信号を中断し、復帰までの動作を調べました。</p>
+      </div>
+      <div class="body">
+        <p>試験用の信号を3秒間止めると、判定できなくなってから7秒後に必要なデータがそろいました。この時点を1回目として、1秒ごとに10回続けて安定を確認しました。中断から計測再開までの時間は、変更前の<strong>36秒から16秒</strong>に短くなりました。</p>
+        <table class="recovery">
+          <caption>判定が戻ってからの安定確認時間</caption>
+          <thead><tr><th scope="col">状況</th><th scope="col">計測表示</th><th scope="col"><span class="keep">自動通知</span><wbr>の集計</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">起動・Wi-Fi再接続</th><td>30秒</td><td>30秒</td></tr>
+            <tr><th scope="row">判定できない時間が1〜4秒</th><td>すぐ</td><td>すぐ</td></tr>
+            <tr class="adopted"><th scope="row">安定後の中断が5〜9秒</th><td>10秒</td><td>30秒</td></tr>
+            <tr><th scope="row">中断が10秒以上</th><td>30秒</td><td>30秒</td></tr>
+          </tbody>
+        </table>
+        <p class="note">10秒で表示を再開するのは、直前の30秒間に計測が安定し、接続先や受信条件が変わらなかった場合です。自動通知の集計には時刻の同期も必要です。表の秒数は安定を確認する時間です。無反応の計時を保持する5分には、この確認時間も含めます。</p>
+        <details>
+          <summary>人工信号で「呼吸の候補」の計算速度を比較</summary>
+          <p>C3のメモリ上で50件の人工信号を解析しました。計算の順序と丸め方を保ちながら、繰り返す演算を見直し、1回の処理時間の中央値は239.3ミリ秒から132.6ミリ秒に短縮しました。50件すべてでスコアと推定回数が一致しました。</p>
+          <p>Wi-FiやTelegramを止めて解析処理だけを計測した値です。自然な呼吸を正確に検知できるかは、この試験からは判断できません。</p>
+        </details>
+      </div>
+    </section>
+    <section class="estimates" id="estimates" aria-labelledby="estimates-title">
+      <div class="wrap">
+        <header class="chapter">
+          <p class="tag">試算</p>
+          <h2 id="estimates-title">電力と通信量の目安</h2>
+          <p>ここからは、電流や通信1回あたりのデータ量を仮定した計算です。USB電力計での測定や、ルーターのCPU負荷の測定はしていません。</p>
+        </header>
+        <section class="spread" aria-labelledby="power-title">
+          <div class="label">
+            <h3 id="power-title">電源とバッテリー</h3>
+            <p>USBから5V、平均90〜120mAで給電すると仮定すると、消費電力は<strong>0.45〜0.60W</strong>。30日間つけたままにすると、約0.32〜0.43kWhです。</p>
+            <p class="note">コンセントからUSBに変換するときの損失は含みません。</p>
+          </div>
+          <div class="body">
+            <div class="calculator">
+              <label for="capacity">モバイルバッテリーの容量</label>
+              <div class="answer">
+                <span><b id="capacity-label">2,000</b> mAh</span>
+                <output for="capacity" id="runtime" aria-live="polite">約9.9〜13.2時間</output>
+              </div>
+              <input type="range" id="capacity" min="1000" max="20000" step="500" value="2000" aria-valuetext="2,000 mAh">
+              <div class="scale" aria-hidden="true"><span>1,000 mAh</span><span>20,000 mAh</span></div>
+              <p class="math">電池の公称電圧を3.7V、USBへの変換効率を80%と仮定。使える電力量は <strong id="energy">5.92 Wh</strong> です。</p>
+            </div>
+            <p class="note">容量を変えると、満充電から使える時間を試算できます。電池の劣化や、低負荷での自動停止により、実際には短くなることがあります。</p>
+          </div>
+        </section>
+        <section class="spread" aria-labelledby="traffic-title">
+          <div class="label">
+            <h3 id="traffic-title">ルーターとの通信量</h3>
+            <p>本体1台が毎秒10回送り、毎回返事が届くとした場合の、家庭内での計測用通信の合計です。</p>
+          </div>
+          <div class="body">
+            <table class="traffic">
+              <caption>1往復の大きさから計算した通信量</caption>
+              <thead><tr><th scope="col">方式</th><th scope="col">1往復の仮定</th><th scope="col">毎秒10回の場合</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ping</th><td>60 B ＋ 60 B</td><td>9.60 kbit/s</td></tr>
+                <tr><th scope="row">DNS</th><td>55 B ＋ 71 B</td><td>10.08 kbit/s</td></tr>
+              </tbody>
+            </table>
+            <p class="note">どちらか一方を使います。IPv4の送受信だけを数え、Wi-Fiの制御通信や再送、Telegramの通信は含めていません。実際のDNS応答の大きさやルーターの処理負荷は機種によって変わります。</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="wrap spread limits" id="limits" aria-labelledby="limits-title">
+      <div class="label">
+        <p class="tag">検証の範囲</p>
+        <h2 id="limits-title">この結果の読み方</h2>
+      </div>
+      <div class="body">
+        <p>今回わかったのは、ある住宅で人が動いたときに反応があり、別の試験で計測が30分間続いたことです。部屋の広さや建材、家具の位置によって反応は変わります。</p>
+        <p>無人のときの誤検知率、日常動作の見逃し率、数日間の連続運転は、まだ十分に検証できていません。<strong>反応の有無だけで安否や呼吸の状態を判断することはできません。</strong></p>
+        <details>
+          <summary>ESP32-S3での初期試験</summary>
+          <p>2026年11月22日、スマホの2.4 GHzテザリングとESP32-S3を使い、毎秒約25件を記録しました。2台の間を横切った6区間すべてで反応があり、別の比較用6区間では基準を超えませんでした。しきい値は同じ配置で事前に決めています。</p>
+          <p>合図に合わせて呼吸したとき、4秒と5秒の合図に対して、電波の変化で最も強かった周期はそれぞれ4.00秒、4.76秒でした。自然な呼吸との一致率は未確認です。基板、接続先、通信頻度が異なるため、C3の検知精度には換算できません。</p>
+        </details>
+        <details>
+          <summary>スマホでの接続と設定の引き継ぎ</summary>
+          <p>C3ではAndroidのFirefoxで、家庭のWi-Fiと本体への直接接続の両方でグラフを確認しました。直接接続から家庭のWi-Fiに戻すときは、保存済みの設定で再接続でき、Wi-Fiのパスワードを入力し直す必要はありませんでした。</p>
+          <p>初回配布版では、PCとUSBケーブルを使って本体を更新します。再起動後は、スマホでダッシュボードを開き直して計測の再開を確認します。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span><img src="brand/mamorimi-logo.svg" width="438" height="80" alt="mamorimi"> 技術紹介</span>
+      <a href="#top">ページの先頭へ</a>
+    </div>
+  </footer>
+  <dialog id="plan-dialog" aria-label="ESP32とWi-Fiルーターの設置例">
+    <form method="dialog">
+      <button type="button" id="zoom-toggle" aria-controls="plan-view">拡大する</button>
+      <button autofocus>閉じる</button>
+    </form>
+    <p class="pan-hint">拡大した図はスクロールしてご覧ください。</p>
+    <div class="pan" id="plan-view" tabindex="0" role="region" aria-label="拡大した図はスクロールできます">
+      <img src="images/c3-placement-example.webp" alt="部屋AにESP32-C3、リビングにルーター。引き戸を2枚とも閉め、部屋Bとリビングで試して反応を確認。" width="1536" height="1024">
+    </div>
+  </dialog>
+</body>
+</html>

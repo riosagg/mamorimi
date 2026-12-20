@@ -1,0 +1,68 @@
+# ビルド生成物（マシン固有・再生成可能）
+*.o
+*.obj
+*.a
+*.bin
+*.elf
+*.map
+build/
+managed_components/
+
+# ローカルの SDK 設定、退避ファイル、エディターの一時ファイル
+*sdkconfig*
+# 共有する既定値はファイル名を指定して許可する
+!/firmware/sdkconfig.defaults
+!/firmware/sdkconfig.defaults.esp32c3
+!/firmware/sdkconfig.defaults.esp32s3
+!/experiments/c3-csi-live/sdkconfig.defaults
+!/experiments/c3-csi-live/sdkconfig.defaults.esp32c3
+!/experiments/c3-csi-live/sdkconfig.defaults.esp32s3
+!/experiments/c3-csi-live/sdkconfig.usb-release
+!/experiments/c3-csi-live/sdkconfig.dev-metrics
+!/experiments/c3-csi-live/sdkconfig.local-update
+!/experiments/c3-csi-live/tests/host/sdkconfig.h
+!/experiments/c3-csi-live/tests/storage_host/sdkconfig.h
+
+# 実測データ（家庭の SSID・BSSID を含み得る）
+*.csv
+*.g0.log
+!firmware/partitions.csv
+!experiments/c3-csi-live/partitions.csv
+!/experiments/c3-csi-live/partitions-local-update.csv
+measurements/*
+!measurements/README.md
+
+# 秘匿情報（ディレクトリ・リネーム・退避・エディタの複製も対象）
+secrets*
+.env*
+*.pem
+*.key
+/.codex-attachments/
+/records/guide-originals/
+
+# エディタ・一時ファイル
+*~
+*.bak
+*.orig
+*.swp
+*.swo
+
+# 生成した設定用QRカード（秘密を含む。どのディレクトリでもGitへ登録しない）
+card.html
+setup-wifi.png
+setup-wifi.svg
+setup-page.png
+setup-page.svg
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / エディタ
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 注: dependencies.lock は「依存の固定記録」なのでコミットする（仕様 v0.5.1 §4）

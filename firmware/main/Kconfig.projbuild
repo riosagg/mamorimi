@@ -1,0 +1,40 @@
+menu "G0 measurement"
+
+    config G0_WIFI_NVS_HMAC_KEY_ID
+        int "Wi-Fi settings HMAC eFuse key slot"
+        range 0 5
+        default 0
+        help
+            Wi-Fi 設定用 NVS の暗号鍵を導出する eFuse の BLOCK_KEYn を指定する。
+            事前に読み出し・書き込みを保護した HMAC_UP 鍵を用意する。
+
+    config G0_PING_RATE
+        int "Initial request rate (packets per second)"
+        range 1 200
+        default 50
+        help
+            仕様 §7.1 の比較対象である 25 / 50 / 100 件/秒の初期値。
+            実行中はコンソールコマンド `rN` で即時に変更できる。
+
+    config G0_CSI_QUEUE_LEN
+        int "CSI metadata queue length"
+        range 8 512
+        default 64
+        help
+            コールバックから消費者タスクへ渡すメタデータのキュー長。
+            あふれ件数を G0 の測定項目として記録する。
+
+    config G0_TLS_HOST
+        string "TLS test host"
+        default "api.telegram.org"
+
+    config G0_TLS_PATH
+        string "TLS test path"
+        default "/"
+
+    config G0_SAMPLE_PERIOD_MS
+        int "Heap sampling period during TLS (ms)"
+        range 1 100
+        default 5
+
+endmenu

@@ -1,0 +1,118 @@
+{
+  "dateJst": "2026-11-27",
+  "sdk": "ESP-IDF v5.4.1",
+  "baselineSource": "Prior-agent handoff supplied by user; raw baseline logs not independently rechecked",
+  "runtimeSourceSha256": "05db562437bba8146483af3642ecdf4766b3ce10f04bb8d09382d88f483063f6",
+  "builds": {
+    "esp32c3": {
+      "applicationBytes": 1126112,
+      "applicationRegionBytes": 2097152,
+      "sha256": "6ceeb25c8d6e86777944df2cf3471914634b61f02259cebc5d1c35c020188669",
+      "cpuMHz": 160
+    },
+    "esp32s3": {
+      "applicationBytes": 1065648,
+      "applicationRegionBytes": 2097152,
+      "sha256": "df2054f2b7a081c5e0af5ce9f32b7e1c4e2f8774aab80f2ddbd3a697e6bce65e",
+      "cpuMHz": 240
+    }
+  },
+  "browser": {
+    "browser": "Firefox",
+    "mode": "headed, manual entry",
+    "urlScope": "private LAN, certificate fingerprint verified separately",
+    "samples": [
+      {
+        "trial": 1,
+        "dashboardMs": 8210,
+        "dataMs": 8268
+      },
+      {
+        "trial": 2,
+        "dashboardMs": 8265,
+        "dataMs": 8339
+      },
+      {
+        "trial": 3,
+        "dashboardMs": 8238,
+        "dataMs": 8295
+      },
+      {
+        "trial": 4,
+        "dashboardMs": 8197,
+        "dataMs": 8256
+      },
+      {
+        "trial": 5,
+        "dashboardMs": 8659,
+        "dataMs": 8715
+      }
+    ]
+  },
+  "deviceLogins": [
+    {
+      "verificationMs": 8169,
+      "handlerMs": 8189
+    },
+    {
+      "verificationMs": 8207,
+      "handlerMs": 8213
+    },
+    {
+      "verificationMs": 8195,
+      "handlerMs": 8219
+    },
+    {
+      "verificationMs": 8159,
+      "handlerMs": 8180
+    },
+    {
+      "verificationMs": 8229,
+      "handlerMs": 8236
+    }
+  ],
+  "dummyPbkdf2Ms": [
+    8344,
+    8386,
+    8395,
+    8347,
+    8402
+  ],
+  "telegramButtons": [
+    {
+      "kind": "status",
+      "receiveToSendMs": 1420,
+      "acknowledgeMs": 720,
+      "sendMs": 701,
+      "reusedAcknowledge": true,
+      "reusedSend": true,
+      "acknowledgeStatus": 200,
+      "sendStatus": 200,
+      "result": "ok"
+    },
+    {
+      "kind": "status",
+      "receiveToSendMs": 750,
+      "acknowledgeMs": null,
+      "sendMs": 747,
+      "reusedAcknowledge": null,
+      "reusedSend": true,
+      "acknowledgeStatus": null,
+      "sendStatus": 200,
+      "result": "ok"
+    }
+  ],
+  "resources": {
+    "minimumFreeHeapBytes": 169832,
+    "minimumMainStackFreeBytes": 3080,
+    "minimumTelegramStackFreeBytes": 5728,
+    "panicEvents": 0
+  },
+  "userConfirmed": {
+    "telegramStatusReplyVisible": true,
+    "telegramSettingsMenuVisible": true,
+    "source": "User confirmed both displays on 2026-11-27"
+  },
+  "observedSeconds": 1799,
+  "firstDataCsiPacketsPerSecond": 25
+}

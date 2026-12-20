@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wi-Fi 初期設定 | Mimamori</title>
+  <link rel="stylesheet" href="/setup.css">
+  <script src="/setup.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <header>
+      <p class="brand">Mimamori</p>
+      <h1>Wi-Fi 初期設定</h1>
+    </header>
+    <p id="message" class="message" role="status" hidden></p>
+
+    <form id="login" method="post" hidden>
+      <label for="code">管理コード</label>
+      <p class="hint" id="code-help">本体に同梱されたカードの 16 文字を入力してください。</p>
+      <input id="code" type="password" aria-describedby="code-help" maxlength="24"
+             autocapitalize="characters" spellcheck="false" autocomplete="off" required>
+      <button id="login-button" class="primary" type="submit">設定画面を開く</button>
+    </form>
+
+    <form id="network" method="post" hidden>
+      <p class="hint">自宅の 2.4 GHz Wi-Fi の情報を入力してください。</p>
+      <label for="ssid">Wi-Fi 名（SSID）</label>
+      <input id="ssid" type="text" maxlength="32" autocomplete="off"
+             autocapitalize="none" spellcheck="false" required>
+      <label for="password">Wi-Fi パスワード</label>
+      <div class="password-field">
+        <input id="password" type="password" maxlength="64" autocomplete="off"
+               autocapitalize="none" spellcheck="false" required>
+        <button id="show-password" type="button" aria-controls="password" aria-pressed="false">表示</button>
+      </div>
+      <button id="connect-button" class="primary" type="submit">接続する</button>
+      <p id="remaining" class="time"></p>
+    </form>
+
+    <section id="success" hidden aria-labelledby="success-title">
+      <h2 id="success-title" tabindex="-1">接続できました</h2>
+      <p>Wi-Fi 設定を保存しました。センサーは次の起動から自動で接続します。</p>
+      <p>この画面を閉じ、スマホを自宅の Wi-Fi に戻してください。</p>
+    </section>
+    <noscript><p>ブラウザーで JavaScript を有効にしてから、この画面を開き直してください。</p></noscript>
+  </main>
+</body>
+</html>

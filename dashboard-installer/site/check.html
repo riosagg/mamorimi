@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title data-en="Check your device | mamorimi">本体を確認する | mamorimi</title>
+  <link rel="icon" type="image/svg+xml" href="brand/mamorimi-favicon.svg">
+  <link rel="stylesheet" href="assets/site.css?v=10">
+  <script type="module" src="assets/phone.js?v=1"></script>
+</head>
+<body>
+  <main class="wrap phone-check">
+    <img src="brand/mamorimi-logo.svg" width="164" height="30" alt="mamorimi">
+    <h1><span class="step-number">4</span> <span data-en="Check your device">本体を確認する</span></h1>
+    <p id="phone-error" role="alert" hidden>確認用QRを読み直すか、パソコンの手順4で確認してください。<br><span lang="en">Scan the QR again or use step 4 on your computer.</span></p>
+    <noscript>JavaScriptを有効にしてください。<br><span lang="en">Please enable JavaScript.</span></noscript>
+    <div id="phone-check" hidden>
+      <label class="source-confirm">
+        <input id="from-computer" type="checkbox" autocomplete="off" aria-controls="phone-steps">
+        <span data-en="I scanned the QR in step 4 on my own computer.">自分のパソコンの手順4に表示されたQRを読み取りました</span>
+      </label>
+      <p id="source-hint" class="footnote" data-en="Close this page if someone sent you the link or QR.">人から届いたリンクやQRで開いた場合は、ここで閉じてください。</p>
+      <section id="phone-steps" class="card tls-check" hidden>
+        <ol class="short-steps">
+          <li id="phone-home" hidden>
+            <strong data-en="Open the dashboard in a new tab">別のタブでダッシュボードを開く</strong>
+            <p data-en="Stay on the same Wi-Fi as the device. Keep this tab open. In a new tab, paste the address you saved in step 3 and check it matches.">本体と同じWi-Fiにつなぎます。新しいタブに手順3のアドレスを貼り、開いたアドレスが同じか確認します。</p>
+          </li>
+          <li id="phone-direct" hidden>
+            <strong data-en="Join direct Wi-Fi">直結用Wi-Fiにつなぐ</strong>
+            <p data-en="For the first board, scan ① in step 4. Stay connected without internet. Return here, open the dashboard and check the address matches ②.">1台目は手順4の①で接続し、ネットなしでも接続を続けます。ここに戻って下のボタンを押し、②と同じアドレスか確認します。</p>
+            <a class="button quiet" href="https://192.168.8.1/" target="_blank" rel="noopener noreferrer" data-en="Open dashboard ↗">ダッシュボードを開く ↗</a>
+            <p data-en="For a second board, skip the button above. Join the first board’s direct Wi-Fi and open the second board’s saved address in a new tab.">2台目は上のボタンを使わず、1台目の直結用Wi-Fiにつなぎ、2台目のアドレスを別のタブで開きます。</p>
+          </li>
+          <li>
+            <strong data-en="Copy the fingerprint from your browser">ブラウザーから証明書の番号をコピー</strong>
+            <p data-en="In Firefox, open Advanced → View Certificate on the warning page. Under Fingerprints, copy only the complete SHA-256 value.">警告画面で「詳細設定」→「証明書を表示」を開きます。「フィンガープリント」のSHA-256をすべてコピーします（Firefoxの例）。</p>
+          </li>
+          <li>
+            <strong data-en="Return to this tab">このタブに戻る</strong>
+            <p data-en="Check the number below. Never paste a password.">下のボタンで確認します。パスワードは貼らないでください。</p>
+          </li>
+        </ol>
+        <button class="button primary" id="tls-paste" type="button"><span aria-hidden="true">📋</span><span data-en="Paste and check">貼り付けて確認</span></button>
+        <p id="tls-result" role="status" aria-atomic="true"></p>
+        <label id="tls-manual" hidden>
+          <span data-en="Press and hold in the box and choose Paste.">欄を長押しして貼り付けると確認できます。</span>
+          <input id="tls-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="tls-result">
+        </label>
+        <p id="tls-next" hidden data-en="After login, open Device status. Look for Monitoring and Receiving.">ログイン後、「本体の状態」に「計測中」「受信中」が出たら完了です。</p>
+        <p class="muted" data-en="If the address differs or you can’t check the number, do not log in. Choose Computer in step 4 and start the check there.">アドレスが違う場合や確認できない場合はログインせず、手順4の「パソコンで確認」に戻ります。</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

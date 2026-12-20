@@ -1,0 +1,70 @@
+# mamorimi
+
+[English](docs/languages.md#english) · [简体中文](docs/languages.md#简体中文) · [Español](docs/languages.md#español) · [画面の言語設定](docs/languages.md#日本語)
+
+mamorimiは、カメラやマイクを使わずに、離れて暮らす家族を見守るための無償ソフトです。Wi-Fiの電波の変化から、室内の動きの目安をスマホで確認できます。
+
+通知を受け取るには、ESP32（マイコン）を家庭のWi-Fiにつなぎ、Telegramの通知先を登録します。「[朝、最初に横切ったときだけ知らせる](user-guide/index.html#activity-alert)」「[24時間反応がなければ知らせる](user-guide/index.html#inactivity-alert)」など、暮らしに合わせて通知を設定できます。
+
+Wi-FiルーターとESP32を結ぶ線の近くを通ると、動きに反応しやすくなります。「横切り」や「動き」の感度は、設置場所に合わせて個別に調整できます。
+
+今回の検証では、厚さ約3cmの木製の引き戸を挟んでルーターとESP32を設置しました。引き戸を閉めたままでも、リビングでの動きに反応しました。
+
+[設置例と検証データを見る](user-guide/data.html)
+
+**v0.1 試験公開版 · USB版 `usb-20261220-01`**　[リリースノートと機種別の確認状況](docs/releases/v0.1.md)
+
+## 使い始める
+
+パソコンで本体にmamorimiを書き込み、スマホで計測を始めます。通知を受け取りたい場合は、計測を確認してからTelegramを設定します。
+
+ESP32-C3またはESP32-S3の対応基板（フラッシュメモリ4 MiB以上）、データ通信対応のUSBケーブル、ChromeかEdgeを使えるPC、スマホを用意します。Telegram通知を使う場合は、インターネットにつながる家庭の2.4 GHz Wi-Fiを用意します。
+
+初めて使う方には **ESP32-C3** をおすすめします。実機で設定を残した更新、Wi-Fiの再接続、計測の再開、Telegramの中断通知を確認しました。**ESP32-S3は試験対応**です。この版ではビルドと模擬試験まで確認しています。[機種別の試験記録](docs/development-status.md#v01-試験公開に向けた確認)
+
+ルーターが対応していれば、**家庭内の機器と分離できるゲストWi-Fi**をおすすめします。ダッシュボードを開くときは、スマホも本体と同じゲストWi-Fiにつなぎます。[ゲストWi-Fiの設定と確認](user-guide/index.html#guest-wifi)
+
+1. PCの書き込みページで手元の基板を選び、USBで書き込みます。
+2. QR①でスマホをESP32の設定用Wi-Fiにつなぎ、「家庭のWi-Fi（通常）」を選びます。[スマホのボタン①〜④](user-guide/index.html#wifi)を順に押します。アドレスのコピー後も、④「Wi-Fi設定を保存」が終わるまでスマホのWi-Fiはそのままです。
+3. 保存後、スマホをESP32に登録したルーターのWi-Fiに戻し、PCの書き込みページの[手順4でアドレスと証明書を確認](user-guide/index.html#certificate-warning)します。「確認OK」が出たブラウザーでログインし、[置き場所での反応を確認](user-guide/index.html#measure)します。必要に応じて[かんたん設置チェック](user-guide/index.html#placement-check)で感度を調べます。
+4. Telegramを使う場合はテスト通知を受け取り、ダッシュボードで受信を確認して登録します。自動通知は初期設定でオフです。[受け取りたい通知を選んで保存](user-guide/index.html#notification-rules)します。
+
+> **試験公開版について**　実際の動きと反応が合わないことや、通知が届かないことがあります。安否確認や緊急連絡には別の手段も用意してください。
+
+「反応がなかったら」では、Wi-Fiの切断や計測の途切れを無反応の時間に加えません。復帰確認を含めて5分以内なら続きから、5分を超えるとゼロから数え直します。電源を切った場合もゼロに戻ります。[無反応の通知](user-guide/index.html#inactivity-alert)・[中断のお知らせが届いたら](user-guide/index.html#measurement-interrupted)
+
+本体の更新は、設置先でPCとUSBケーブルを使って行います。再起動でログは消えるので、必要なCSVは更新前に保存してください。[USB更新の手順](user-guide/index.html#firmware-update) · [日本語の利用者ガイド](user-guide/index.html) · [English user guide](user-guide/en.html)
+
+## 免責事項
+
+mamorimiは現状のまま提供されます。ご自身の判断と責任でご利用ください。
+
+開発者および配布者は、動作や検知の精度、通知の到達を含め、いかなる保証もいたしません。mamorimiを利用したこと、または利用できなかったことによって生じた損害について、責任を負いません。ただし、法令または書面による合意に別の定めがある場合は、その定めに従います。
+
+## 配布版を準備する
+
+初回配布版はUSB専用です。C3／S3は同じソースと配布用設定から機種別にビルドします。開発用の診断機能とDNS・UDPの実験設定は含みません。Cloudflare Pages用の一括ZIPと、書き込みページ・日英ガイドの個別ZIPを用意します。[配布物の作成・公開手順](docs/publication.md)
+
+配布するファームウェアを自分でビルドする場合は、書き込みページの「対応ソースを取得」で入手したZIPを展開し、同梱の `SOURCE.md` を参照してください。公開用リポジトリには、実験用の機能や試験用ツールも含まれます。[対応ソースと配布版の照合方法](docs/publication.md#ファームウェアのマニフェスト)
+
+## 開発する
+
+| 場所 | 内容 |
+| --- | --- |
+| [ダッシュボードのファームウェア](experiments/c3-csi-live/README.md) | C3／S3共通の計測、初期設定、暗号化保存、Telegram |
+| [検知機能の開発計画案](docs/detection-roadmap.md) | 第0〜3段階の改善と検証結果、設置時の自動校正、環境変化への対応、実機評価の目標 |
+| [公開用の書き込みページ](dashboard-installer/README.md) | Chrome／EdgeでのUSB書き込みと、基板ごとのQR表示 |
+| [利用者ガイド](user-guide/README.md) | スマホ設定・設置・Telegramの案内と掲載画像の一覧 |
+| [G0/G2計測ファーム](firmware/README.md)・[専用書き込みサイト](installer/README.md) | CSI取得や初期設定を評価するための開発用構成 |
+| [開発状況](docs/development-status.md)・[並行開発の手順](docs/collaboration.md) | 実機試験の範囲、長時間運転や検知精度の評価、担当の分け方 |
+
+ESP-IDFは [v5.4.1](docs/idf-version.txt) を使います。ローカルのビルド設定、機器別の設定用QR、Wi-Fi・Telegramの認証情報、生の計測データは非公開で管理します。
+
+## ライセンス
+
+- **独自コード**はAGPL v3です。書き込みページ、ダッシュボード、利用者ガイド、技術紹介ページのCSS・JavaScriptも含みます。[AGPL v3原文](LICENSE)
+- **自作の文書・画像**はMITです。README、仕様書、利用者ガイド、技術紹介ページの本文・自作図などに適用します。[MIT原文](docs/LICENSE)
+
+Copyright (c) 2026 riosagg。C3／S3のダッシュボード版には、指定したEspressifライブラリとのリンク例外が付きます。[リンク例外](LICENSE-EXCEPTION)
+
+第三者のライブラリと素材は、それぞれのライセンスで提供します。[第三者の表示](THIRD_PARTY_NOTICES)・[ファームウェアの部品表](SBOM.cdx.json)・[書き込みページの部品表](dashboard-installer/SBOM.browser.cdx.json)・[配布時の扱い](docs/licensing.md)

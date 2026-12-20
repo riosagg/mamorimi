@@ -1,0 +1,39 @@
+mamorimi 利用者ガイドの画像
+
+ガイドの本文とmamorimi独自の画像は、MITライセンス（LICENSE）で提供します。
+ガイドのスタイルとスクリプトは、AGPL v3（ZIP内の LICENSE-CODE）で提供します。
+
+ダッシュボードの設定手順に掲載した画面例は、mamorimiのUSB配布用画面を使って撮影しました。表示されている数値やグラフは説明用のデータです。
+
+検証データの設置図は位置関係を簡略化したものです。グラフと表はESP32-C3開発版の実測値を1分ごとに集計し、日本時間で表示しています。
+
+Firefoxの証明書警告とTelegramの「START BOT」は、利用手順を説明するために画面から切り出しています。英語版のFirefox画像は、検証用の証明書を使って撮影しました。製品の画面や商標に関する権利は、それぞれの権利者に帰属します。
+
+Mozillaの商標ガイドライン
+https://www.mozilla.org/en-US/foundation/trademarks/policy/
+
+Telegramの公式情報
+https://telegram.org/press
+
+Telegram公式アプリ一覧へ進むQRは、このガイドのために作成した画像です。
+https://telegram.org/apps
+
+mamorimi user guide image credits
+
+The guide text and original mamorimi images are available under the MIT license (LICENSE).
+The guide styles and scripts are available under the AGPL v3 (LICENSE-CODE in the ZIP).
+
+The dashboard settings examples show the USB release interface with sample values and graphs.
+
+The placement diagram on the test results page is schematic. The chart and table show one-minute aggregates from an ESP32-C3 development build, with times in Japan Standard Time.
+
+The Firefox certificate warning and Telegram’s “START BOT” button are excerpts from screenshots used to illustrate the setup steps. The English Firefox screenshots use a test certificate. Rights in the product interfaces and trademarks belong to their respective owners.
+
+Mozilla trademark guidelines
+https://www.mozilla.org/en-US/foundation/trademarks/policy/
+
+Official Telegram information
+https://telegram.org/press
+
+The QR code linking to the official Telegram apps was created for this guide.
+https://telegram.org/apps

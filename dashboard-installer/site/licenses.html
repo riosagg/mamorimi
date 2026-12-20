@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>mamorimi ライセンス・使用ライブラリ / Licenses and dependencies</title>
+  <link rel="icon" type="image/svg+xml" href="brand/mamorimi-favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/mamorimi-touch.png">
+  <link rel="stylesheet" href="assets/site.css?v=6">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><img src="brand/mamorimi-logo.svg" width="438" height="80" alt="mamorimi"></a>
+    </div>
+  </header>
+
+  <main class="wrap license-page">
+    <div class="license-intro">
+      <h1>ライセンス・使用ライブラリ <span lang="en">Licenses and dependencies</span></h1>
+      <p class="license-version">ファームウェアの版 / <span lang="en">Firmware version</span> <code>{{ firmware_version }}</code></p>
+    </div>
+
+    <section class="license-section" aria-labelledby="project-license-title">
+      <h2 id="project-license-title">mamorimiのライセンス <span lang="en">mamorimi license</span></h2>
+      <ul class="license-links">
+        <li><a href="LICENSE">独自コード（AGPL v3） / <span lang="en">Project code (AGPL v3)</span></a></li>
+        <li><a href="LICENSE-DOCS">自作の文書・画像（MIT） / <span lang="en">Original documentation and images (MIT)</span></a></li>
+        <li><a href="LICENSE-EXCEPTION">リンク例外 / <span lang="en">Linking exception</span></a></li>
+        <li><a href="source/mamorimi-source.zip">対応ソースを取得 / <span lang="en">Download corresponding source</span></a></li>
+        <li><a href="SOURCE.md">ソースの入手・ビルド手順 / <span lang="en">Source and build instructions</span></a></li>
+      </ul>
+    </section>
+
+    <section class="license-section" aria-labelledby="firmware-licenses-title">
+      <h2 id="firmware-licenses-title">ファームウェア・関連ツール <span lang="en">Firmware and related tools</span></h2>
+      <p class="license-scroll-hint">表を横にスクロールすると、原文へのリンクが表示されます。 <span lang="en">Scroll across the table for the notice links.</span></p>
+      <div class="license-table-scroll" role="region" aria-labelledby="firmware-licenses-title" tabindex="0">
+        <table class="license-table">
+          <thead>
+            <tr>
+              <th scope="col">部品 <span lang="en">Component</span></th>
+              <th scope="col">版 <span lang="en">Version</span></th>
+              <th scope="col">ライセンス <span lang="en">License</span></th>
+              <th scope="col">用途 <span lang="en">Use</span></th>
+              <th scope="col">原文 <span lang="en">Notices</span></th>
+            </tr>
+          </thead>
+          <tbody lang="en">
+<!-- firmware license rows -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="license-section" aria-labelledby="browser-licenses-title">
+      <h2 id="browser-licenses-title">書き込みページ <span lang="en">Browser installer</span></h2>
+      <div class="license-table-scroll" role="region" aria-labelledby="browser-licenses-title" tabindex="0">
+        <table class="license-table">
+          <thead>
+            <tr>
+              <th scope="col">部品 <span lang="en">Component</span></th>
+              <th scope="col">版 <span lang="en">Version</span></th>
+              <th scope="col">ライセンス <span lang="en">License</span></th>
+              <th scope="col">原文 <span lang="en">Notices</span></th>
+            </tr>
+          </thead>
+          <tbody lang="en">
+<!-- browser license rows -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="license-section" aria-labelledby="notices-title">
+      <h2 id="notices-title">著作権表示・部品表 <span lang="en">Notices and SBOMs</span></h2>
+      <ul class="license-links">
+        <li><a href="THIRD_PARTY_NOTICES">第三者のライセンスと補足 / <span lang="en">Third-party notices</span></a></li>
+        <li><a href="licenses/manifest.json">原文の一覧と取得元 / <span lang="en">Notice manifest</span></a></li>
+        <li><a href="SBOM.cdx.json">ファームウェアの部品表 / <span lang="en">Firmware SBOM</span></a></li>
+        <li><a href="SBOM.browser.cdx.json">書き込みページの部品表 / <span lang="en">Browser SBOM</span></a></li>
+      </ul>
+      <details class="small-detail">
+        <summary>その他の同梱原文 / <span lang="en">Additional notices</span></summary>
+        <ul lang="en">
+<!-- other license documents -->
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <a href="index.html">書き込みページに戻る / <span lang="en">Back to the installer</span></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Name, Type, SubType, Offset, Size
+nvs,data,nvs,0x9000,0x6000
+phy_init,data,phy,0xf000,0x1000
+factory,app,factory,0x10000,0x200000
+nvs_secure,data,nvs,0x210000,0x8000
+nvs_state,data,nvs,0x218000,0x3000

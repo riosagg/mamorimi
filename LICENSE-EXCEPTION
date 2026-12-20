@@ -1,0 +1,39 @@
+mamorimi ESP-IDF linking exception
+
+Copyright (c) 2026 riosagg
+Additional permission under section 7 of the GNU Affero General Public
+License, version 3.
+
+The copyright holders of the mamorimi C3/S3 dashboard firmware grant
+permission to link their covered code with the unmodified Espressif object
+libraries identified below and to convey the resulting firmware in object
+code form under the AGPL v3 with this additional permission. The listed
+libraries may be conveyed under their original licenses with the required
+copyright and license notices.
+
+When complying with the Corresponding Source requirements of sections 6
+and 13 for that firmware, you may omit only the implementation source of
+the listed object libraries. You must provide all other Corresponding
+Source as required by the AGPL v3, including the covered mamorimi code and
+its modifications, the required build and installation scripts, and the
+information needed to obtain and use the listed libraries. The original
+license conditions for third-party materials apply.
+
+The permission is limited to the following archives distributed with ESP-IDF
+v5.4.1.
+
+  Espressif esp32-wifi-lib, commit 3b8d9c40491730667c835dcbb03e1c224ba19941
+    esp32c3/libcore.a
+    esp32c3/libmesh.a
+    esp32c3/libnet80211.a
+    esp32c3/libpp.a
+    esp32s3/libcore.a
+    esp32s3/libnet80211.a
+    esp32s3/libpp.a
+
+  Espressif esp-phy-lib, commit aa6bac1e0a83ea70fa3f03a72041efddaeb7b898
+    esp32c3/libphy.a
+    esp32s3/libphy.a
+
+See SOURCE.md for the source locations in the release and THIRD_PARTY_NOTICES
+for the notices applicable to the libraries.

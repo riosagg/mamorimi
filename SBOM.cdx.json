@@ -1,0 +1,828 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:71cd209b-2ef5-4b8e-b219-a970873d38cf",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-27T01:03:28Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "mamorimi",
+      "name": "mamorimi",
+      "version": "unreleased",
+      "licenses": [
+        {
+          "license": {
+            "id": "AGPL-3.0-only"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2026 riosagg"
+    },
+    "properties": [
+      {
+        "name": "mamorimi:sourceBaseline",
+        "value": "8a35c0b52c8d510a13172be33519efa8ee7c5765"
+      },
+      {
+        "name": "mamorimi:additionalPermissions",
+        "value": "LICENSE-EXCEPTION"
+      },
+      {
+        "name": "mamorimi:coverage",
+        "value": "Manually maintained direct dependencies and principal SDK/runtime components for ESP32-C3/S3 plus PC QR/serial tools. Full platform/wheel/CI transitive graphs and per-release file-level binary inventories are outside this snapshot."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "framework",
+      "bom-ref": "esp-idf",
+      "name": "ESP-IDF",
+      "version": "5.4.1",
+      "scope": "required",
+      "description": "Espressif framework; third-party components retain their separate licenses.",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-idf/tree/4c2820d377d1375e787bcef612f0c32c1427d183"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware SDK"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/esp-idf-APACHE-2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "mdns",
+      "name": "espressif/mdns",
+      "version": "1.15.1",
+      "scope": "required",
+      "description": "dashboard firmware; managed component",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-protocols/tree/587888b46aa6a6fd31d69144a6d36079b7adcbb0/components/mdns"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "dashboard firmware; managed component"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/mdns-APACHE-2.0.txt"
+        },
+        {
+          "name": "mamorimi:componentHash",
+          "value": "2fa43caa78cc170842255bc7bf71f306bc815cae12e9496bfb12372423019ac7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "freertos",
+      "name": "FreeRTOS-Kernel",
+      "version": "10.5.1",
+      "scope": "required",
+      "description": "firmware RTOS",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/freertos/FreeRTOS-Kernel"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware RTOS"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/freertos-MIT.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lwip",
+      "name": "lwIP (Espressif fork)",
+      "version": "2.2.0",
+      "scope": "required",
+      "description": "firmware TCP/IP",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-lwip/tree/fa4dffdfac52587a26c1f29258376df750cf8474"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware TCP/IP"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/lwip-BSD-3-Clause.txt"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/lwip-linked-notices.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "mbedtls",
+      "name": "Mbed TLS (Espressif fork)",
+      "version": "3.6.2",
+      "scope": "required",
+      "description": "firmware TLS and password verification",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/mbedtls/tree/98fcfd6d2cea90d306e8fde8e5bffd6087c9cda8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware TLS and password verification"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/mbedtls-APACHE-2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "cjson",
+      "name": "cJSON",
+      "version": "1.7.18",
+      "scope": "required",
+      "description": "firmware JSON and host tests",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/DaveGamble/cJSON/tree/acc76239bee01d8e9c858ae2cab296704e52d916"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware JSON and host tests"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/cjson-MIT.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "http-parser",
+      "name": "HTTP Parser",
+      "version": "2.7.0",
+      "scope": "required",
+      "description": "firmware HTTP",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/http_parser"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware HTTP"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/http-parser-MIT.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "wpa",
+      "name": "wpa_supplicant",
+      "version": "2.10",
+      "scope": "required",
+      "description": "BSD terms apply to the upstream supplicant; Espressif additions can have Apache-2.0 headers and fastpbkdf2 has CC0-1.0 headers.",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause AND Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/wpa_supplicant"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware Wi-Fi authentication"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/wpa-supplicant-BSD-3-Clause.txt"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/wpa-supplicant-linked-notices.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "fastpbkdf2",
+      "name": "fastpbkdf2 (SDK copy)",
+      "version": "esp-idf-v5.4.1",
+      "scope": "optional",
+      "description": "SDK Wi-Fi authentication; configuration dependent",
+      "licenses": [
+        {
+          "expression": "CC0-1.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/wpa_supplicant/esp_supplicant/src/crypto/fastpbkdf2.c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "SDK Wi-Fi authentication; configuration dependent"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/CC0-1.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "tlsf",
+      "name": "TLSF (Espressif fork)",
+      "version": "ba64d198a845df70b481e2c55004521ca643dea6",
+      "scope": "required",
+      "description": "firmware allocator",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/tlsf/tree/ba64d198a845df70b481e2c55004521ca643dea6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware allocator"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/tlsf-BSD-3-Clause.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "newlib",
+      "name": "Newlib",
+      "version": "4.3.0",
+      "scope": "required",
+      "description": "firmware C library; toolchain",
+      "licenses": [
+        {
+          "license": {
+            "name": "Newlib license collection; see COPYING.NEWLIB"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/newlib"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware C library; toolchain"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/newlib-toolchain-COPYING.NEWLIB"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "gcc-runtime",
+      "name": "GCC runtime (libgcc/libstdc++)",
+      "version": "14.2.0",
+      "scope": "required",
+      "description": "firmware compiler runtime; esp-14.2.0_20241119",
+      "licenses": [
+        {
+          "expression": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/crosstool-NG/releases/tag/esp-14.2.0_20241119"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware compiler runtime; esp-14.2.0_20241119"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/gcc-runtime-GPL-3.0.txt"
+        },
+        {
+          "name": "mamorimi:exceptionFile",
+          "value": "licenses/gcc-runtime-exception-3.1.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "wifi",
+      "name": "esp32-wifi-lib",
+      "version": "3b8d9c40491730667c835dcbb03e1c224ba19941",
+      "scope": "required",
+      "description": "firmware vendor binary library",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp32-wifi-lib/tree/3b8d9c40491730667c835dcbb03e1c224ba19941"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware vendor binary library"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/esp-wifi-APACHE-2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "phy",
+      "name": "esp-phy-lib",
+      "version": "aa6bac1e0a83ea70fa3f03a72041efddaeb7b898",
+      "scope": "required",
+      "description": "firmware vendor binary library",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-phy-lib/tree/aa6bac1e0a83ea70fa3f03a72041efddaeb7b898"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware vendor binary library"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/esp-phy-APACHE-2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "coex",
+      "name": "esp-coex-lib",
+      "version": "bd19cd56bc0831a33d1fcad338f32859f6fd7d45",
+      "scope": "required",
+      "description": "firmware vendor binary library",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-coex-lib/tree/bd19cd56bc0831a33d1fcad338f32859f6fd7d45"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware vendor binary library"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/esp-coex-APACHE-2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xtensa",
+      "name": "Xtensa/Cadence HAL and support headers",
+      "version": "esp-idf-v5.4.1",
+      "scope": "required",
+      "description": "ESP32-S3 kernel port and CPU support, including libxt_hal.a",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-idf/tree/4c2820d377d1375e787bcef612f0c32c1427d183/components/xtensa"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/foss-xtensa/xtensa-hal/tree/b014610edd0096a0fbba4adbbbe124aa0d4a9158"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "S3 kernel and CPU support"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/xtensa-MIT.txt"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/xtensa-hal-MIT.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdmmc",
+      "name": "SD/MMC support (OpenBSD-derived portions)",
+      "version": "esp-idf-v5.4.1",
+      "scope": "optional",
+      "description": "SDK component; linker/configuration dependent",
+      "licenses": [
+        {
+          "expression": "ISC AND Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/sdmmc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "SDK component; linker/configuration dependent"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/sdmmc-ISC-notices.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "micro-ecc",
+      "name": "micro-ecc",
+      "version": "1.1",
+      "scope": "optional",
+      "description": "SDK bootloader component; configuration dependent",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/kmackay/micro-ecc/tree/24c60e243580c7868f4334a1ba3123481fe1aa48"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "SDK bootloader component; configuration dependent"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/micro-ecc-BSD-2-Clause.txt"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "mozilla-ca",
+      "name": "Mozilla CA certificate bundle (curl extraction)",
+      "version": "2024-09-24",
+      "scope": "required",
+      "description": "firmware HTTPS trust data",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-idf/blob/4c2820d377d1375e787bcef612f0c32c1427d183/components/mbedtls/esp_crt_bundle/cacrt_all.pem"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "firmware HTTPS trust data"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/MPL-2.0.txt"
+        },
+        {
+          "name": "mamorimi:sourceNotice",
+          "value": "licenses/mozilla-ca-source-notice.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "qrcode",
+      "name": "qrcode",
+      "version": "8.2",
+      "scope": "required",
+      "description": "Includes original Kazuhiko Arase MIT attribution in its upstream license file.",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause AND MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/lincolnloop/python-qrcode/tree/v8.2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "PC QR-generation tool"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/qrcode-LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pillow",
+      "name": "Pillow",
+      "version": "13.0.0",
+      "scope": "required",
+      "description": "Upstream distribution license also contains bundled codec/native-library notices.",
+      "licenses": [
+        {
+          "expression": "MIT-CMU"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/python-pillow/Pillow/tree/13.0.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "PC QR PNG-generation tool"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/pillow-LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pyserial",
+      "name": "pyserial",
+      "version": "3.5",
+      "scope": "required",
+      "description": "PC serial capture and QR-generation tools",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/pyserial/pyserial/tree/v3.5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "PC serial capture and QR-generation tools"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/pyserial-LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "colorama",
+      "name": "colorama",
+      "version": "0.4.6",
+      "scope": "optional",
+      "description": "qrcode dependency on Windows",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/tartley/colorama/tree/0.4.6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "qrcode dependency on Windows"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/colorama-LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "esptool",
+      "name": "esptool",
+      "version": "4.14.0",
+      "scope": "required",
+      "description": "PC build/flash tool observed in the IDF environment",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-or-later"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esptool/tree/v4.14.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "mamorimi:role",
+          "value": "PC build/flash tool observed in the IDF environment"
+        },
+        {
+          "name": "mamorimi:licenseFile",
+          "value": "licenses/esptool-GPL-2.0.txt"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "mamorimi",
+      "dependsOn": [
+        "esp-idf",
+        "mdns",
+        "qrcode",
+        "pillow",
+        "pyserial",
+        "esptool"
+      ]
+    },
+    {
+      "ref": "esp-idf",
+      "dependsOn": [
+        "freertos",
+        "lwip",
+        "mbedtls",
+        "cjson",
+        "http-parser",
+        "wpa",
+        "fastpbkdf2",
+        "tlsf",
+        "newlib",
+        "gcc-runtime",
+        "wifi",
+        "phy",
+        "coex",
+        "xtensa",
+        "sdmmc",
+        "micro-ecc",
+        "mozilla-ca"
+      ]
+    },
+    {
+      "ref": "mdns",
+      "dependsOn": [
+        "esp-idf",
+        "lwip"
+      ]
+    },
+    {
+      "ref": "qrcode",
+      "dependsOn": [
+        "pillow",
+        "colorama"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "mamorimi"
+      ]
+    }
+  ]
+}

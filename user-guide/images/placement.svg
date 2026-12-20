@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 316" fill="none">
+  <!-- SPDX-License-Identifier: MIT. Simplified placement diagram, not to scale. -->
+  <defs>
+    <pattern id="floor" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 0V28" stroke="#658667" stroke-width="1.5" opacity=".16"/>
+    </pattern>
+    <g id="door">
+      <rect x="-7" y="-32" width="14" height="64" rx="2" fill="#e88c3f" stroke="#713c12" stroke-width="2"/>
+      <path d="M-2-28V28M2-28V28" stroke="#ffe3a7" stroke-width="2"/>
+    </g>
+  </defs>
+  <path d="M14 14H254V52H586V266H254V302H14Z" fill="#fffdf2"/>
+  <path d="M14 174H254V302H14Z" fill="#e7ebdf"/>
+  <path d="M254 52H586V266H254Z" fill="url(#floor)"/>
+  <path d="M14 14H254V52H586V266H254V302H14Z" stroke="#96b8a2" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M254 52V266M14 174H254" stroke="#96b8a2" stroke-width="6"/>
+  <use href="#door" x="254" y="119"/>
+  <use href="#door" x="254" y="222"/>
+  <path d="M76 63L503 195" stroke="#62ac72" stroke-width="33" opacity=".19"/>
+  <path d="M76 63L503 195" stroke="#186344" stroke-dasharray="6 9" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- ESP32-C3 board -->
+  <g transform="translate(41 42)">
+    <rect width="70" height="42" rx="6" fill="#155641"/>
+    <rect x="35" y="8" width="25" height="26" rx="2" fill="#e4f1df" stroke="#79a187" stroke-width="2"/>
+    <rect x="-4" y="13" width="16" height="16" rx="2" fill="#b5c9bd" stroke="#547264" stroke-width="2"/>
+    <path d="M8 5H64M8 37H64" stroke="#ffda89" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 6"/>
+    <path d="M18 15H29V27H18Z" fill="#102f25"/>
+    <circle cx="23" cy="10" r="2" fill="#b1eb76"/>
+  </g>
+  <!-- Home router -->
+  <g transform="translate(503 195)" stroke-linecap="round">
+    <path d="M-28-6L-32-37M28-6L32-37" stroke="#133e30" stroke-width="6"/>
+    <rect x="-40" y="-10" width="80" height="25" rx="6" fill="#155641"/>
+    <path d="M-29 3H-26M-18 3H-15M-7 3H-4" stroke="#cdf689" stroke-width="4"/>
+    <path d="M17 3H29" stroke="#96c9a5" stroke-width="4"/>
+    <path d="M-15-33Q0-46 15-33M-8-26Q0-33 8-26M0-19H.1" stroke="#145943" stroke-width="4.5"/>
+  </g>
+  <!-- Path through the living room -->
+  <path d="M351 229Q346 171 362 128L375 94M359 102L376 91L382 110" stroke="#ab511d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="357" cy="150" r="31" fill="#ffdfa9" stroke="#fffdf2" stroke-width="4"/>
+  <g stroke="#74320e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="361" cy="134" r="4.5" fill="#74320e" stroke="none"/>
+    <path d="M342 150L348 143L358 141L365 149L373 150M358 142L354 153L364 159L366 169M354 154L350 164L341 168"/>
+  </g>
+</svg>

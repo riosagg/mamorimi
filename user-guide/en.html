@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install mamorimi on your ESP32, set up Wi-Fi on your phone, and receive your first Telegram notification.">
+  <title>Setup and Telegram notifications | mamorimi User Guide</title>
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="icon" type="image/svg+xml" href="brand/mamorimi-favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/mamorimi-touch.png">
+  <link rel="stylesheet" href="guide.css?v=6">
+  <script src="guide.js?v=3" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="mamorimi user guide, back to top"><img src="brand/mamorimi-logo.svg" width="438" height="80" alt="mamorimi"></a>
+      <span class="mast-label">User guide</span>
+      <nav class="mast-actions" aria-label="Guide links">
+        <a class="help-link" href="data-en.html">Test results</a>
+        <a class="help-link" href="index.html" lang="ja" hreflang="ja">日本語</a>
+        <a class="help-link" href="#help">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="intro">
+      <div class="wrap intro-inner">
+        <div>
+          <h1>Set up mamorimi<br><span>and get Telegram alerts</span></h1>
+          <p class="intro-copy">Install mamorimi on your ESP32 from a computer, then check that it’s receiving data on your phone. Once it’s working, you can set up Telegram alerts.</p>
+          <div class="intro-links">
+            <a class="start" href="#write">Start setup <span aria-hidden="true">↓</span></a>
+            <a href="#telegram">Already monitoring? Set up Telegram <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <section class="kit" aria-labelledby="kit-title">
+          <h2 id="kit-title">What you need</h2>
+          <ul>
+            <li><strong>ESP32-C3 (recommended) or ESP32-S3 (experimental)</strong><span>A board with at least 4 MB of flash memory and a USB data cable. We tested this release on C3 hardware only.</span></li>
+            <li><strong>A computer</strong><span>Use Chrome or Edge.</span></li>
+            <li><strong>A phone and home Wi-Fi</strong><span>Have the name and password for your 2.4 GHz Wi-Fi network ready.</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="wrap layout">
+      <nav class="contents" aria-label="Guide contents">
+        <p>In this guide</p>
+        <ol>
+          <li><a href="#write"><span>1</span>Install on the board</a></li>
+          <li><a href="#wifi"><span>2</span>Set up Wi-Fi</a></li>
+          <li><a href="#measure"><span>3</span>Check monitoring</a></li>
+          <li><a href="#telegram"><span>4</span>Set up Telegram</a></li>
+        </ol>
+        <a class="contents-help" href="#dashboard-settings">Dashboard settings</a>
+        <a class="contents-help" href="#notification-rules">Set up alerts and repeats</a>
+        <a class="contents-help" href="#firmware-update">Update your device via USB</a>
+        <a class="contents-help" href="#help">Troubleshooting</a>
+      </nav>
+
+      <div class="chapters">
+        <p class="note"><strong>Trial release</strong> mamorimi can miss activity, report activity in an empty room or fail to deliver an alert. Arrange a separate way to check on someone or call for help. <a href="#disclaimer">Disclaimer</a></p>
+        <p class="photo-note">Choose <strong>EN</strong> on the installer and <strong>English</strong> on the device setup page or dashboard. Some screenshots use example data. Tap an image to enlarge it.</p>
+        <section class="chapter" id="write" aria-labelledby="write-title">
+          <header class="chapter-head"><span class="chapter-num" aria-hidden="true">1</span><h2 id="write-title">Install mamorimi from your computer</h2></header>
+          <h3>Connect the board by USB</h3>
+          <p>Connect the board to your computer and open the mamorimi installer in Chrome or Edge.</p>
+          <!-- The release builder inserts the installer URL when it is available. -->
+          <a id="installer-link" class="installer-link" target="_blank" rel="noopener noreferrer">Open the mamorimi installer ↗</a>
+          <ol class="instructions">
+            <li>Check the model printed on the board. Select C3 or S3 on the installer page, then click <strong>Select USB and flash</strong>.</li>
+            <li>Choose the board in the USB device list and click <strong>Connect</strong>. If the list opens again, select the same board.</li>
+          </ol>
+          <figure class="shot wide"><a data-zoom href="images/en/board-select.png"><img src="images/en/board-select.png" width="1668" height="801" alt="Installer with ESP32-C3 selected and the Select USB and flash button below the model choices."></a></figure>
+
+          <h3 id="replace-software">If the installer asks whether to replace the current software</h3>
+          <p>You may see this prompt during a first installation if the board came with software already installed. To keep that software or its settings, select <strong>Cancel without installing</strong>.</p>
+          <p>To continue, check what will be erased and select <strong>Erase and install mamorimi</strong>. If the settings area is empty, the button reads <strong>Install mamorimi</strong>. If installation starts without a prompt, leave the USB cable connected until it finishes.</p>
+          <figure class="shot medium"><a data-zoom href="images/en/replace-confirmation.png"><img src="images/en/replace-confirmation.png" width="840" height="633" loading="lazy" alt="The replacement dialog shows the amount to erase, a More details option, and buttons to cancel or install."></a><figcaption>The C3 we tested had 8 KB of settings and startup data to erase. The amount varies by board.</figcaption></figure>
+
+          <h3>Save the encryption key during first-time setup</h3>
+          <p>If the board needs a new key, the installer asks you to save it after verifying the write. The key protects the board’s Wi-Fi settings. <strong>Once saved, the key cannot be erased or replaced.</strong> If you fully erased a board that previously ran mamorimi, the installer asks whether to reuse its key.</p>
+          <p>You can still install other software over USB after saving the key.</p>
+          <details><summary>What happens if I install other software?</summary><div class="detail-body">
+            <p>The key stays in <code>KEY5</code>, a dedicated eFuse block inside the chip. <strong>Other compatible software can reuse the key on the same board.</strong></p>
+            <p>Software that needs to write its own key to that block cannot write a new key there.</p>
+            <p>To reconnect to the same router without re-entering its password, the board must still have the saved Wi-Fi settings, and the new software must support mamorimi’s storage format.</p>
+            <p>Erasing the entire flash memory clears the Wi-Fi and Telegram settings. If you install mamorimi again on the same board, it can reuse the key.</p>
+          </div></details>
+          <p>Confirm that you have the right board before saving the key. When the device-specific QR codes appear on your computer, start setup on your phone. <strong>Keep the installer open on your computer until you log in.</strong></p>
+        </section>
+
+        <section class="chapter" id="wifi" aria-labelledby="wifi-title">
+          <header class="chapter-head"><span class="chapter-num" aria-hidden="true">2</span><h2 id="wifi-title">Set up home Wi-Fi on your phone</h2></header>
+          <aside class="guest-wifi" id="guest-wifi" aria-labelledby="guest-wifi-title">
+            <h3 id="guest-wifi-title">We recommend an isolated guest network</h3>
+            <p>Keeping mamorimi separate from your other home devices helps protect your computers and phones if mamorimi has a security issue.</p>
+            <ol class="instructions">
+              <li><strong>Set up your router.</strong> If your router supports it, enable 2.4 GHz guest Wi-Fi. Use a different password from your main Wi-Fi and block guest access to devices on your home network.</li>
+              <li><strong>Connect mamorimi.</strong> In the device setup, choose <strong>Home Wi-Fi (standard)</strong> and enter the guest network’s name and password.</li>
+            </ol>
+            <details><summary>Check the dashboard and notifications</summary><div class="detail-body">
+              <p><strong>To open the dashboard</strong>, connect your phone to the same guest Wi-Fi. If your router blocks connections between guest devices, it also blocks your phone’s connection to mamorimi.</p>
+              <p><strong>For Telegram notifications</strong>, check that the guest network has internet access. Family members can receive notifications over their usual Wi-Fi or mobile data.</p>
+            </div></details>
+          </aside>
+          <h3>Connect your phone to the ESP32 setup Wi-Fi</h3>
+          <p>On your computer, return to the installer tab and find step 2. Open the QR scanner in your phone’s Wi-Fi settings and scan <strong>QR ① ESP32 setup Wi-Fi</strong>.</p>
+          <p>Tap <strong>Join</strong> or <strong>Connect</strong>. Stay on the network starting with “mamorimi-” even if your phone says there’s no internet connection.</p>
+          <figure class="shot medium"><a data-zoom href="images/en/setup-qr.png"><img src="images/en/setup-qr.png" width="1155" height="668" loading="lazy" alt="Setup QR ① with the backup QR ② collapsed underneath."></a><figcaption>The QR code and Wi-Fi name are hidden in this example.</figcaption></figure>
+
+          <h3>Choose Home Wi-Fi (standard)</h3>
+          <p>On Android, tap the <strong>Sign in to Wi-Fi network</strong> notification. When the setup page opens, choose <strong>Home Wi-Fi (standard)</strong>.</p>
+          <details><summary>What if I don’t see a sign-in notification?</summary><div class="detail-body">
+            <p>Open your phone’s Wi-Fi settings, tap the device’s network, and choose <strong>Sign in</strong> if offered.</p>
+            <p>If setup still doesn’t open, expand <strong>Backup QR ②</strong> on your computer. Stay on the device Wi-Fi and scan ② with your phone.</p>
+          </div></details>
+          <figure class="shot medium"><a data-zoom href="images/en/connection-mode.png"><img src="images/en/connection-mode.png" width="513" height="504" loading="lazy" alt="Choose Home Wi-Fi (standard) or Direct to phone (experimental)."></a></figure>
+          <p>To try mamorimi without a router, <a href="#direct">connect your phone directly using one or two ESP32 boards</a>.</p>
+
+          <h3>Tap buttons ① to ④ in order on your phone</h3>
+          <p><strong>Keep your phone on the ESP32 setup Wi-Fi until ④ finishes saving.</strong> The router details in ② are for the ESP32.</p>
+          <div class="pair">
+            <div><h4>① Save password</h4>
+              <p>Choose a dashboard password with <strong>at least 12 characters and no more than 72 bytes in UTF-8</strong>. Each English letter takes one byte. Most Japanese characters take three.</p>
+              <p>Use this password later to log in to the dashboard.</p>
+              <figure class="shot"><a data-zoom href="images/en/dashboard-password.png"><img src="images/en/dashboard-password.png" width="513" height="299" loading="lazy" alt="New password field and the Save password button."></a></figure></div>
+            <div><h4>② Test connection</h4>
+              <p>Enter your router’s <strong>2.4 GHz Wi-Fi name and password</strong>. If you’re using the router’s defaults, check its label.</p>
+              <p>Button ③ appears below once the ESP32 connects.</p>
+              <figure class="shot"><a data-zoom href="images/en/wifi-settings.png"><img src="images/en/wifi-settings.png" width="513" height="434" loading="lazy" alt="Network name and Wi-Fi password fields above the Test connection button."></a></figure></div>
+          </div>
+          <h3 id="save-wifi">Copy the dashboard address before saving</h3>
+          <p><strong>Don’t open the address yet.</strong> Stay on this screen until ④ finishes saving.</p>
+          <div class="pair actions">
+            <figure class="shot"><figcaption><strong>③ Copy address</strong>A check mark appears when the address is copied, and ④ appears below.</figcaption><a data-zoom href="images/en/copy-address.png"><img src="images/en/copy-address.png" width="513" height="189" loading="lazy" alt="The ③ Copy address button appears after the ESP32 connects to the router."></a></figure>
+            <figure class="shot"><figcaption><strong>④ Save Wi-Fi settings</strong>The setup page may close when the device restarts.</figcaption><a data-zoom href="images/en/save-and-start.png"><img src="images/en/save-and-start.png" width="513" height="291" loading="lazy" alt="The ③ button now says Copied. The ④ Save Wi-Fi settings button and a note about step 4 appear below."></a></figure>
+          </div>
+
+          <p>If automatic copying fails, the address appears. Press and hold it to copy it, or write it down. Then tap <strong>③ I’ve saved the address</strong> and <strong>④ Save Wi-Fi settings</strong>.</p>
+        </section>
+
+        <section class="chapter" id="measure" aria-labelledby="measure-title">
+          <header class="chapter-head"><span class="chapter-num" aria-hidden="true">3</span><h2 id="measure-title">Return to home Wi-Fi and check monitoring</h2></header>
+          <h3>Switch your phone’s Wi-Fi after saving in ④</h3>
+          <p>Reconnect your phone to <strong>the router Wi-Fi you entered in ②</strong>. If you used a guest network, join that same network. Even if setup closes on your phone, select <strong>Step 4 · Prepare to log in</strong> on your computer.</p>
+          <details><summary>What if I closed the installer on my computer?</summary><div class="detail-body">
+            <p>Reopen the installer and connect the same board by USB. In step 1, select “Read an installed device”, choose your board and continue to step 4. You don’t need to flash it again.</p>
+          </div></details>
+          <details><summary>Find the dashboard address later</summary><div class="detail-body" id="find-address">
+            <p><strong>If the dashboard is open on your phone</strong>, go to Settings → Device address to copy it. You can bookmark the dashboard in your usual browser.</p>
+            <p><strong>If you lose the address or it changes</strong>, connect the device to your computer by USB. On the installer, choose “Find the address of a configured device”, then “Read current IP over USB”. Select your board. Join the same Wi-Fi as the device. This QR opens the dashboard address. On first use, scan the verification QR in step 4 first.</p>
+            <a id="address-installer-link" class="installer-link" target="_blank" rel="noopener noreferrer">Find the address on the installer ↗</a>
+          </div></details>
+          <h3 id="certificate-warning">Check your device and log in</h3>
+          <p>On first use, when the certificate changes or if a warning appears, check on the device you will log in from.</p>
+          <ol class="cert-steps">
+            <li><span aria-hidden="true">📱</span><div><strong>1　Scan the verification QR</strong>Choose <b>Phone</b> in step 4 on your own computer. Scan the QR with your phone camera. Confirm where it came from and keep that tab open. Never use a link or QR sent by someone else.</div></li>
+            <li><span aria-hidden="true">📄</span><div><strong>2　Copy the fingerprint from your browser</strong>Open the saved address in a new tab on your phone and check it matches. In Firefox, open <b>Advanced → View Certificate</b> on the warning page. Under Fingerprints, copy the complete <b>SHA-256</b> value.</div></li>
+            <li><span aria-hidden="true">📋</span><div><strong>3　Tap Paste and check</strong>Return to the first tab on your phone. If a box appears below the button, press and hold in it and choose Paste. Never paste your password.</div></li>
+            <li><span aria-hidden="true">✅</span><div><strong>4　Look for “Check OK”</strong>Only if the address also matches, return to the browser you copied from, continue and enter your dashboard password.</div></li>
+          </ol>
+          <details><summary>Checking on your computer</summary><div class="detail-body">
+            <p>Choose <strong>Computer</strong> in step 4 of the installer. If there’s no verification QR, continue directly. Connect to the same Wi-Fi as the board and open the saved address in another tab or Firefox. Follow the instructions from item 2 above, pasting into <strong>step 4 of the installer</strong>. Check separately on your phone before logging in there.</p>
+          </div></details>
+          <p class="cert-stop"><span aria-hidden="true">⛔</span> <strong>If anything differs or you can’t check both, close the page without entering your password.</strong></p>
+          <p><a href="#certificate-check">Can’t open the QR or copy the fingerprint?</a></p>
+          <details><summary>See the Firefox warning and Advanced options</summary><div class="detail-body">
+            <p>These screenshots show Firefox on a computer with a test address.</p>
+            <div class="pair">
+              <figure class="shot"><a data-zoom href="images/en/certificate-warning.png"><img src="images/en/certificate-warning.png" width="892" height="778" loading="lazy" alt="Firefox certificate warning with the Advanced button next to Go back (Recommended)."></a><figcaption>The initial warning.</figcaption></figure>
+              <figure class="shot"><a data-zoom href="images/en/certificate-advanced.png"><img src="images/en/certificate-advanced.png" width="892" height="940" loading="lazy" alt="Firefox Advanced options with a link to view the certificate and a Proceed button below it."></a><figcaption>The certificate details and continue button after opening Advanced.</figcaption></figure>
+            </div>
+          </div></details>
+          <div class="with-photo">
+            <div><h3>Check that monitoring has started</h3><p>When the graph appears, open <strong>Device status</strong>.</p><p>Look for <strong>Monitoring</strong> and <strong>Receiving</strong>. Monitoring is running when the received count keeps updating.</p></div>
+            <figure class="shot"><a data-zoom href="images/en/device-status.png"><img src="images/en/device-status.png" width="498" height="465" loading="lazy" alt="Device status before Telegram registration, showing Monitoring and Receiving · 10/s."></a><figcaption>10 readings per second is an example. The reception rate varies by environment.</figcaption></figure>
+          </div>
+
+          <h3>Put the ESP32 where you’ll use it</h3>
+          <p>Once setup is complete, unplug the board from your computer and connect it to a <strong>5 V USB power adapter</strong>. The board reconnects to your saved home Wi-Fi when it starts.</p>
+          <p>Put the board in a plastic case and keep its antenna away from metal. Check that <strong>Receiving</strong> stays visible. Compare the graph as you walk where you normally would and as you cross the path between the board and the router.</p>
+          <p class="note">mamorimi senses changes in Wi-Fi signals along and around that path. Nearby movements can register as crossings, and distant movements can go undetected. A possible breathing signal cannot confirm whether someone is breathing.</p>
+          <h3 id="dashboard-settings">Open dashboard settings</h3>
+          <div class="pair actions">
+            <figure class="shot"><figcaption><strong>1. Tap ⚙️ Settings at the top</strong>The button changes to ✕ Close when settings are open.</figcaption><a data-zoom href="images/en/settings-entry.png"><img src="images/en/settings-entry.png" width="585" height="246" loading="lazy" alt="The Settings button sits below the connection status."></a></figure>
+            <figure class="shot"><figcaption><strong>2. Choose what to set up</strong>For Telegram registration or alerts, tap Go to notification settings.</figcaption><a data-zoom href="images/en/settings-open.png"><img src="images/en/settings-open.png" width="585" height="546" loading="lazy" alt="Go to notification settings is beside Close. Quick placement check and Debug log are just below."></a></figure>
+          </div>
+          <p>Try <a href="#placement-check">Quick placement check</a> in a new location. You can also <a href="#sensitivity">adjust sensitivity yourself</a> or <a href="#debug-log">record a log</a>. The readings in the screenshots are examples.</p>
+          <p><a href="data-en.html">See the placement and real readings across a closed wooden door →</a></p>
+          <details id="placement-check"><summary>Check sensitivity with Quick placement check (about 5 minutes)</summary><div class="detail-body">
+            <p>Open <strong>Settings → Quick placement check</strong>. Detection and counting pause during the check. <strong>The inactivity timer resets to zero even if you cancel.</strong></p>
+            <div class="with-photo">
+              <div>
+                <h4>1. Leave the room</h4>
+                <p>Leave doors and appliances as usual. Tap <strong>Start empty-area test</strong> and leave within 30 seconds. Keep the path between the board and the router clear. You can stay home.</p>
+                <p>Take your phone if you use a home router. If the phone connects directly to the board or provides its hotspot, leave it connected and in place.</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/en/placement-start.png"><img src="images/en/placement-start.png" width="585" height="622" loading="lazy" alt="Quick placement check with Start empty-area test below How to prepare."></a></figure>
+            </div>
+            <div class="with-photo">
+              <div>
+                <h4>2. Come back in about 3 minutes and walk</h4>
+                <p>Return at the time shown. If disconnected, reopen the dashboard on the same Wi-Fi. Choose the optional 2-minute seated check or audio cues here.</p>
+                <p>Tap <strong>Start movement check</strong> within 10 minutes of the empty-area test ending. Follow the prompts. Walk as usual for 1 minute, then cross the path between the two devices on screen several times over the next minute.</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/en/placement-return.png"><img src="images/en/placement-return.png" width="585" height="755" loading="lazy" alt="Empty room check complete. The optional seated check and audio cues are above Start movement check."></a></figure>
+            </div>
+            <div class="with-photo">
+              <div>
+                <h4>3. Choose which changes to keep</h4>
+                <p>To use all suggestions, tap <strong>Apply recommended settings</strong>. For a partial change, leave only the items you want checked and tap <strong>Save selected thresholds</strong>.</p>
+                <p>If unsure, choose <strong>Keep current thresholds</strong>.</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/en/placement-result.png"><img src="images/en/placement-result.png" width="585" height="668" loading="lazy" alt="The results show Daily movement checked and Crossing unchecked."></a><figcaption>Only Daily movement will change in this example.</figcaption></figure>
+            </div>
+          </div></details>
+          <details id="sensitivity"><summary>Adjust sensitivity using the graphs</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <p>With <strong>Settings</strong> open, enter a number in <strong>Adjust threshold</strong> below the graph you want to change. Lower numbers increase sensitivity. Higher numbers reduce it.</p>
+                <p>The dashed line shows the saved value. The dotted line shows your edit. Use <strong>Play sound</strong> to try it out. The sound and graph can change before the device confirms a detection.</p>
+                <p>To apply your changes, tap <strong>Save thresholds</strong> below the three graphs.</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/en/sensitivity.png"><img src="images/en/sensitivity.png" width="585" height="631" loading="lazy" alt="The Crossing graph with Adjust threshold and the Play sound and Interval controls."></a><figcaption>This example tries 90 while the saved threshold is 100.</figcaption></figure>
+            </div>
+          </div></details>
+          <details id="debug-log"><summary>Record a debug log and get a CSV</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <h4>1. Open Settings → Debug log</h4>
+                <p>Tap <strong>Start recording</strong>. The device keeps one-minute summaries even with the page closed. After 12 hours it overwrites the oldest entries.</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/en/debug-start.png"><img src="images/en/debug-start.png" width="585" height="466" loading="lazy" alt="The Start recording button appears when the debug log is off."></a></figure>
+            </div>
+            <div class="with-photo">
+              <div>
+                <h4>2. Check for Recording and save a copy</h4>
+                <p>Tap <strong>Save CSV</strong> to download a copy to your phone. The CSV column <code>start_jst</code> uses Japan Standard Time (JST).</p>
+                <p>For downloads while away, <a href="#telegram">register a private Telegram chat</a>. Once the clock syncs, turn on <strong>Allow Telegram downloads for this recording</strong>. You can leave <strong>Allow settings changes</strong> off.</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/en/debug-active.png"><img src="images/en/debug-active.png" width="585" height="670" loading="lazy" alt="The recording view shows Save CSV, Stop recording and the checkbox allowing Telegram downloads."></a></figure>
+            </div>
+            <p><strong>To download in Telegram</strong>, the person who registered the private chat can tap <strong>Menu → ⚙️ Settings → 📥 Get debug log</strong> in that chat. Send <code>/log</code> for up to 12 hours or <code>/log 6</code> for the last 6 hours. Downloads are unavailable in family groups.</p>
+            <p>Turning off permission disables earlier download buttons. CSV files already sent stay in the chat.</p>
+            <p class="note">Save the CSV first. <strong>Stop recording… → Stop and delete</strong>, a power loss or a restart erases the log on the device. Start a new recording and enable Telegram downloads again if you want to get the CSV in your chat.</p>
+          </div></details>
+        </section>
+
+        <section class="chapter telegram" id="telegram" aria-labelledby="telegram-title">
+          <header class="chapter-head"><span class="chapter-num" aria-hidden="true">4</span><h2 id="telegram-title">Receive notifications in Telegram</h2></header>
+          <p>Connect the device to home Wi-Fi with internet access and open the dashboard on your phone.</p>
+          <p>The bot sends your notifications. Start by receiving a test in your own chat with the bot. After registration, you can switch to a private family group.</p>
+          <details><summary>New to Telegram?</summary><div class="detail-body app-download">
+            <div><p>Install the official Android or iPhone app and set up your Telegram account.</p><a href="https://telegram.org/apps" target="_blank" rel="noopener noreferrer">Official Telegram apps ↗</a></div>
+            <figure><img src="images/telegram-apps-qr.png" width="264" height="264" alt="QR code for the official Telegram apps page."><figcaption>Official Telegram apps</figcaption></figure>
+          </div></details>
+
+          <h3>1. Register your notification bot</h3>
+          <p>On the dashboard, tap <strong>Settings</strong>, then <strong>Go to notification settings</strong>. On first use, the <strong>1. Register a bot</strong> form is already open. To receive messages in English, choose <strong>English</strong> under <strong>Language for notifications and replies</strong> and tap <strong>Save language</strong>.</p>
+          <figure class="shot medium"><a data-zoom href="images/en/register-bot.png"><img src="images/en/register-bot.png" width="474" height="525" loading="lazy" alt="Bot registration form with a link to BotFather, a token field, and a Verify bot button."></a><figcaption>If you already have a dedicated bot, you can use its token.</figcaption></figure>
+          <p class="note">A private group’s settings apply to the group. People can still find the bot by its username. Keep real names, addresses, and usernames you use elsewhere out of the bot’s profile, and use a picture that doesn’t identify your family.</p>
+          <p>Tap <strong>Open BotFather in Telegram</strong>, then follow these steps in the Telegram app.</p>
+          <ol class="instructions">
+            <li>In the official <strong>@BotFather</strong> chat, tap <strong>Start</strong> if prompted. Send <code>/newbot</code>.</li>
+            <li>Send the bot’s display name, such as “Home notices”.</li>
+            <li>Send an available username, such as <code>note_k7m4_bot</code>. Use only English letters, digits, and underscores. The username must be 5 to 32 characters long and end with <code>bot</code>.</li>
+            <li>Copy the <strong>token</strong> from BotFather’s reply.</li>
+          </ol>
+          <p class="note">Treat the token like a password. Paste it only into the <strong>Bot token</strong> field after logging in to your device. Keep it out of chats and screenshots.</p>
+          <details><summary>Change the display name or replace a token</summary><div class="detail-body">
+            <p>The person who created the bot can send <code>/setname</code> to BotFather even after adding the bot to a group. The display name changes wherever the bot appears. A display name change alone doesn’t require registering it again in mamorimi.</p>
+            <p>If you accidentally share the token, revoke it in BotFather and register the bot on the device again with the new token.</p>
+            <p><a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">Open the official BotFather ↗</a></p>
+            <p><a href="https://core.telegram.org/bots/tutorial#obtain-your-bot-token" target="_blank" rel="noopener noreferrer">Telegram’s guide to creating a bot ↗</a></p>
+          </div></details>
+
+          <p>Return to the mamorimi tab in your browser. Paste the token into <strong>Bot token</strong> and tap <strong>Verify bot</strong>.</p>
+          <h3 id="telegram-recipient">2. Start the bot in your own chat</h3>
+          <p>Check that the <strong>@username</strong> beside “Verified bot” belongs to the bot you want. If it’s the wrong one, tap Cancel and enter the correct token.</p>
+          <figure class="shot medium"><a data-zoom href="images/en/choose-recipient.png"><img src="images/en/choose-recipient.png" width="498" height="555" loading="lazy" alt="The verified bot’s username and Choose your chat. Cancel appears below if you need to choose another bot."></a></figure>
+          <p>Tap <strong>Choose your chat</strong>. If you see <strong>START BOT</strong>, tap it to open Telegram. Tap <strong>Start</strong> if it appears in the chat, then return to the mamorimi browser tab without waiting for a reply.</p>
+          <figure class="shot compact"><a data-zoom href="images/start-bot.png"><img src="images/start-bot.png" width="276" height="88" loading="lazy" alt="START BOT button that opens the Telegram app."></a></figure>
+          <p class="note">People who find the bot in search can tap <strong>Start</strong>. The device shares status only in the registered chat.</p>
+
+          <h3>3. Send a test to your own chat</h3>
+          <p>Within 10 minutes of verifying the bot, tap <strong>Send test notification</strong> on the dashboard. Open the message in your private Telegram chat with the bot.</p>
+          <figure class="shot message"><a data-zoom href="images/en/test-message.png"><img src="images/en/test-message.png" width="920" height="282" loading="lazy" alt="This is a mamorimi test notification. Confirm receipt on the dashboard."></a><figcaption>Example of the message text to look for in your chat.</figcaption></figure>
+          <h3>4. Confirm receipt and register</h3>
+          <p>Return to the dashboard and tap <strong>Confirm receipt and register</strong>. Your bot’s username and <strong>Private chat</strong> confirm the destination. <strong>To get automatic alerts, set up a rule in the next step.</strong></p>
+          <div class="pair">
+            <figure class="shot"><a data-zoom href="images/en/confirm-receipt.png"><img src="images/en/confirm-receipt.png" width="474" height="210" loading="lazy" alt="Confirm receipt and register button for a private chat."></a><figcaption>The confirmation button for a private chat.</figcaption></figure>
+            <figure class="shot"><a data-zoom href="images/en/registered.png"><img src="images/en/registered.png" width="498" height="383" loading="lazy" alt="Destination registered, the bot’s username and Private chat, followed by Send test and Change destination."></a><figcaption>Example of a registered private chat.</figcaption></figure>
+          </div>
+
+          <h3 id="notification-rules">5. Turn on automatic alerts</h3>
+          <div class="with-photo">
+            <div>
+              <ol class="instructions">
+                <li>Open <a href="#dashboard-settings">Settings → Go to notification settings</a>. Below the Telegram section, open <strong>Notification rules</strong>.</li>
+                <li>Both alerts are off by default. Turn on either or both.</li>
+                <li>Open <strong>Hours, counts and repeats</strong> for activity alerts or <strong>Change duration</strong> for inactivity alerts. Choose the signals under <strong>Advanced settings</strong> in each rule.</li>
+                <li>Check the conditions and tap <strong>Save notification rules</strong> at the bottom. All times use Japan Standard Time (JST).</li>
+              </ol>
+              <p>Choose an example below. Save your changes when you finish.</p>
+            </div>
+            <figure class="shot"><a data-zoom href="images/en/notice-rules.png"><img src="images/en/notice-rules.png" width="585" height="1084" loading="lazy" alt="Notification rules with two alert switches, End-of-period report and the Save notification rules button."></a><figcaption>Both alerts start off on a new device.</figcaption></figure>
+          </div>
+          <details id="activity-alert"><summary>Get one alert for the first crossing each morning</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <p>Turn on <strong>When activity is detected</strong>. Open <strong>Hours, counts and repeats</strong>.</p>
+                <ol class="instructions">
+                  <li>Under <strong>Monitoring hours</strong>, choose <strong>Morning (06:00–12:00)</strong>.</li>
+                  <li>Leave <strong>Minimum gap between alerts</strong> at <strong>Once per period</strong>.</li>
+                  <li>In <strong>Advanced settings</strong>, select only <strong>Crossing</strong> and set the count to 1.</li>
+                </ol>
+                <p>If you select several signals, each has its own count. Any one reaching its count triggers an alert.</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/en/notice-activity.png"><img src="images/en/notice-activity.png" width="585" height="1041" loading="lazy" alt="The morning rule with Crossing selected and its count set to 1. Motion and Possible breathing are unchecked."></a></figure>
+            </div>
+          </div></details>
+          <details id="repeat-alert"><summary>Get another alert for a later crossing</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <p>Open <strong>When activity is detected → Hours, counts and repeats</strong>. Set <strong>Minimum gap between alerts</strong> to a value from 1 to 4320 minutes.</p>
+                <p>For example, choose all day, one crossing and a 15-minute gap. The device starts counting new crossings 15 minutes after the rule is triggered.</p>
+                <p>The wait applies to all selected signals. A crossing during the wait or one still in progress won’t trigger a repeat. You only get another alert when there’s a new crossing.</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/en/notice-repeat.png"><img src="images/en/notice-repeat.png" width="585" height="725" loading="lazy" alt="An all-day rule for one crossing with the minimum gap between alerts set to 15 minutes."></a></figure>
+            </div>
+          </div></details>
+          <details id="inactivity-alert"><summary>Get an alert after 24 hours without activity</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <p>Turn on <strong>When there is no activity</strong>. Open <strong>Change duration</strong> and choose <strong>24 hours</strong>. In <strong>Advanced settings</strong>, choose <strong>All day</strong> and the signals to monitor.</p>
+                <p>The inactivity timer pauses if Wi-Fi drops or readings stop. It resumes if the device confirms recovery <strong>within 5 minutes</strong>. Longer interruptions reset the timer.</p>
+                <p>For example, if the timer pauses for 2 minutes at 23 hours 50 minutes, it still needs 10 minutes after recovery to reach 24 hours. <a href="#measurement-interrupted">What if I get an interruption alert?</a></p>
+                <p>A selected signal also resets the timer. You get one alert per stretch of inactivity.</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/en/notice-inactive.png"><img src="images/en/notice-inactive.png" width="585" height="685" loading="lazy" alt="Inactivity alert enabled with a 24-hour wait for no crossing or motion."></a></figure>
+            </div>
+            <p>All-day monitoring can run across midnight for up to 72 hours. A scheduled period resets at its end.</p>
+            <p><strong>Travel mode</strong> suspends inactivity alerts. The timer starts over when you return. Activity alerts and the <strong>End-of-period report</strong> continue.</p>
+          </div></details>
+          <details id="daily-pause"><summary>Skip the same hours each day</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <p>Open the rule’s <strong>Advanced settings</strong>. Select <strong>Pause counting every day</strong> and enter the start and end times. Set this separately for each rule you want to pause.</p>
+                <p>Activity during the pause stays in the history. Counts and the inactivity timer resume where they left off. Scheduled pauses do not count toward the 5-minute recovery limit.</p>
+                <p>Separate crossings before and after the pause count as two. A crossing that starts during the pause and continues past the end does not count, regardless of the repeat setting.</p>
+                <p>For example, with a pause from 02:00 to 03:00, an all-day timer starting at 18:00 reaches 24 hours at 19:00 the next day if there’s no activity.</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/en/notice-pause.png"><img src="images/en/notice-pause.png" width="585" height="812" loading="lazy" alt="Pause counting every day checked, with a start of 2 am and an end of 3 am."></a></figure>
+            </div>
+          </div></details>
+          <details><summary>What if I see my previous notification settings?</summary><div class="detail-body">
+            <p>Your previous rules stay active until you save. Under those rules a gap resets the inactivity timer. Switch to the new rules and save to keep the elapsed time through interruptions of up to 5 minutes, including recovery. Switching removes the total inactivity option and combined conditions. The two alerts then work independently.</p>
+          </div></details>
+
+          <h3 id="telegram-family">Switch to a private family group later</h3>
+          <p>First, agree with the person you’re checking in on about who will receive notifications and what they’ll say.</p>
+          <ol class="instructions">
+            <li>In Telegram’s chat list, tap the compose icon and choose <strong>New Group</strong>.</li>
+            <li>Add only the family members who should receive the notifications. Give the group a name, such as “Family check-ins”.</li>
+            <li>The person who created the group taps its name at the top of the chat and opens its settings. On Android, tap the pencil icon. Under <strong>Group Type</strong>, select <strong>Private</strong> and save.</li>
+          </ol>
+          <details><summary>Group names and invite links</summary><div class="detail-body">
+            <p>People outside a public group can find it in Telegram search. A private group’s invite link can also show its name and picture before someone joins. Leave out real names, addresses, and photos that identify anyone. Share the link only with the family members who should receive the alerts.</p>
+            <p><a href="https://telegram.org/faq#q-how-do-i-create-a-group" target="_blank" rel="noopener noreferrer">Telegram’s guide to creating a group ↗</a></p>
+          </div></details>
+          <p>Someone who can add members opens Settings → Go to notification settings on the dashboard and follows these steps.</p>
+          <ol class="instructions">
+            <li>Tap <strong>Change destination → Choose family group</strong>. Select the private group you created and add the same bot as a regular member.</li>
+            <li>Return to the dashboard, tap <strong>Send test notification</strong> and check that the test arrived in the group.</li>
+            <li>Check the group’s members and private setting, then tap <strong>Confirm privacy and receipt, then register</strong>. Future notifications go to this group.</li>
+          </ol>
+          <p>You can leave the bot’s privacy mode on. <a href="https://core.telegram.org/bots/features#privacy-mode" target="_blank" rel="noopener noreferrer">Telegram’s explanation ↗</a></p>
+
+          <h3 id="telegram-status">Check status in your own chat or family group</h3>
+          <p>Tap <strong>Check status</strong> in the registered chat or send <code>/status</code>. The default <strong>Brief</strong> reply tells you whether any signal selected for alerts showed activity in the past six hours. It also shows your current alert settings.</p>
+          <p>To see whether monitoring is active and review the detection history, open Settings → Go to notification settings → Control from Telegram on the dashboard. Choose <strong>Detailed</strong> under Status reply format and select Save format.</p>
+          <p>Detailed history always lists <strong>Crossing, Motion and Possible breathing</strong>, even if you only receive crossing alerts or have turned off all alerts. The past six hours include activity during pauses. Insufficient data doesn’t mean zero detections.</p>
+          <p>The person who registered the chat and approved family members can check status. Everyone in a group can read the replies.</p>
+
+          <h3 id="telegram-remote-settings">Change settings from Telegram</h3>
+          <div class="with-photo">
+            <div>
+              <p>On the dashboard, open <strong>Settings → Go to notification settings → Control from Telegram</strong>.</p>
+              <p>Select <strong>Allow settings changes</strong> and tap <strong>Save permission</strong>. Leave it off if you only want to check status.</p>
+              <p>For CSV downloads alone, use the <a href="#debug-log">debug log permission</a>.</p>
+            </div>
+            <figure class="shot"><a data-zoom href="images/en/telegram-controls.png"><img src="images/en/telegram-controls.png" width="768" height="584" loading="lazy" alt="Control from Telegram shows Save format above the Allow settings changes box and the Save permission button."></a><figcaption>Use the lower button, Save permission, to allow edits.</figcaption></figure>
+          </div>
+          <p>In the registered chat, tap <strong>⚙️ Settings</strong> or send <code>/settings</code>. Choose <strong>Notification rules</strong>, <strong>Travel mode</strong> or <strong>Thresholds</strong>. After editing, tap <strong>Review → Apply</strong>.</p>
+          <p>To keep status checks available to approved family members while turning off editing, clear <strong>Allow settings changes</strong> and save.</p>
+
+          <details><summary>Approve someone else to use the controls</summary><div class="detail-body">
+            <ol class="instructions">
+              <li>Turn on <strong>Allow settings changes</strong> and save. The dashboard shows a command starting with <code>/request</code> under <strong>Control from Telegram</strong>. Ask the family member to send that command in the registered group.</li>
+              <li>When the request arrives, tap <strong>Check status</strong> under <strong>Control from Telegram</strong> on the dashboard. Verify who sent it and tap <strong>Approve this person</strong> within five minutes of the request.</li>
+            </ol>
+            <p>Up to four people can have access, including the person who registered the chat. To remove someone’s access, tap <strong>Revoke</strong> next to their entry under <strong>People with access</strong>.</p>
+          </div></details>
+          <details><summary>Set repeats or monitoring hours in Telegram</summary><div class="detail-body">
+            <p>Open <strong>⚙️ Settings → Notification rules</strong> and choose the alert to edit.</p>
+            <ul>
+              <li><strong>When activity is detected</strong> has <strong>Signals and counts</strong>, <strong>Monitoring hours</strong> and <strong>Repeat</strong>.</li>
+              <li><strong>When there is no activity</strong> has <strong>Inactivity duration</strong> and <strong>Signals</strong>. Both alerts have a <strong>Pause</strong> option.</li>
+            </ul>
+            <p>Reply with one time per prompt. For 7 am to 10 pm, send <code>0700</code> for the start, then <code>2200</code> when asked for the end. You can also use <code>7:00</code>. For a repeat interval of 15 minutes, reply with <code>15</code>.</p>
+            <p>Finish with <strong>Review → Apply</strong>.</p>
+          </div></details>
+        </section>
+
+        <section class="chapter" id="firmware-update" aria-labelledby="update-title">
+          <header class="chapter-head"><h2 id="update-title">Update your device via USB</h2></header>
+          <p>Monitoring and Telegram alerts pause during the update. <strong>Restarting resets the inactivity timer even if it takes less than 5 minutes.</strong> Before disconnecting power, <a href="#debug-log">save any debug log you need as a CSV</a>. Restarting erases the log, stops recording and turns off Telegram downloads for that recording.</p>
+          <a id="update-installer-link" class="installer-link" target="_blank" rel="noopener noreferrer">Open the mamorimi installer ↗</a>
+          <ol class="instructions">
+            <li>Open the official installer in Chrome or Edge on the computer. If you start at the top of the page, select <strong>Update via USB</strong>.</li>
+            <li>Connect the board with a USB data cable. Choose your board model, click <strong>Select USB and flash</strong>, select the board in the list, and click <strong>Connect</strong>.</li>
+            <li>Keep the cable connected until the update is complete. Reconnect the usual power supply, reopen the dashboard on your phone, and <a href="#measure">check that monitoring has resumed</a>.</li>
+          </ol>
+          <p class="note">Your Wi-Fi and Telegram settings carry over. If the installer cannot confirm it can keep them, it stops before writing. Follow the message on screen. <strong>Do not retry using “First installation”.</strong></p>
+        </section>
+
+        <section class="chapter help" id="help" aria-labelledby="help-title">
+          <h2 id="help-title">Troubleshooting</h2>
+          <details><summary>The board isn’t listed under USB devices</summary><div class="detail-body">
+            <p>Use Chrome or Edge on your computer and plug in the board with a USB data cable. If your S3 has two ports, use the USB-UART port.</p>
+            <p>The board may appear as <strong>USB JTAG/serial debug unit</strong> or <strong>USB Single Serial</strong>. Before installing, unplug and reconnect it to see which entry reappears.</p>
+          </div></details>
+          <details><summary>I joined the device Wi-Fi, but setup won’t open</summary><div class="detail-body">
+            <p>In Android’s Wi-Fi settings, choose the network from QR code ① on your computer. Stay connected if Android says there’s no internet, then tap <strong>Sign in</strong>.</p>
+            <p>If setup has timed out, keep the board powered on. Hold <strong>BOOT</strong> for about six seconds, release it, and try again from QR code ①.</p>
+            <p>If your phone uses two Wi-Fi networks at once, temporarily turn off <strong>Dual Wi-Fi</strong> or <strong>Dual band Wi-Fi speed boost</strong>. Rejoin the device’s network. You can turn the feature back on after setup.</p>
+          </div></details>
+          <details><summary>The dashboard won’t open after I save Wi-Fi</summary><div class="detail-body">
+            <ol class="instructions">
+              <li>Check that you chose <strong>Save Wi-Fi settings</strong> on the setup page.</li>
+              <li>Reconnect your phone to the same Wi-Fi as the device. On first use, scan the verification QR in step 4, then open the saved address in a new tab on your phone.</li>
+              <li>If you lost the address or the old one no longer works, <a href="#find-address">read the current address over USB</a>.</li>
+            </ol>
+            <p>On first use or if you see a warning, <a href="#certificate-warning">check the address and certificate fingerprint</a> before logging in.</p>
+          </div></details>
+          <details><summary>I moved or replaced my router and need to change Wi-Fi</summary><div class="detail-body">
+            <p>Keep the device powered on, hold <strong>BOOT</strong> for about six seconds, then release it. Reconnect your phone to the device using the same setup QR code ①. Enter the new network details under <strong>Home Wi-Fi (standard)</strong>, then <a href="#save-wifi">copy the address and save</a>.</p>
+            <p>The device stores one home Wi-Fi network. To return to the previous network, use the same steps to enter its details.</p>
+          </div></details>
+          <details id="certificate-check"><summary>I can’t copy or paste the certificate fingerprint</summary><div class="detail-body">
+            <p><strong>Missing device fingerprint.</strong> Connect the board by USB. In step 1 of the installer, choose “Read an installed device” and select the same board. You can leave the BOOT button alone.</p>
+            <p><strong>Can’t open the verification page?</strong> Reconnect to the internet and rescan the QR in step 4 of the installer. For a direct connection, open the verification page before joining direct Wi-Fi.</p>
+            <p><strong>Can’t view or copy the fingerprint on your phone?</strong> Close the warning. <a href="#certificate-warning">Check and log in on your computer</a>. You don’t need to flash the device again.</p>
+            <p><strong>Clipboard access blocked?</strong> Right-click or press and hold in the box below the button, then choose Paste.</p>
+            <p><strong>⚠️ Could not read the fingerprint?</strong> Copy only the SHA-256 value. Spaces, colons, hyphens and line breaks are fine. Never paste your password.</p>
+            <p><a href="https://support.mozilla.org/en-US/kb/secure-website-certificate" target="_blank" rel="noopener noreferrer">How to view a certificate in Firefox ↗</a></p>
+          </div></details>
+          <details><summary>Connect directly to the board or return to saved home Wi-Fi</summary><div class="detail-body" id="direct">
+            <h3>Connect your phone directly (experimental)</h3>
+            <p>Use one or two ESP32 boards. Keep the dashboard open on your phone while monitoring. Telegram alerts are unavailable in this mode.</p>
+            <ol class="instructions">
+              <li>In setup, choose <strong>Direct to phone (experimental)</strong>. If prompted, choose a dashboard password with at least 12 characters and no more than 72 bytes in UTF-8.</li>
+              <li>Note the direct Wi-Fi name and password, then tap <strong>Start Wi-Fi</strong>. After restart, reconnect your phone to the internet.</li>
+              <li>On the computer, choose <strong>Direct to phone (experimental)</strong> in step 3 of the installer. Go to step 4 and scan the <strong>verification QR first</strong>. Keep the verification tab open.</li>
+              <li>Expand <strong>Join direct Wi-Fi</strong> on the computer. Scan ① to join. Return to the verification tab on your phone and tap <strong>Open dashboard</strong>. Check that the address matches ②.</li>
+            </ol>
+            <p>On first use or if you see a warning, <a href="#certificate-warning">check the address and certificate fingerprint</a> before logging in.</p>
+            <h3>Add a second board (optional)</h3>
+            <p>On the second board, choose <strong>Direct to phone (experimental)</strong> and then <strong>Add to existing direct Wi-Fi</strong>. Enter the first board’s direct Wi-Fi name and password. Test the connection and note the second board’s address before saving.</p>
+            <p>Each board has its own dashboard. First scan the <strong>second board’s verification QR</strong> in step 4 on your computer. Join the first board’s direct Wi-Fi on your phone. Open the second board’s address in a new tab and <a href="#certificate-warning">check its certificate</a> before signing in. Wi-Fi QR ① and address ② are for the first board.</p>
+            <h3>Return to saved home Wi-Fi</h3>
+            <p>Reconnect the device to home Wi-Fi to use Telegram. If the board has saved the network, you can reuse its Wi-Fi details.</p>
+            <ol class="instructions">
+              <li>Keep the device powered on, hold <strong>BOOT</strong> for about six seconds, and release it. Scan the installer’s QR code ① in step 2.</li>
+              <li>Choose <strong>Home Wi-Fi (standard)</strong>, then <strong>② Test saved Wi-Fi</strong>. <a href="#save-wifi">Copy the dashboard address and save</a>.</li>
+            </ol>
+            <figure class="shot medium"><a data-zoom href="images/en/saved-wifi.png"><img src="images/en/saved-wifi.png" width="513" height="254" loading="lazy" alt="Test saved Wi-Fi button on the Home Wi-Fi setup page."></a></figure>
+          </div></details>
+          <details><summary>Telegram doesn’t reply after I tap Start, or registration expired</summary><div class="detail-body">
+            <p>Check the @username beside “Verified bot”. If it belongs to another bot, tap Cancel and enter the token for the bot you want.</p>
+            <p>After tapping <strong>Start</strong>, return to the mamorimi tab and tap <strong>Send test notification</strong>. Check whether the message arrives in Telegram.</p>
+            <p>You have 10 minutes to finish registration after tapping <strong>Verify bot</strong>. If it expires, use the same token, tap <strong>Verify bot</strong> again, and open the new link to choose the chat.</p>
+          </div></details>
+          <details><summary>My family group is missing from Telegram’s list</summary><div class="detail-body">
+            <p>Open <strong>Choose family group</strong> while signed in to a Telegram account that can add members. If you previously turned off group access for the bot, send <code>/setjoingroups</code> to the official BotFather, select your bot, and allow it to join groups.</p>
+          </div></details>
+          <details><summary>I see “Settings changed elsewhere”</summary><div class="detail-body">
+            <p>The device has kept the changes made in Telegram or on another device. Tap <strong>Reload</strong> to replace your unsaved edits with the latest settings. Check them before making your changes again.</p>
+          </div></details>
+          <details id="measurement-interrupted"><summary>I received “Measurement interrupted”</summary><div class="detail-body">
+            <p>The interruption, including recovery checks, exceeded 5 minutes while the inactivity timer was running. The timer starts from zero when readings resume. It cannot tell whether anyone moved during the gap.</p>
+            <p>Check that the dashboard shows <strong>Monitoring</strong> again. You can also send <code>/status</code> in Telegram if you use <a href="#telegram-status">Detailed replies</a>. If you get no reply, check power and Wi-Fi at the installation site.</p>
+            <p>If Wi-Fi is down, the device tries to send this alert after reconnecting. It sends at most one interruption alert per day (Japan time) between restarts. It cannot send alerts without power.</p>
+          </div></details>
+          <details><summary>I got the test message but no automatic alerts</summary><div class="detail-body">
+            <p>Send <code>/status</code> in the registered chat. Check <a href="#notification-rules">which alerts are on, the hours and the selected signals</a>. History can include detections that didn’t count toward an alert.</p>
+            <p>If you already got an alert, check <strong>Minimum gap between alerts</strong>. With <strong>Once per period</strong>, you’ll need to wait until the next period. Travel mode pauses inactivity alerts. <a href="#inactivity-alert">Gaps in readings</a> also delay these alerts.</p>
+            <p>If Telegram temporarily limits how many messages can be sent, the device retries up to twice within the original 10-minute window. If a connection failure leaves delivery uncertain, it skips retries to avoid duplicates.</p>
+          </div></details>
+          <details><summary>The Telegram control buttons are missing</summary><div class="detail-body">
+            <p>Open <strong>Settings → Go to notification settings → Control from Telegram</strong> on the dashboard. Tap <strong>Send control buttons</strong>, then open the registered chat. To edit settings, first <a href="#telegram-remote-settings">allow settings changes</a>.</p>
+            <p>For the CSV alone, <a href="#debug-log">allow Telegram downloads for this recording</a> and send <code>/log</code> in your registered private chat.</p>
+          </div></details>
+        </section>
+        <details id="disclaimer"><summary>Disclaimer</summary><div class="detail-body">
+          <p>mamorimi is provided “as is”. Use it at your own discretion and risk.</p>
+          <p>The developers and distributors make no warranties, including any guarantee that mamorimi will work as expected, detect activity accurately or deliver alerts. They are not liable for damages arising from the use of mamorimi or the inability to use it. These limitations apply only to the extent permitted by law and are subject to any separate written agreement.</p>
+        </div></details>
+        <footer class="end">
+          <span class="end-links">
+            <span>mamorimi User Guide</span>
+            <a id="release-licenses-link">Licenses and dependencies</a>
+            <a href="LICENSE">Guide license</a>
+            <a href="IMAGE_NOTICES.txt">Image credits</a>
+          </span>
+          <a href="#top">Back to top ↑</a>
+        </footer>
+      </div>
+    </div>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar"><strong id="viewer-title">Screenshot</strong><button type="button" id="close-viewer">Close</button></div>
+    <div class="viewer-image"><img id="enlarged" alt=""></div>
+  </dialog>
+</body>
+</html>

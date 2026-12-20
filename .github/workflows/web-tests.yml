@@ -1,0 +1,58 @@
+name: web-tests
+
+# ガイドや書き込みページだけの変更では、ESP-IDFのビルドを起動しない。
+on:
+  push:
+    branches: [main]
+    paths: &web_paths
+      - 'firmware/**'
+      - 'installer/**'
+      - 'experiments/c3-csi-live/**'
+      - 'tools/**'
+      - 'dashboard-installer/**'
+      - 'user-guide/**'
+      - 'brand/**'
+      - 'technical/brand/**'
+      - 'docs/publication.md'
+      - '.github/workflows/build.yml'
+      - '.github/workflows/web-tests.yml'
+  pull_request:
+    paths: *web_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Prepare Firefox fonts and virtual audio output
+        run: |
+          node --version
+          firefox --version
+          openssl version
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=mamorimi
+      - name: Test dashboard with headless Firefox and a local HTTPS fixture
+        env:
+          PULSE_SINK: mamorimi
+        run: bash experiments/c3-csi-live/tests/run-browser.sh
+
+  guide-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Check logos and icons across the dashboard, writer and guides
+        run: python3 tools/sync-brand.py --check
+      - name: Test guide links, archive layout and Cloudflare Pages headers
+        run: python3 tools/tests/test_release_navigation.py -v

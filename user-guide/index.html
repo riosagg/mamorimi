@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ESP32にmamorimiを書き込み、スマホで家庭のWi-Fiを設定して、Telegramで最初の通知を受け取るまでの手順を実際の画面で案内します。">
+  <title>本体の書き込みからTelegram通知まで | mamorimi 利用者ガイド</title>
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="icon" type="image/svg+xml" href="brand/mamorimi-favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/mamorimi-touch.png">
+  <link rel="stylesheet" href="guide.css?v=6">
+  <script src="guide.js?v=3" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="mamorimi 利用者ガイドの先頭へ"><img src="brand/mamorimi-logo.svg" width="438" height="80" alt="mamorimi"></a>
+      <span class="mast-label">利用者ガイド</span>
+      <nav class="mast-actions" aria-label="ガイドのリンク">
+        <a class="help-link" href="data.html">検証データ</a>
+        <a class="help-link" href="en.html" lang="en" hreflang="en">English</a>
+        <a class="help-link" href="#help">困ったとき</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="intro">
+      <div class="wrap intro-inner">
+        <div>
+          <h1>本体の書き込みから<br><span>Telegram通知まで</span></h1>
+          <p class="intro-copy">パソコンで本体にmamorimiを書き込み、スマホで計測を始めます。通知を受け取りたい場合は、計測を確認してからTelegramを設定します。</p>
+          <div class="intro-links">
+            <a class="start" href="#write">最初から進める <span aria-hidden="true">↓</span></a>
+            <a href="#telegram">計測を確認できた方はTelegramの設定へ <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <section class="kit" aria-labelledby="kit-title">
+          <h2 id="kit-title">用意するもの</h2>
+          <ul>
+            <li><strong>ESP32-C3（推奨）または ESP32-S3（試験対応）</strong><span>フラッシュメモリ4 MB以上の基板と、データ通信対応のUSBケーブル。この版で実機確認をしたのはC3です。</span></li>
+            <li><strong>パソコン</strong><span>Chrome または Edge を使います。</span></li>
+            <li><strong>スマホと家庭のWi-Fi</strong><span>2.4 GHzのWi-Fi名とパスワードを用意します。</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="wrap layout">
+      <nav class="contents" aria-label="ガイドの目次">
+        <p>このガイドの手順</p>
+        <ol>
+          <li><a href="#write"><span>1</span>本体に書き込む</a></li>
+          <li><a href="#wifi"><span>2</span>スマホでWi-Fiを設定</a></li>
+          <li><a href="#measure"><span>3</span>計測を確認</a></li>
+          <li><a href="#telegram"><span>4</span>Telegramで受け取る</a></li>
+        </ol>
+        <a class="contents-help" href="#dashboard-settings">ダッシュボードの設定</a>
+        <a class="contents-help" href="#notification-rules">自動通知・再通知を設定する</a>
+        <a class="contents-help" href="#firmware-update">本体をUSBで更新する</a>
+        <a class="contents-help" href="#help">困ったとき</a>
+      </nav>
+
+      <div class="chapters">
+        <p class="note"><strong>試験公開版について</strong>　実際の動きと反応が合わないことや、通知が届かないことがあります。安否確認や緊急連絡には別の手段も用意してください。 <a href="#disclaimer">免責事項</a></p>
+        <p class="photo-note">ESP32-C3とAndroidでの手順を紹介します。一部の画面は見本のデータで再現しています。画像を押すと拡大できます。</p>
+        <section class="chapter" id="write" aria-labelledby="write-title">
+          <header class="chapter-head"><span class="chapter-num" aria-hidden="true">1</span><h2 id="write-title">パソコンで本体に書き込む</h2></header>
+          <h3>基板をUSBでつなぐ</h3>
+          <p>基板をパソコンにつなぎ、ChromeかEdgeで「mamorimi 書き込みページ」を開きます。</p>
+          <!-- 公開先が決まったら、このリンクに書き込みページの固定HTTPS URLを href として設定する。 -->
+          <a id="installer-link" class="installer-link" target="_blank" rel="noopener noreferrer">PC用の書き込みページを開く ↗</a>
+          <ol class="instructions">
+            <li>基板の印字を確認し、書き込みページでC3かS3を選びます。次に<strong>「USBを選んで書き込む」</strong>を押します。</li>
+            <li>USB機器の一覧で基板の行をクリックしてから、<strong>「接続」</strong>を押します。一覧がもう一度出たら、同じ行を選びます。</li>
+          </ol>
+          <figure class="shot wide"><a data-zoom href="images/board-select.png"><img src="images/board-select.png" width="1668" height="803" alt="書き込みページでESP32-C3を選んだ画面。機種の下に「USBを選んで書き込む」があります。"></a></figure>
+
+          <h3 id="replace-software">「mamorimiに入れ替えますか？」と聞かれたら</h3>
+          <p>初めて書き込むとき、基板に出荷時のソフトが残っていると、この確認が出ることがあります。今のソフトや設定を残したい場合は<strong>「書き込まずに中止」</strong>を選びます。</p>
+          <p>入れ替える場合は、消去する範囲を確認して<strong>「消去してmamorimiを書き込む」</strong>を押します。設定用の領域が空なら、ボタンは<strong>「mamorimiを書き込む」</strong>です。確認が出ずに書き込みが始まったら、USBをつないだまま完了を待ちます。</p>
+          <figure class="shot medium"><a data-zoom href="images/replace-confirmation.png"><img src="images/replace-confirmation.png" width="840" height="497" loading="lazy" alt="入れ替え確認の画面。消去量の下に「詳しく見る」と、中止・書き込みのボタンがあります。"></a><figcaption>8 KBは検証したC3の例です。設定や起動情報の消去量は基板によって変わります。</figcaption></figure>
+          <h3>初回だけ暗号鍵を保存する</h3>
+          <p>初めて鍵を作る基板では、書き込みと照合が終わると、Wi-Fi設定を守る暗号鍵の保存を求められます。<strong>保存した鍵は消去も交換もできません。</strong> 以前mamorimiに使った基板を全消去して入れ直す場合は、残っている鍵を再利用するか確認されます。</p>
+          <p>鍵を保存したあとも、USBで別のソフトに書き換えられます。</p>
+          <details><summary>将来、別のソフトを使うときは？</summary><div class="detail-body">
+            <p>鍵はチップ内にあるeFuseの <code>KEY5</code> という専用区画に残ります。<strong>同じ基板なら、対応する別のソフトでもこの鍵を再利用できます。</strong></p>
+            <p>同じ区画に独自の鍵を保存するソフトでは、新しい鍵を書き込めません。</p>
+            <p>パスワードを入れ直さずに同じルーターにつなぐには、Wi-Fi設定が本体に残っていることと、新しいソフトがmamorimiの保存形式に対応していることが必要です。</p>
+            <p>フラッシュメモリを全消去すると、Wi-FiやTelegramの設定は消えます。同じ基板にmamorimiを入れ直すときは、残った鍵を再利用できます。</p>
+          </div></details>
+          <p>鍵を保存する基板を確認してから承認します。本体専用のQRが出たら、スマホで設定します。<strong>ログインまでパソコンの書き込みページは開いたまま</strong>にします。</p>
+        </section>
+
+        <section class="chapter" id="wifi" aria-labelledby="wifi-title">
+          <header class="chapter-head"><span class="chapter-num" aria-hidden="true">2</span><h2 id="wifi-title">スマホで家庭のWi-Fiを設定する</h2></header>
+          <aside class="guest-wifi" id="guest-wifi" aria-labelledby="guest-wifi-title">
+            <h3 id="guest-wifi-title">家庭内の機器と分離できるゲストWi-Fiがおすすめです</h3>
+            <p>mamorimiを家庭の機器と分けておくと、本体にセキュリティ上の問題が起きても、普段使うパソコンやスマホに影響が広がりにくくなります。</p>
+            <ol class="instructions">
+              <li><strong>ルーターで用意する。</strong> 対応していれば、2.4 GHzのゲストWi-Fiを有効にします。普段のWi-Fiとは別のパスワードを使い、ゲスト側から家庭内の機器へのアクセスを制限します。</li>
+              <li><strong>mamorimiに登録する。</strong> 初期設定の「家庭のWi-Fi（通常）」で、ゲスト用の名前とパスワードを入れます。</li>
+            </ol>
+            <details><summary>ダッシュボードと通知の確認</summary><div class="detail-body">
+              <p><strong>ダッシュボードを開くとき</strong>は、スマホも同じゲストWi-Fiにつなぎます。ルーターがゲスト端末同士の通信を遮断する設定では、スマホから本体への接続も止まります。</p>
+              <p><strong>Telegram通知を使うとき</strong>は、ゲストWi-Fiからインターネットにつながることを確認します。ご家族はいつものWi-Fiやモバイル通信で通知を受け取れます。</p>
+            </div></details>
+          </aside>
+          <h3>スマホをESP32の設定用Wi-Fiにつなぐ</h3>
+          <p>パソコンで書き込みページのタブに戻り、手順2を表示します。スマホのWi-Fi設定でQRコードの読み取り画面を開き、<strong>「QR① ESP32の設定用Wi-Fi」</strong>を読み取ります。</p>
+          <p>スマホで「接続」を押します。Wi-Fi名は「mamorimi-」で始まります。「インターネットなし」と出ても接続を続けます。</p>
+          <figure class="shot medium"><a data-zoom href="images/setup-qr.png"><img src="images/setup-qr.png" width="1155" height="666" loading="lazy" alt="初期設定用のQR①と、その下に折りたたまれた予備のQR②。"></a><figcaption>見本ではQRとWi-Fi名を伏せています。</figcaption></figure>
+          <h3>設定画面で「家庭のWi-Fi（通常）」を選ぶ</h3>
+          <p>Androidの通知<strong>「Wi-Fiネットワークにログイン」</strong>をタップします。設定画面が開いたら<strong>「家庭のWi-Fi（通常）」</strong>を選びます。</p>
+          <details><summary>ログインの通知が出ないとき</summary><div class="detail-body">
+            <p>スマホのWi-Fi設定でESP32の設定用Wi-Fiを選び、「ログイン」を開きます。</p>
+            <p>それでも設定画面が開かなければ、パソコンで<strong>「設定画面が開かないときだけ使う予備のQR②」</strong>を開きます。ESP32の設定用Wi-Fiにつないだまま、予備のQR②を読み取ります。</p>
+          </div></details>
+          <figure class="shot medium"><a data-zoom href="images/connection-mode.png"><img src="images/connection-mode.png" width="513" height="540" loading="lazy" alt="本体の設定画面に「家庭のWi-Fi（通常）」と「スマホと直結（実験用）」が並んでいます。"></a></figure>
+          <p>ルーターを使わずに試す場合は、<a href="#direct">スマホと直結する手順（ESP32は1〜2台）</a>へ進みます。</p>
+
+          <h3>スマホで①〜④のボタンを順番に押す</h3>
+          <p><strong>④の保存が終わるまで、スマホはESP32の設定用Wi-Fiのままです。</strong>②で入力するのは、ESP32をつなぐルーターの情報です。</p>
+          <div class="pair">
+            <div><h4>① パスワードを保存</h4>
+              <p>ダッシュボード用に<strong>12文字以上、UTF-8で72バイト以内</strong>のパスワードを決めます。ひらがなだけなら12〜24文字です。</p>
+              <p>あとでダッシュボードにログインするときも、このパスワードを使います。</p>
+              <figure class="shot"><a data-zoom href="images/dashboard-password.png"><img src="images/dashboard-password.png" width="513" height="299" loading="lazy" alt="「新しいパスワード」の入力欄と「パスワードを保存」ボタン。"></a></figure></div>
+            <div><h4>② 接続を確認</h4>
+              <p>ルーターの<strong>2.4 GHzのWi-Fi名とパスワード</strong>を入力します。初期設定のままなら、ルーターのラベルで確認できます。</p>
+              <p>接続できたら、下に③が表示されます。</p>
+              <figure class="shot"><a data-zoom href="images/wifi-settings.png"><img src="images/wifi-settings.png" width="513" height="434" loading="lazy" alt="ルーターのWi-Fi名とパスワードの入力欄、その下に「② 接続を確認」。"></a></figure></div>
+          </div>
+          <h3 id="save-wifi">アドレスをコピーして、そのまま保存する</h3>
+          <p><strong>アドレスはまだ開きません。</strong>④の保存まで同じ画面で進めます。</p>
+          <div class="pair actions">
+            <figure class="shot"><figcaption><strong>③ アドレスをコピー</strong>コピーできるとチェックが付き、下に④が現れます。</figcaption><a data-zoom href="images/copy-address.png"><img src="images/copy-address.png" width="513" height="189" loading="lazy" alt="ルーターとの接続確認が終わり、「③ アドレスをコピー」が表示された画面。"></a></figure>
+            <figure class="shot"><figcaption><strong>④ Wi-Fi設定を保存</strong>本体が再起動し、設定画面が閉じることがあります。</figcaption><a data-zoom href="images/save-and-start.png"><img src="images/save-and-start.png" width="513" height="255" loading="lazy" alt="③が「コピーしました」に変わり、④とPCの手順4への案内が表示された画面。"></a></figure>
+          </div>
+          <p>自動でコピーできないときはアドレスが表示されます。長押ししてコピーするか、書き控えてから<strong>「③ アドレスを控えました」</strong>→「④ Wi-Fi設定を保存」を押します。</p>
+        </section>
+
+        <section class="chapter" id="measure" aria-labelledby="measure-title">
+          <header class="chapter-head"><span class="chapter-num" aria-hidden="true">3</span><h2 id="measure-title">家庭のWi-Fiに戻って計測を見る</h2></header>
+          <h3>④の保存後にスマホのWi-Fiを切り替える</h3>
+          <p>スマホを<strong>②で入力したルーターのWi-Fi</strong>に戻します。ゲストWi-Fiなら同じゲストWi-Fiを選びます。スマホの設定画面が閉じても、パソコンの書き込みページで<strong>「手順4へ　ログインの準備」</strong>を押します。</p>
+          <details><summary>パソコンの書き込みページを閉じたとき</summary><div class="detail-body">
+            <p>書き込みページを開き直し、同じ本体をUSBでつなぎます。手順1の「書き込み済みの本体を読む」で本体を選び、手順4へ進みます。再書き込みは不要です。</p>
+          </div></details>
+          <details><summary>あとからダッシュボードのアドレスを確認する</summary><div class="detail-body" id="find-address">
+            <p><strong>スマホでダッシュボードが開いているとき</strong>は「設定」→「本体のアドレス」からコピーできます。普段のブラウザーでブックマークしておくと、次回も開けます。</p>
+            <p><strong>アドレスを忘れたときや変わったとき</strong>は、本体をUSBでパソコンにつなぎます。書き込みページの最初にある「設定済みの本体のアドレスを確認」→「USBから現在のIPを読む」で基板を選びます。本体と同じWi-Fiにスマホをつなぎます。ここに出るQRはアドレス用です。初回は先に手順4の確認用QRを読みます。</p>
+            <a id="address-installer-link" class="installer-link" target="_blank" rel="noopener noreferrer">書き込みページでアドレスを確認 ↗</a>
+          </div></details>
+          <h3 id="certificate-warning">本体を確認してログインする</h3>
+          <p>初回や証明書が変わったとき、警告が出たときは、ログインする端末で確認します。</p>
+          <ol class="cert-steps">
+            <li><span aria-hidden="true">📱</span><div><strong>1　確認用QRを読む</strong>自分のパソコンの手順4で「スマホで確認」を選び、スマホのカメラでQRを読みます。確認画面でQRの出どころにチェックを入れ、このタブを残します。人から届いたQRやリンクは使いません。</div></li>
+            <li><span aria-hidden="true">📄</span><div><strong>2　ブラウザーから証明書の番号をコピー</strong>スマホの別のタブで控えたアドレスを開き、アドレスが一致するか確認します。Firefoxの例では、警告画面の「詳細設定」→「証明書を表示」→「フィンガープリント」で、<b>SHA-256</b>の値全体をコピーします。</div></li>
+            <li><span aria-hidden="true">📋</span><div><strong>3　確認画面の「貼り付けて確認」を押す</strong>スマホの最初のタブに戻ります。ボタンの下に欄が出たら長押しして貼り付けます。パスワードは貼り付けません。</div></li>
+            <li><span aria-hidden="true">✅</span><div><strong>4　「確認OK」が出たらログイン</strong>アドレスも一致したときだけ、番号をコピーしたブラウザーに戻って接続を続け、ダッシュボード用のパスワードを入力します。</div></li>
+          </ol>
+          <details><summary>パソコンで確認する場合</summary><div class="detail-body">
+            <p>書き込みページの手順4で「パソコンで確認」を選びます。確認用QRがないときは、そのまま進みます。パソコンを本体と同じWi-Fiにつなぎ、別のタブかFirefoxで控えたアドレスを開きます。上の2から進め、番号を<strong>書き込みページの手順4</strong>に貼り付けます。スマホでログインするときはスマホで再確認します。</p>
+          </div></details>
+          <p class="cert-stop"><span aria-hidden="true">⛔</span> <strong>不一致や確認できない場合は、パスワードを入力せずに閉じます。</strong></p>
+          <p><a href="#certificate-check">確認用QRを開けない・番号をコピーできないとき</a></p>
+          <details><summary>Android版Firefoxの警告画面を見る</summary><div class="detail-body certificate-example">
+            <figure class="shot"><a data-zoom href="images/certificate-warning.png"><img src="images/certificate-warning.png" width="741" height="1420" loading="lazy" alt="AndroidのFirefoxの警告画面。「安全な接続ができませんでした」と表示され、「再試行」の下に「詳細設定…」があります。"></a><figcaption>Android版Firefoxの実機画面。ボタンの文言はブラウザーによって異なります。</figcaption></figure>
+          </div></details>
+          <div class="with-photo">
+            <div><h3>計測が始まったか確かめる</h3><p>グラフが表示されたら<strong>「本体の状態」</strong>を開きます。</p><p>「計測中」と「受信中」が表示され、受信件数が更新されていれば、計測が始まっています。</p></div>
+            <figure class="shot"><a data-zoom href="images/device-status.png"><img src="images/device-status.png" width="498" height="321" loading="lazy" alt="Telegram登録前の「本体の状態」。計測は「計測中」、受信は「受信中・10件/秒」。"></a><figcaption>10件/秒は表示例です。受信件数は環境によって変わります。</figcaption></figure>
+          </div>
+          <h3>置き場所で使い始める</h3>
+          <p>書き込みと設定が済んだら、本体をパソコンから外して<strong>5 V出力のUSB充電器</strong>につなぎます。電源が入ると、保存した家庭のWi-Fiに自動でつながります。</p>
+          <p>基板は樹脂ケースに入れ、アンテナを金属から離します。「受信中」が続くことを確かめ、普段の場所で歩いたときと、本体とルーターの間を横切ったときのグラフを見比べます。</p>
+          <p class="note">本体とルーターの間やその周辺の電波の変化を捉えます。「横切り」は通過の目安です。近くでの動きにも反応し、離れた場所では見逃すことがあります。「呼吸の候補」から実際の呼吸の有無は判断できません。</p>
+          <h3 id="dashboard-settings">ダッシュボードの設定を開く</h3>
+          <div class="pair actions">
+            <figure class="shot"><figcaption><strong>① 画面上部の「⚙️ 設定」を押す</strong>「✕ 閉じる」に変わると設定中です。</figcaption><a data-zoom href="images/settings-entry.png"><img src="images/settings-entry.png" width="585" height="249" loading="lazy" alt="接続状況の下にある「⚙️ 設定」ボタン。"></a></figure>
+            <figure class="shot"><figcaption><strong>② 目的の項目を開く</strong>Telegramの登録や通知の変更は「通知の設定へ」を押します。</figcaption><a data-zoom href="images/settings-open.png"><img src="images/settings-open.png" width="585" height="516" loading="lazy" alt="「✕ 閉じる」の右に「通知の設定へ」、下に「かんたん設置チェック」と「デバッグログ」が並んだ画面。"></a></figure>
+          </div>
+          <p>初めて置く場所では<a href="#placement-check">かんたん設置チェック</a>で感度を試せます。必要に応じて<a href="#sensitivity">手動での調整</a>や<a href="#debug-log">ログの記録</a>もできます。画面の数値は説明用の例です。</p>
+          <p><a href="data.html">木製の引き戸を挟んだ設置例と実際の反応を見る →</a></p>
+          <details id="placement-check"><summary>かんたん設置チェックで感度を調べる（約5分）</summary><div class="detail-body">
+            <p>「設定」→「かんたん設置チェック」を開きます。チェック中は検知と集計を休止します。<strong>途中で中止しても、無反応の時間はゼロから数え直します。</strong></p>
+            <div class="with-photo">
+              <div>
+                <h4>① 部屋を空ける</h4>
+                <p>扉や家電は普段どおりにします。「空室測定を始める」を押し、30秒以内に部屋を出ます。本体とルーターの間も空けます。外出は不要です。</p>
+                <p>家庭のルーターを使うならスマホは手元に。直結やテザリングで計測に使うスマホは、つないだままその場に置きます。</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/placement-start.png"><img src="images/placement-start.png" width="585" height="521" loading="lazy" alt="「かんたん設置チェック」を開くと「準備と手順」の下に「空室測定を始める」が表示されます。"></a></figure>
+            </div>
+            <div class="with-photo">
+              <div>
+                <h4>② 約3分後に戻り、歩いてみる</h4>
+                <p>「戻る目安」に戻ります。接続が切れたら同じWi-Fiで開き直します。座って呼吸の候補も確認する場合（＋2分）や合図音を使う場合は、ここで選びます。</p>
+                <p>空室測定の終了から10分以内に「動きの確認を始める」を押します。案内に沿って普段の場所を1分歩き、次の1分で画面に示された機器の間を何度か横切ります。</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/placement-return.png"><img src="images/placement-return.png" width="585" height="599" loading="lazy" alt="空室測定が終わった画面。任意の静止確認と合図音の下に「動きの確認を始める」があります。"></a></figure>
+            </div>
+            <div class="with-photo">
+              <div>
+                <h4>③ 変更する項目を選ぶ</h4>
+                <p>提案をすべて使うなら「おすすめ設定を適用」を押します。一部だけ変えるなら、変更する項目だけにチェックを残し、<strong>「選んだ基準を保存」</strong>を押します。</p>
+                <p>迷ったら「今の基準を維持」を選べます。</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/placement-result.png"><img src="images/placement-result.png" width="585" height="587" loading="lazy" alt="「日常の動き」にチェックが入り、「横切り」は外れた結果画面。"></a><figcaption>「日常の動き」だけを変更する例です。</figcaption></figure>
+            </div>
+          </div></details>
+          <details id="sensitivity"><summary>グラフを見ながら感度を手動で調整する</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <p>「設定」を開いたまま、調整したいグラフの下の<strong>「基準を調整」</strong>に数値を入れます。小さくすると敏感になり、大きくすると反応しにくくなります。</p>
+                <p>破線は保存済みの基準、点線は入力中の基準です。「音オン」で入力中の基準を試せます。音やグラフの変化と検知の確定には時間差があります。</p>
+                <p>変更を反映するには、3つのグラフの下の<strong>「基準を保存」</strong>を押します。</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/sensitivity.png"><img src="images/sensitivity.png" width="585" height="634" loading="lazy" alt="横切りのグラフと「基準を調整」、調整音の「音オン」と間隔の選択欄。"></a><figcaption>保存済みの基準が100で、90を試している例です。</figcaption></figure>
+            </div>
+          </div></details>
+          <details id="debug-log"><summary>デバッグログを記録してCSVを受け取る</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <h4>① 「設定」→「デバッグログ」を開く</h4>
+                <p><strong>「記録を開始」</strong>を押します。画面を閉じても本体が1分ごとに集計し、直近12時間分を残します。古い分から上書きされます。</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/debug-start.png"><img src="images/debug-start.png" width="585" height="401" loading="lazy" alt="デバッグログがオフのときに表示される「記録を開始」ボタン。"></a></figure>
+            </div>
+            <div class="with-photo">
+              <div>
+                <h4>② 「記録中」を確認して保存する</h4>
+                <p>スマホに保存するには<strong>「CSVを保存」</strong>を押します。CSVの <code>start_jst</code> は日本時間です。</p>
+                <p>外出先で受け取るには、<a href="#telegram">Telegramの個人チャットを登録</a>し、時刻が合ってから<strong>「今回のログのTelegram送信を許可」</strong>をオンにします。「設定変更を許可」は不要です。</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/debug-active.png"><img src="images/debug-active.png" width="585" height="605" loading="lazy" alt="「記録中」になると「CSVを保存」「記録を終了…」と、今回のログのTelegram送信を許可するチェック欄が表示されます。"></a></figure>
+            </div>
+            <p><strong>Telegramで受け取る場合</strong>　登録した本人が個人チャットで「メニュー」→「⚙️ 設定」→「📥 デバッグログを取得」を押します。<code>/log</code> で最大12時間分、<code>/log 6</code> で直近6時間分を取得できます。家族グループには送れません。</p>
+            <p>許可をオフにすると取得ボタンは使えなくなります。送信済みのCSVはチャットに残ります。</p>
+            <p class="note">必要なCSVは先に保存してください。「記録を終了…」→「オフにして削除」、電源オフ、再起動で本体のログは消えます。再開するときは記録を開始し、TelegramでCSVを受け取る場合だけ送信を再度許可します。</p>
+          </div></details>
+        </section>
+
+        <section class="chapter telegram" id="telegram" aria-labelledby="telegram-title">
+          <header class="chapter-head"><span class="chapter-num" aria-hidden="true">4</span><h2 id="telegram-title">Telegramで通知を受け取る</h2></header>
+          <p>本体をインターネットにつながる家庭のWi-Fiに接続し、スマホでダッシュボードを開きます。</p>
+          <p>Botは通知を送るアカウントです。まず自分とBotの個人チャットで、テスト通知を受け取ります。登録後、必要に応じて家族の非公開グループに切り替えられます。</p>
+          <details><summary>Telegramを初めて使う方</summary><div class="detail-body app-download">
+            <div><p>スマホにAndroid用またはiPhone用の公式アプリを入れ、利用登録を済ませます。</p><a href="https://telegram.org/apps" target="_blank" rel="noopener noreferrer">Telegram公式のアプリ一覧 ↗</a></div>
+            <figure><img src="images/telegram-apps-qr.png" width="264" height="264" alt="Telegram公式アプリ一覧をスマホで開くためのQR"><figcaption>Telegram公式アプリ</figcaption></figure>
+          </div></details>
+
+          <h3>1. 通知用のBotを登録する</h3>
+          <p>ダッシュボードの<strong>「設定」→「通知の設定へ」</strong>を押します。Telegramが未登録なら、<strong>「1. Botを登録」</strong>の入力欄が開いています。</p>
+          <figure class="shot medium"><a data-zoom href="images/register-bot.png"><img src="images/register-bot.png" width="474" height="525" loading="lazy" alt="本体の「Botを登録」にBotFatherへのリンクと「Botを確認」があります。"></a><figcaption>専用Botがある方は、お手元のトークンを使えます。</figcaption></figure>
+          <p class="note">家族グループを非公開にしても、BotをTelegramの検索から外すことはできません。表示名やユーザー名には実名・住所・普段使うIDを入れず、アイコンには顔写真を使わないようにします。</p>
+          <p><strong>「TelegramのBotFatherを開く」</strong>を押し、Telegramアプリで次の操作をします。</p>
+          <ol class="instructions">
+            <li>公式の<strong>@BotFather</strong>とのチャットで「開始」が表示されたら押します。続けて <code>/newbot</code> を送ります。</li>
+            <li>「お知らせ係」など、チャットに表示する名前を送ります。</li>
+            <li>次に <code>note_k7m4_bot</code> のような未使用のユーザー名を送ります。半角英数字と <code>_</code> を使って5〜32文字にし、末尾を <code>bot</code> にします。</li>
+            <li>返信にある<strong>トークン</strong>をコピーします。</li>
+          </ol>
+          <p class="note">トークンはBotのパスワードです。本体にログインしたあとの「Botトークン」欄にだけ入力します。チャットやスクリーンショットでは共有しません。</p>
+          <details><summary>Botの表示名を変える・トークンを再発行する</summary><div class="detail-body">
+            <p>Botを作った人は、グループに追加したあとでもBotFatherで <code>/setname</code> と送って表示名を変更できます。新しい名前はそのBotが表示されるすべてのチャットに反映されます。表示名だけを変えた場合は、mamorimiで登録し直す必要はありません。</p>
+            <p>トークンを誤って共有したら、BotFatherで古いトークンを無効にし、新しいトークンで本体のBotを登録し直します。</p>
+            <p><a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">Telegramで公式のBotFatherを開く ↗</a></p>
+            <p><a href="https://core.telegram.org/bots/tutorial#obtain-your-bot-token" target="_blank" rel="noopener noreferrer">Telegram公式のBot作成手順 ↗</a></p>
+          </div></details>
+
+          <p>ブラウザーの「mamorimi」タブに戻り、「Botトークン」に貼り付けて<strong>「Botを確認」</strong>を押します。</p>
+          <h3 id="telegram-recipient">2. 自分のチャットでBotを開始する</h3>
+          <p>「確認したBot」の<strong>@ユーザー名</strong>が、使いたいBotと一致するか確かめます。違うときは「取り消す」を押して、正しいBotのトークンを入れ直します。</p>
+          <figure class="shot medium"><a data-zoom href="images/choose-recipient.png"><img src="images/choose-recipient.png" width="498" height="557" loading="lazy" alt="確認したBot名と「自分のチャットを選ぶ」。Botを選び直すときの「取り消す」は下にあります。"></a></figure>
+          <p><strong>「自分のチャットを選ぶ」</strong>を押します。「START BOT」が出たらタップし、Telegramアプリで「開始」が出たら押します。Botの返事を待たずにブラウザーの「mamorimi」タブに戻ります。</p>
+          <figure class="shot compact"><a data-zoom href="images/start-bot.png"><img src="images/start-bot.png" width="276" height="88" loading="lazy" alt="Telegramアプリを開く「START BOT」ボタン。"></a></figure>
+          <p class="note">検索でBotを見つけた人は、「開始」を押しても本体の状態を見られません。</p>
+
+          <h3>3. 自分のチャットにテスト通知を送る</h3>
+          <p>「Botを確認」を押してから10分以内に、ダッシュボードで<strong>「テスト通知を送る」</strong>を押します。Telegramに戻り、自分とBotのチャットに届いた通知を開きます。</p>
+          <figure class="shot message"><a data-zoom href="images/test-message.png"><img src="images/test-message.png" width="929" height="139" loading="lazy" alt="届いた本文「mamorimiのテスト通知です。ダッシュボードで受信を確認してください。」"></a></figure>
+          <h3>4. 受信を確認して登録する</h3>
+          <p>ダッシュボードで<strong>「受信を確認して登録」</strong>を押します。Botの名前と「個人チャット」が表示されたら通知先の登録は完了です。<strong>自動通知を受け取るには、次の手順で条件を設定します。</strong></p>
+          <div class="pair">
+            <figure class="shot"><a data-zoom href="images/confirm-receipt.png"><img src="images/confirm-receipt.png" width="474" height="210" loading="lazy" alt="個人チャットへの受信を確かめた後に押す「受信を確認して登録」。"></a><figcaption>個人チャットの場合のボタン</figcaption></figure>
+            <figure class="shot"><a data-zoom href="images/registered.png"><img src="images/registered.png" width="498" height="381" loading="lazy" alt="「通知先を登録しました」に続いてBot名と「個人チャット」が表示され、下に「テスト送信」と「通知先を変更」があります。"></a></figure>
+          </div>
+
+          <h3 id="notification-rules">5. 自動通知を設定する</h3>
+          <div class="with-photo">
+            <div>
+              <ol class="instructions">
+                <li><a href="#dashboard-settings">「設定」→「通知の設定へ」</a>を押し、Telegramの欄の下にある<strong>「通知設定」</strong>を開きます。</li>
+                <li>最初は両方オフです。使いたい通知をオンにします。両方選べます。</li>
+                <li>検知を知らせるなら「時間帯・回数・再通知」、反応がないときに知らせるなら「時間を変更」を開きます。対象はそれぞれの「詳細設定」で選べます。</li>
+                <li>条件を確認し、下の<strong>「通知設定を保存」</strong>を押します。時刻は日本時間です。</li>
+              </ol>
+              <p>設定例を下から選べます。変更したら、最後に必ず保存してください。</p>
+            </div>
+            <figure class="shot"><a data-zoom href="images/notice-rules.png"><img src="images/notice-rules.png" width="585" height="1052" loading="lazy" alt="「通知設定」の初期画面。2つのスイッチの下に「終了時の集計」と「通知設定を保存」があります。"></a><figcaption>初期設定ではどちらの通知もオフです。</figcaption></figure>
+          </div>
+          <details id="activity-alert"><summary>朝、最初に横切ったときだけ知らせる</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <p>「反応があったら」をオンにして<strong>「時間帯・回数・再通知」</strong>を開きます。</p>
+                <ol class="instructions">
+                  <li>「見守る時間帯」で「朝（6:00〜12:00）」を選びます。</li>
+                  <li>「再通知までの間隔」は「時間帯ごとに1回だけ」にします。</li>
+                  <li>「詳細設定」で「横切り」だけを選び、1回にします。</li>
+                </ol>
+                <p>複数選ぶと、どれかが指定回数に達したときに通知します。回数は項目ごとに数えます。</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/notice-activity.png"><img src="images/notice-activity.png" width="585" height="1069" loading="lazy" alt="朝6時から正午まで、横切りだけを1回に設定した例。動きと呼吸の候補は未選択です。"></a></figure>
+            </div>
+          </div></details>
+          <details id="repeat-alert"><summary>次の横切りも知らせる（再通知）</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <p>「反応があったら」→「時間帯・回数・再通知」で、<strong>「再通知までの間隔」</strong>を1〜4320分から選びます。</p>
+                <p>例えば「終日」「横切り」1回、間隔15分なら、本体で条件が成立した15分後から、新しい横切りを数えます。</p>
+                <p>待ち時間は選んだ反応に共通です。待っている間の反応や、続いている同じ反応では再通知しません。15分経つだけでは届きません。</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/notice-repeat.png"><img src="images/notice-repeat.png" width="585" height="725" loading="lazy" alt="「見守る時間帯」は終日、「再通知までの間隔」は15分を選んだ例。"></a></figure>
+            </div>
+          </div></details>
+          <details id="inactivity-alert"><summary>24時間反応がなければ知らせる</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <p>「反応がなかったら」をオンにし、<strong>「時間を変更」</strong>で「24時間」を選びます。「詳細設定」で「終日」と、確認したい反応を選びます。</p>
+                <p>Wi-Fiや計測が途切れた時間は、無反応の時間に加えません。<strong>復帰確認を含めて5分以内</strong>なら続きから、5分を超えるとゼロから数えます。</p>
+                <p>例えば、23時間50分の時点で2分止まると、再開からあと10分で24時間に達します。<a href="#measurement-interrupted">中断のお知らせが届いたら</a></p>
+                <p>選んだ反応があれば、ゼロから数え直します。同じ無反応が続く間は1回だけ通知します。</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/notice-inactive.png"><img src="images/notice-inactive.png" width="585" height="685" loading="lazy" alt="「反応がなかったら」をオンにし、横切りも動きもない時間を24時間に設定した例。"></a></figure>
+            </div>
+            <p>終日なら日付をまたいで最長72時間です。時間帯を指定すると、終了時にゼロに戻ります。</p>
+            <p>「旅行モード」では「反応がなかったら」を休止し、再開時にゼロから数えます。「反応があったら」と「終了時の集計」は続きます。</p>
+          </div></details>
+          <details id="daily-pause"><summary>毎日決まった時間を除外する</summary><div class="detail-body">
+            <div class="with-photo">
+              <div>
+                <p>除外したい通知の「詳細設定」で<strong>「毎日この時間は数えない」</strong>にチェックを入れ、開始と終了を指定します。両方の通知から除く場合はそれぞれに設定します。</p>
+                <p>除外中の反応は履歴に残ります。回数と無反応時間は、除外前の続きから数えます。除外中の時間は、計測中断の5分にも含めません。</p>
+                <p>除外前と終了後に別々に横切れば2回です。除外中に始まり、終了後まで続いた反応は数えません。再通知の設定によらず同じです。</p>
+                <p>例えば、終日で午前2〜3時を除外し、18時から反応がなければ、24時間分に達するのは翌日19時です。</p>
+              </div>
+              <figure class="shot"><a data-zoom href="images/notice-pause.png"><img src="images/notice-pause.png" width="585" height="845" loading="lazy" alt="「毎日この時間は数えない」にチェックを入れ、開始を午前2時、終了を午前3時に設定した例。"></a></figure>
+            </div>
+          </div></details>
+          <details><summary>「以前の通知設定を使用中」と表示されたら</summary><div class="detail-body">
+            <p>保存するまでは以前の設定が続き、計測が途切れると無反応の時間を数え直します。5分以内の中断後も続きから数えるには、新しい設定に切り替えて保存します。切り替えると「動きなし合計」と条件の組み合わせは終了し、2種類の通知が別々に動きます。</p>
+          </div></details>
+
+          <h3 id="telegram-family">あとから家族の非公開グループに切り替える</h3>
+          <p>見守られる方と、誰がどんな通知を受け取るかを先に確認します。</p>
+          <ol class="instructions">
+            <li>Telegramのチャット一覧で鉛筆などの新規作成アイコンを押し、<strong>「新しいグループ」</strong>を選びます。英語表示では「New Group」です。</li>
+            <li>通知を読む家族だけを選び、「家族の連絡」など好きな名前を付けてグループを作ります。</li>
+            <li>グループを作った人がチャット上部のグループ名をタップして編集を開きます。Androidでは鉛筆のアイコンを押します。「グループ形式」または「Group Type」で<strong>「非公開」</strong>を選び、保存します。</li>
+          </ol>
+          <details><summary>グループ名と招待リンクの注意点</summary><div class="detail-body">
+            <p>公開グループは、参加していない人もTelegramの検索で見つけられます。非公開グループでも、招待リンクを開くと名前や画像が見えることがあります。グループ名や画像には実名・住所・顔写真を使わず、招待リンクは通知を読む家族にだけ送ります。</p>
+            <p><a href="https://telegram.org/faq#q-how-do-i-create-a-group" target="_blank" rel="noopener noreferrer">Telegram公式のグループ作成手順 ↗</a></p>
+          </div></details>
+          <p>グループにメンバーを追加できる人が、本体の「設定」→「通知の設定へ」から次の順に進みます。</p>
+          <ol class="instructions">
+            <li><strong>「通知先を変更」→「家族のグループを選ぶ」</strong>を押し、用意した非公開グループに同じBotを通常のメンバーとして追加します。</li>
+            <li>ブラウザーに戻って<strong>「テスト通知を送る」</strong>を押し、そのグループに通知が届いたことを確かめます。</li>
+            <li>参加者と非公開設定を確認し、本体で<strong>「非公開と受信を確認して登録」</strong>を押します。以後の通知はこのグループに届きます。</li>
+          </ol>
+          <p>Botのプライバシーモードはオンのまま使えます。 <a href="https://core.telegram.org/bots/features#privacy-mode" target="_blank" rel="noopener noreferrer">Telegram公式の説明 ↗</a></p>
+
+          <h3 id="telegram-status">個人チャットや家族グループで状態を確認する</h3>
+          <p>登録したチャットで<strong>「状態を確認」</strong>を押すか、<code>/status</code> と送ります。初期設定の「控えめ」では、通知用に選んだ項目について直近6時間の反応の有無と、現在の通知設定を確認できます。</p>
+          <p>計測中かどうかや、検知の記録も確認するには、ダッシュボードの「設定」→「通知の設定へ」→「Telegramから操作」で、「状態確認の表示」を<strong>「詳細」</strong>にして「表示を保存」を押します。</p>
+          <p>「検知の記録」には、<strong>横切り・動き・呼吸の候補</strong>の3項目が常に並びます。自動通知が横切りだけでも、オフでも同じです。直近6時間の記録には除外時間の反応も含みます。「計測不足」は0回とは限りません。</p>
+          <p>登録した本人と、操作を許可された家族が確認できます。グループでの返信は参加者全員に見えます。</p>
+
+          <h3 id="telegram-remote-settings">Telegramから設定を変更する</h3>
+          <div class="with-photo">
+            <div>
+              <p>ダッシュボードの「設定」→「通知の設定へ」→「Telegramから操作」を開きます。</p>
+              <p>下の<strong>「設定変更を許可」</strong>にチェックを入れ、<strong>「操作許可を保存」</strong>を押します。状態確認だけならオフのままで使えます。</p>
+              <p>CSVだけを受け取る場合は、<a href="#debug-log">デバッグログの送信許可</a>を使います。</p>
+            </div>
+            <figure class="shot"><a data-zoom href="images/telegram-controls.png"><img src="images/telegram-controls.png" width="585" height="624" loading="lazy" alt="「Telegramから操作」の上に「表示を保存」、下に「設定変更を許可」と「操作許可を保存」があります。"></a><figcaption>変更を許可する場合は下の「操作許可を保存」を押します。</figcaption></figure>
+          </div>
+          <p>登録したチャットで<strong>「⚙️ 設定」</strong>を押すか、<code>/settings</code> と送ります。「通知設定」「旅行モード」「基準」（検知のしきい値）を選び、変更後に「内容を確認」→「適用」を押します。</p>
+          <p>許可した家族に「状態を確認」だけを使ってもらう場合は、「設定変更を許可」をオフにして保存します。</p>
+
+          <details><summary>操作できる家族を追加する</summary><div class="detail-body">
+            <ol class="instructions">
+              <li>「設定変更を許可」をオンにして保存すると、「Telegramから操作」に <code>/request</code> で始まるコマンドが表示されます。追加する家族は、そのコマンドを登録先のグループに自分で送ります。</li>
+              <li>申請の案内が届いたら、本体の「Telegramから操作」で<strong>「状態を確認」</strong>を押します。申請が家族本人からのものか確かめ、申請から5分以内に<strong>「この人を許可」</strong>を押します。</li>
+            </ol>
+            <p>操作できる人は、通知先を登録した人を含めて4人までです。許可を取り消すときは「操作できる人」で対象の人の<strong>「解除」</strong>を押します。</p>
+          </div></details>
+          <details><summary>Telegramで再通知や見守る時間を変える</summary><div class="detail-body">
+            <p>「⚙️ 設定」→「通知設定」で、変更したい通知を選びます。</p>
+            <ul>
+              <li>「反応があったら」では「検知対象と回数」「見守る時間帯」「再通知」を設定できます。</li>
+              <li>「反応がなかったら」では「通知までの時間」「検知対象」などを選べます。どちらにも「除外時間」があります。</li>
+            </ul>
+            <p>時刻は質問ごとに1つずつ返信します。朝7時から夜10時なら、開始に <code>0700</code>、次の質問に <code>2200</code> と返信します。<code>7:00</code> でも入力できます。再通知の間隔は分数で、15分なら <code>15</code> です。</p>
+            <p>最後に「内容を確認」→「適用」を押します。</p>
+          </div></details>
+        </section>
+
+        <section class="chapter" id="firmware-update" aria-labelledby="update-title">
+          <header class="chapter-head"><h2 id="update-title">本体をUSBで更新する</h2></header>
+          <p>更新中は計測とTelegramの通知が止まります。<strong>再起動すると、5分以内でも無反応の時間はゼロに戻ります。</strong>電源を切る前に、必要な<a href="#debug-log">デバッグログをCSVで保存</a>してください。再起動で記録と送信許可が解除され、本体のログは消えます。</p>
+          <a id="update-installer-link" class="installer-link" target="_blank" rel="noopener noreferrer">PC用の書き込みページを開く ↗</a>
+          <ol class="instructions">
+            <li>パソコンのChromeかEdgeで公式の書き込みページを開きます。トップから進む場合は<strong>「本体を更新する」</strong>を選びます。</li>
+            <li>本体をデータ通信対応のUSBケーブルでつなぎ、機種を選びます。<strong>「USBを選んで書き込む」</strong>を押し、一覧で基板を選んで「接続」を押します。</li>
+            <li>更新完了の表示が出るまでケーブルを抜かずに待ちます。いつもの電源に戻したら、スマホでダッシュボードを開き直し、<a href="#measure">計測が再開したか確認します</a>。</li>
+          </ol>
+          <p class="note">Wi-FiやTelegramの設定はそのまま使えます。設定を引き継げるか確認できない場合は、書き込みを始める前に止まります。<strong>「初めて書き込む」からやり直さず</strong>、表示された案内を確認してください。</p>
+        </section>
+
+        <section class="chapter help" id="help" aria-labelledby="help-title">
+          <h2 id="help-title">困ったとき</h2>
+          <details><summary>USB機器の一覧で基板が見つからない</summary><div class="detail-body">
+            <p>パソコンではChromeかEdgeを使います。基板はデータ通信に対応したUSBケーブルでつなぎ、S3に端子が2つある場合はUSB-UART側を使います。</p>
+            <p>一覧では「USB JTAG/serial debug unit」や「USB Single Serial」などと表示されます。書き込む前にケーブルを抜き差しすると、どの行が基板にあたるか確認できます。</p>
+          </div></details>
+          <details><summary>本体のWi-Fiにつながったのに設定画面が開かない</summary><div class="detail-body">
+            <p>AndroidのWi-Fi設定で、パソコンのQRコード①に対応する本体のWi-Fiを選びます。「インターネットなし」と出てもつないだままにし、「ログイン」を開きます。</p>
+            <p><strong>設定の受付が終わったら</strong>、電源を入れたまま本体のBOOTを約6秒押して離し、QR①からやり直します。</p>
+            <p><strong>Wi-Fiに2つ同時につなげるスマホ</strong>では、「デュアルWi-Fi」や「デュアルバンドWi-Fi速度ブースト」を一時的にオフにします。そのあと本体のWi-Fiを選び直します。設定が済んだら、オフにした機能を元に戻せます。</p>
+          </div></details>
+          <details><summary>保存後にダッシュボードを開けない</summary><div class="detail-body">
+            <ol class="instructions">
+              <li>本体の設定画面で「Wi-Fi設定を保存」を押したか確かめます。</li>
+              <li>スマホを本体と同じWi-Fiに戻します。初回は先にパソコンの手順4で確認用QRを読み、スマホの別のタブで控えたアドレスを開きます。</li>
+              <li>アドレスを忘れたり、前のアドレスで開けなくなったりしたら、<a href="#find-address">USBで現在のアドレスを確認</a>します。</li>
+            </ol>
+            <p>初回や警告が出たときは、<a href="#certificate-warning">本体のアドレスと証明書の指紋を確認</a>します。</p>
+          </div></details>
+          <details><summary>引っ越しやルーターの交換でWi-Fiを変えたい</summary><div class="detail-body">
+            <p>本体の電源を入れたままBOOTボタンを約6秒押し、指を離します。前と同じ設定用のQRコード①でスマホを本体につなぎます。「家庭のWi-Fi（通常）」で新しい接続先を入力し、<a href="#save-wifi">アドレスを控えてから保存</a>します。</p>
+            <p>家庭のWi-Fiは1件保存できます。前のWi-Fiに戻すときも、同じ手順で登録します。</p>
+          </div></details>
+          <details id="certificate-check"><summary>証明書の番号をコピー・貼り付けできない</summary><div class="detail-body">
+            <p><strong>本体の番号が未取得</strong>　USBでつなぎ、書き込みページの手順1「書き込み済みの本体を読む」で同じ基板を選びます。番号の確認だけならBOOT操作は不要です。</p>
+            <p><strong>スマホで確認画面を開けない</strong>　ネットにつながる状態で、書き込みページの手順4のQRを読み直します。直結用Wi-Fiには、確認画面を開いた後でつなぎます。</p>
+            <p><strong>スマホで証明書を表示・コピーできない</strong>　警告画面を閉じ、<a href="#certificate-warning">パソコンで確認してログイン</a>します。書き込み直す必要はありません。</p>
+            <p><strong>貼り付けの許可が出ない</strong>　ボタンの下に欄が出たら、右クリックまたは長押しで「貼り付け」を選びます。</p>
+            <p><strong>⚠️ 番号を読み取れない</strong>　SHA-256の値だけを選び直してください。空白、コロン、ハイフン、改行はそのままで構いません。パスワードは貼り付けないでください。</p>
+            <p><a href="https://support.mozilla.org/ja/kb/secure-website-certificate" target="_blank" rel="noopener noreferrer">Firefoxで証明書を表示する方法 ↗</a></p>
+          </div></details>
+          <details><summary>スマホを本体に直結したい・家庭のWi-Fiに戻したい</summary><div class="detail-body" id="direct">
+            <h3>スマホと直結する（実験用）</h3>
+            <p>ESP32は1〜2台で使えます。計測中はスマホでダッシュボードを開いておきます。直結中はTelegram通知を使えません。</p>
+            <ol class="instructions">
+              <li>初期設定で「スマホと直結（実験用）」を選びます。ダッシュボード用のパスワードを求められたら、12文字以上、UTF-8で72バイト以内で設定します。</li>
+              <li>直結用のWi-Fi名とパスワードを控え、「Wi-Fiを開始」を押します。再起動したら、いったんスマホをインターネットにつなぎます。</li>
+              <li>パソコンの書き込みページの手順3で<strong>「スマホと直結（実験用）」</strong>を選び、手順4に進みます。先にスマホで<strong>確認用QR</strong>を読み、確認画面を残します。</li>
+              <li>パソコンで「直結用Wi-Fiにつなぐ」を開き、スマホで①を読んで接続します。スマホの確認画面に戻り「ダッシュボードを開く」を押します。アドレスが②と同じか確認します。</li>
+            </ol>
+            <p>初回や警告が出たときは、ログイン前に<a href="#certificate-warning">本体のアドレスと証明書の指紋を確認</a>します。</p>
+            <h3>2台目を追加する場合</h3>
+            <p>2台目の初期設定で「スマホと直結（実験用）」→「既存の直結Wi-Fiに本体を追加」を選びます。1台目の直結用Wi-Fi名とパスワードを入力し、接続を確認してから2台目のアドレスを控えて保存します。</p>
+            <p>計測画面は本体ごとに分かれます。先にパソコンの手順4で<strong>2台目の確認用QR</strong>を読みます。スマホを1台目の直結用Wi-Fiにつなぎ、別のタブで2台目のアドレスを開き、ログイン前に<a href="#certificate-warning">証明書を照合</a>します。接続用QR①とアドレス②は1台目用です。</p>
+            <h3>保存済みの家庭のWi-Fiに戻す</h3>
+            <p>Telegramを使うときは、本体を家庭のWi-Fiに戻します。保存済みのWi-Fiなら、パスワードを入力し直す必要はありません。</p>
+            <ol class="instructions">
+              <li>本体の電源を入れたままBOOTを約6秒押して離し、パソコンの<strong>手順2のQR①</strong>をスマホで読みます。</li>
+              <li>「家庭のWi-Fi（通常）」→「② 保存済みWi-Fiで接続を確認」を選び、<a href="#save-wifi">アドレスのコピーと保存</a>へ進みます。</li>
+            </ol>
+            <figure class="shot medium"><a data-zoom href="images/saved-wifi.png"><img src="images/saved-wifi.png" width="513" height="254" loading="lazy" alt="登録済みの家庭のWi-Fiに戻るときの「保存済みWi-Fiで接続を確認」ボタン。"></a></figure>
+          </div></details>
+          <details><summary>Telegramで「開始」を押しても返事がない・登録の期限が過ぎた</summary><div class="detail-body">
+            <p>「確認したBot」の@ユーザー名を確かめます。違う場合は「取り消す」を押して、使いたいBotのトークンでやり直します。</p>
+            <p>「開始」を押したら、ブラウザーの「mamorimi」タブに戻って「テスト通知を送る」を押します。Telegramで受信を確認します。</p>
+            <p>「Botを確認」を押してから10分以内に登録します。期限が過ぎたら、同じトークンで「Botを確認」を押し、新しいリンクからチャットを選び直します。</p>
+          </div></details>
+          <details><summary>Telegramの一覧に家族のグループが出ない</summary><div class="detail-body">
+            <p>グループにメンバーを追加できるアカウントで、本体の「家族のグループを選ぶ」を開きます。Botのグループ参加をオフにしていた場合は、公式のBotFatherに <code>/setjoingroups</code> と送ります。設定するBotを選び、グループ参加を許可します。</p>
+          </div></details>
+          <details><summary>「別の画面で設定が変わりました」と出た</summary><div class="detail-body">
+            <p>Telegramや別の端末から変更した設定を保護しています。「読み直す」を押し、最新の設定を確認してから変更し直してください。未保存の入力は置き換わります。</p>
+          </div></details>
+          <details id="measurement-interrupted"><summary>「計測が中断しました」と届いたら</summary><div class="detail-body">
+            <p>無反応の時間を数えている途中で、計測の中断が復帰確認を含めて5分を超えました。計測が戻るとゼロから数え直します。中断中に人が動いたかどうかは分かりません。</p>
+            <p>ダッシュボードで「計測中」に戻ったか確認します。Telegramでは<a href="#telegram-status">「詳細」表示</a>で <code>/status</code> を送ると確認できます。返信がなければ、設置先の電源とWi-Fiを確認してください。</p>
+            <p>Wi-Fiが切れていれば再接続後に送信を試みます。中断のお知らせは日本時間で1日1回までです。電源が切れると送れず、再起動で回数もリセットされます。</p>
+          </div></details>
+          <details><summary>テスト通知は届くのに自動通知が来ない</summary><div class="detail-body">
+            <p>登録したチャットで <code>/status</code> と送り、<a href="#notification-rules">通知のオン・オフ、時間帯、対象</a>を確認します。除外時間や再通知を待つ間の反応も、履歴には残ります。</p>
+            <p>すでに通知が届いた場合は「再通知までの間隔」を確認します。「時間帯ごとに1回だけ」なら次の時間帯まで届きません。「反応がなかったら」は旅行モード中に休止します。<a href="#inactivity-alert">計測が途切れた時間</a>も含みません。</p>
+            <p>Telegramが送信回数を一時的に制限した場合、本体は最初の10分以内に最大2回再試行します。通信が途切れて届いたか分からないときは、重複を防ぐため再送しません。</p>
+          </div></details>
+          <details><summary>Telegramの操作ボタンが見つからない</summary><div class="detail-body">
+            <p>ダッシュボードの「設定」→「通知の設定へ」→「Telegramから操作」で<strong>「操作ボタンを送る」</strong>を押し、登録したチャットを開きます。設定を変えるには、先に<a href="#telegram-remote-settings">設定変更を許可</a>します。</p>
+            <p>CSVだけを受け取る場合は、<a href="#debug-log">デバッグログの送信を許可</a>し、登録した個人チャットに <code>/log</code> と送ります。</p>
+          </div></details>
+        </section>
+        <details id="disclaimer"><summary>免責事項</summary><div class="detail-body">
+          <p>mamorimiは現状のまま提供されます。ご自身の判断と責任でご利用ください。</p>
+          <p>開発者および配布者は、動作や検知の精度、通知の到達を含め、いかなる保証もいたしません。mamorimiを利用したこと、または利用できなかったことによって生じた損害について、責任を負いません。ただし、法令または書面による合意に別の定めがある場合は、その定めに従います。</p>
+        </div></details>
+        <footer class="end">
+          <span class="end-links">
+            <span>mamorimi 利用者ガイド</span>
+            <a id="release-licenses-link">ライセンス・使用ライブラリ</a>
+            <a href="LICENSE">ガイドのライセンス</a>
+            <a href="IMAGE_NOTICES.txt">掲載画像の出典</a>
+          </span>
+          <a href="#top">先頭へ戻る ↑</a>
+        </footer>
+      </div>
+    </div>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar"><strong id="viewer-title">画面例</strong><button type="button" id="close-viewer">閉じる</button></div>
+    <div class="viewer-image"><img id="enlarged" alt=""></div>
+  </dialog>
+</body>
+</html>

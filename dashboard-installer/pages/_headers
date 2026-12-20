@@ -1,0 +1,28 @@
+/*
+  ! Access-Control-Allow-Origin
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=86400
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=(), payment=(), hid=(), usb=(), serial=(), clipboard-read=(), clipboard-write=()
+
+# The USB writer uses Web Serial, not WebUSB. Only the two certificate flows paste.
+/writer/
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=(), payment=(), hid=(), usb=(), serial=(self), clipboard-read=(self), clipboard-write=()
+
+/writer/index.html
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=(), payment=(), hid=(), usb=(), serial=(self), clipboard-read=(self), clipboard-write=()
+
+# Pages redirects check.html to check. Cover both paths.
+/writer/check
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=(), payment=(), hid=(), usb=(), serial=(), clipboard-read=(self), clipboard-write=()
+
+/writer/check.html
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=(), payment=(), hid=(), usb=(), serial=(), clipboard-read=(self), clipboard-write=()

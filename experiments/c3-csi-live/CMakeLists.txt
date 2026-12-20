@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.16)
+
+set(COMPONENTS main)
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+if(NOT IDF_TARGET)
+    set(IDF_TARGET esp32c3)
+endif()
+set(DEPENDENCIES_LOCK "${CMAKE_CURRENT_LIST_DIR}/dependencies.${IDF_TARGET}.lock")
+idf_build_set_property(DEPENDENCIES_LOCK "${DEPENDENCIES_LOCK}")
+project(mamorimi_csi_live)

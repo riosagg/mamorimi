@@ -1,0 +1,50 @@
+# 改行と文字コードの統一
+#
+# Windows / macOS が混在しても、C ソースとスクリプトの差分が
+# 改行だけで膨らまないようにする。テキストは UTF-8 (BOM なし)・LF で統一する。
+#
+# 注意: tools/g0-preflight.ps1 は UTF-8 BOM 付きで保存している。
+#       BOM は「内容」としてそのまま保持される（ここでは改行だけを正規化する）。
+
+* text=auto eol=lf
+
+# C ソース・ヘッダ
+*.c        text eol=lf
+*.h        text eol=lf
+*.txt      text eol=lf
+*.csv      text eol=lf
+*.md       text eol=lf
+*.py       text eol=lf
+*.ps1      text eol=lf
+*.sh       text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+*.json     text eol=lf
+*.defaults text eol=lf
+*.projbuild text eol=lf
+
+# バイナリ（差分を出さない）
+*.bin   binary
+*.elf   binary
+*.png   binary
+*.jpg   binary
+*.svg   text eol=lf
+
+# Preserve upstream license bytes for licenses/manifest.json SHA-256.
+licenses/** -text
+dashboard-installer/licenses/** -text
+
+# 開発中の原本と実機日誌は保存し、公開用のソースアーカイブから外す。
+/docs/g0-log.md export-ignore
+/records export-ignore
+/records/** export-ignore
+/.codex-attachments export-ignore
+/.codex-attachments/** export-ignore
+/secrets export-ignore
+/secrets/** export-ignore
+/measurements/* export-ignore
+/measurements/README.md -export-ignore
+
+# 公開ページが使用するSVGとホーム画面用PNGは残す。制作時の原稿は配布しない。
+/brand/mamorimi-icon.png export-ignore
+/brand/v2/mamorimi-icon.png export-ignore

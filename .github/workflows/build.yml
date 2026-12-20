@@ -1,0 +1,119 @@
+name: build
+
+# G0/G2とダッシュボードを共通のSDK既定値で検証する。
+#
+# 目的: 実機を持たない PC でも「ファームを壊していない」ことを即座に確認できるようにする。
+#
+# 参照の固定（2026-11-24 に公式情報から確認）:
+#   - コンテナー: espressif/idf の v5.4.1 マニフェスト digest
+#     （docs/idf-version.txt の v5.4.1 に一致。release-v5.4 は移動タグのため使わない）
+#   - Actions: タグが指す commit SHA。Dependabot 等で更新するときは SHA も更新する。
+#     Node.js 20 の非推奨警告を避けるため、node24 で動く版を選んでいる。
+#   - permissions は contents: read だけに絞る。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'firmware/**'
+      - 'installer/**'
+      - 'experiments/c3-csi-live/**'
+      - 'tools/**'
+      - '.github/workflows/build.yml'
+  pull_request:
+    paths:
+      - 'firmware/**'
+      - 'installer/**'
+      - 'experiments/c3-csi-live/**'
+      - 'tools/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (node24)
+      - name: Static check (brackets / declarations)
+        run: python3 tools/check_g0.py
+      - name: Check capture output permissions and file handling
+        run: python3 tools/tests/test_g0_capture.py
+      - name: Test installer partition planning and USB protocol
+        working-directory: installer
+        run: |
+          npm ci --ignore-scripts
+          npm test
+
+  host-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: espressif/idf:v5.4.1@sha256:6b4adab7b282e9261a154d7130fb4945a3c28bd35c2e914357c2f522643cb92a
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (node24)
+
+      - name: Host tests (security, dashboard, setup, identity and storage)
+        working-directory: experiments/c3-csi-live
+        run: |
+          . "$IDF_PATH/export.sh"
+          bash tests/run-all-host.sh
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container:
+      image: espressif/idf:v5.4.1@sha256:6b4adab7b282e9261a154d7130fb4945a3c28bd35c2e914357c2f522643cb92a
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (node24)
+
+      - name: Build G0 firmware
+        working-directory: firmware
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py set-target esp32c3
+          idf.py build
+
+      - name: G0 size report
+        working-directory: firmware
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py size || true
+
+      - name: Build dashboard (C3)
+        working-directory: experiments/c3-csi-live
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py -B build/esp32c3 -DIDF_TARGET=esp32c3 \
+            -DSDKCONFIG="$PWD/build/esp32c3/sdkconfig" \
+            -DSDKCONFIG_DEFAULTS='sdkconfig.defaults' build
+
+      - name: Build dashboard (S3)
+        working-directory: experiments/c3-csi-live
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py -B build/esp32s3 -DIDF_TARGET=esp32s3 \
+            -DSDKCONFIG="$PWD/build/esp32s3/sdkconfig" \
+            -DSDKCONFIG_DEFAULTS='sdkconfig.defaults' build
+
+      - name: Dashboard size report
+        working-directory: experiments/c3-csi-live
+        run: |
+          for target in esp32c3 esp32s3; do
+            size=$(stat -c %s "build/$target/mamorimi_csi_live.bin")
+            printf '%s app: %s bytes (%s KiB), 2 MiB partition, free %s bytes\n' \
+              "$target" "$size" "$((size / 1024))" "$((0x200000 - size))"
+          done
+
+      - name: Upload G0 artifacts
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0 (node24)
+        with:
+          name: g0-firmware
+          path: |
+            firmware/build/*.bin
+            firmware/build/*.elf
+            firmware/build/*.map
+          if-no-files-found: warn
+          retention-days: 14

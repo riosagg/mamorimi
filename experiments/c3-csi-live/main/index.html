@@ -1,0 +1,2773 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n>mamorimi</title>
+<link rel="icon" type="image/svg+xml" data-brand="mamorimi-favicon.svg" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8dGl0bGU+bWFtb3JpbWk8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgcng9IjMuNSIgZmlsbD0iIzEwNTMzZiIvPgogIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmVmNiIgc3Ryb2tlLXdpZHRoPSIwLjk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgICAgICAgZD0iTTEuMjUgOC40NSBRMS44NiA3LjIgMi4xOCA4LjQ1IEwyLjU3IDkuNiBRMi44MiAxMC4yNSAzLjEgOS4xIEwzLjggNi4zNSBRNC4wOSA1LjA0IDQuNCA2LjU0IEw1LjUgMTEKICAgICAgICAgICBRNS45NSA4LjQgNi44OCA3LjU1IEExLjk1IDEuOTUgMCAxIDEgOC40NSA3LjUKICAgICAgICAgICBROC45NSA3LjkgOS45IDguMiBDMTAuODUgOC41NSAxMC4xNSA5LjY1IDguNjggOS4xNQogICAgICAgICAgIEw4Ljg1IDEwLjczIFE4LjkgMTEuMTUgOS40NSAxMS4xNSBIMTAuNDUKICAgICAgICAgICBDMTEuNiAxMS4xNSAxMS42IDUuODcgMTIuMiA1Ljg3IEMxMi43IDUuODcgMTIuOCA5LjcgMTMuNDIgOS43IFMxNC4xIDcuMiAxNC44IDguNDUiLz4KPC9zdmc+Cg==">
+<link rel="apple-touch-icon" sizes="180x180" data-brand="mamorimi-touch.png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAP1BMVEUQUz8XWERXhnV9oZKGqJqkvbCvxLmXs6dvmIhFeWcrZ1TK2M3//vbz9u28zcPp7uXb5NozbFoybFnh6N9hjX38BZ4YAAAGhUlEQVR42u1b25bbIAw0DvENY+wm//+tPdkgIXGxfeJknZ5qXtruJngQo0EIt6oEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBD8D1D1RV+bVne9OpvKTgzajAg7df8A774ZIzg9nE1qHaodM7CXb4527cY8zPcG+zIW4fqzyRXQjiuw38max3k2ZmZiscvZBDOoCb9r/cy8Px1xv/n7dD1YZNdSdn2gPZ3NMQHa8y0Srwqyqc8mGQHFkTG3Ghbh9mV2bdaEizPqzqbJsKxbhIYpnc2TASxa53+tZv/7bzJr5R3ZlUQLAmnPZkqwbHFSN5+mZzMl6DZXH/TzRf7hKdkypfr7RN1sLv7wffvL9GTUlD+hvs+p/dZyXfmIPZV038zzNZKmORrpoTXO6I9lqc7tIkc13dmPHm/u2YrtoHtgbfKZg8KCVTPb/I75NOw8j+LkEwq5hoMI3f22d0S3IiB6TvtAopLjCQ/1vKEPWIpsQUWOZJ8ItSbDM1W366FGAeT0s4ylUd8DGhPmyvjgvKphTll1sEisev1LGNjwrKKfQDS5kwuII6/YiY3q3q2Pjg0/skM3TuVP8jW0yaxglc8TSJd3e/WVk+6yv3ORKlVY/qxe0Xn8n5c3k/YeYWwm65TLT0aFmeblCuuw+AGa6q0ASUPTnKcV6TDds5wLbqbBLX0tcDvAUNXTzRrWDwdatV9Jx78RFE/sOkzFFbpiDaQ17DHhc33zoLA/MwcfTUeqAdyKu2R4GjOmSzTJYtcUK0TIZVS+n4Xda9145qesURXJ8BBrcIDQtYOfzKVSCMxDY/UKMw4rt5M18U6jIgItDp9syr2NLBwojU1pkSFRuqq6sfwmJYPd1W8lSRXSigw/FxIdghNSFOXh6vVH9Rgpv0zUX/dsk0EclAEZHpMnH2hihqSCM1lVwwcU0pz5Gj39cJv0fRwz39BheLQp9rXFpc9g85/uqUjaYHSEf7z77uhMGU7aZwYJ7z0hx/hRrQ9s1ey1i/Q5heWs6aj8OtJu+h6Yw80yfRAhw9bLdIoiNOwJnPVj1prqZA6qpaNydew4HMAkO/jLDwlqGbmzNWrKRQLMXIgGeQfHq5jnYccySqytQDvcRO70xz/RdYnU0KEyu0g/J7RbvxoDfQTxPCALm9x68TfU8ASNI7Y0MwaienL1gxrMLaTSNmbtXYyd0kn7xEACwWOnsleTOvLh6LQygjYB1W/wPHT20oErof20f+Ck+KgqbGT4Pb11AI0WSVV8AtydqHOUD6aq46b0PKKw2gucNGjxTiuaUjKGcX9uorCui2XM3IlMdr3bsmhD4l1XcW8qKJBUfGE7LyWj40NiBc028dTz8LStqw2ounX0s6wggPj2Fa2tMdSuMCYWSv7pMyYc72tFFRmEaNdFoSLWTB2PWgk9xShY/tKNr68eLMjHp4ZVdBOvqrgim/FpBZ79gsmPN7gtWbHnF3EKA4uJeoay/B5Db0Z6XglNOvQgtiQTW9ZCFg7Ng4w1re4uukEFdmk9AGKJe4P15Ar1FkSC/gMicYEgQJFI6pxgMvn0HvKv2/wUyVHlBeXNdhd2VX8griXiRT1v4xbRZDk/lTXx9YM5wLH/Jc44dwskwdKo563fbC55zk8pOb5+UU286UUFgLriYFLPA3X0qyNw3H5mz300meCrzUjevguuQ71q5mscIfs2ln/BAiIL01XsQy9KOlFk6A2EXWGjo64zlCGEyf0Ae9rrvSb+zNBdDOeYjbsL6F600+ysdaa5hK0+SThWer9+K8BkRhQQNhvI1cJidnE0A0iV4EHbAPsaB3mY/NzDtn6L5B4BdJuhkK4RPWUd6USSyVMjxsRfknBxwHaZqf9Mukak23GoUd3kAh1K1a3ruKX4+yET0lCIHrvHwCqLDwOHgmsariy11HQhLViZhU2qg9cYvnMcteOgPnDrki7fiuO9BRv3eeCzzfGrl6W76nh5o52uvOXa2OKjQMc6WC7Xj70mHu2V5bSZ83vP8qmboVXwfld5OaES55/AxtPvvoHKdq+VR4MMmn4J6Nz2En0CPSV92fm5BG++zNoC6+IOOz8X49dfBdc749WtkP71d5rIfee6MJsi51fPJgdw3xkvVTgmvv1KeRcuNmvBKevsf8yYT3od8vG+W7Pn2UsbpaNt7l/03mkRaukDhn+BsUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBP8J/gLUCbgxqmcyBQAAAABJRU5ErkJggg==">
+<style>
+  :root{color-scheme:light dark;--bg:#f3f6f8;--card:#fff;--text:#182831;--muted:#49616e;--rule:#c9d6dd;--line:#007475;--limit:#a74a18;--preview:#6946a8}
+  @media(prefers-color-scheme:dark){:root{--bg:#101a21;--card:#15232c;--text:#e7f0f3;--muted:#9fb6c3;--rule:#3b535f;--line:#62d4c5;--limit:#fbb07b;--preview:#d7b9ff}}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,sans-serif}
+  main{max-width:52rem;margin:auto;padding:1.25rem}h1{font-size:1.5rem;margin:0}h2{font-size:1.1rem;margin:0}
+  header.row{justify-content:space-between;align-items:center}#localeStatus:empty,#tgLanguageStatus:empty{display:none}#tgLanguageForm{margin:.8rem 0}
+  h1 img{display:block;width:clamp(8.25rem,41vw,11.5rem);height:auto}
+  @media(prefers-color-scheme:dark){h1 img{filter:brightness(0) invert(1)}}
+  p{margin:.4rem 0;color:var(--muted)}.row{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem;margin:.8rem 0}
+  section{background:var(--card);border:1px solid var(--rule);padding:1rem;border-radius:.6rem;min-width:0}
+  label{display:grid;gap:.2rem}fieldset{border:0;margin:0;padding:0;min-width:0}input,button,select{font:inherit;padding:.38rem .6rem;border:1px solid var(--rule);border-radius:.28rem}
+  input{max-width:100%;width:10rem}button:enabled{background:var(--line);color:var(--bg);font-weight:650}
+  output{font-variant-numeric:tabular-nums}canvas{display:block;width:100%;height:76px;margin:.6rem 0}
+  .tools{margin:.6rem 0}.readings{display:flex;flex-wrap:wrap;gap:.1rem .9rem;font-variant-numeric:tabular-nums}
+  .limit{color:var(--limit)}.preview{color:var(--preview)}.formStatus:empty{margin:0}
+  #calibrationPanel{margin:.6rem 0;padding-block:.35rem}#calControls p:empty{display:none}
+  #calibration summary{padding:.6rem 0}
+  #calControls{padding-bottom:.65rem;overflow-wrap:anywhere}#calControls label{min-height:44px}
+  #calControls p,#calControls .check>span{text-wrap:balance}
+  #calTitle{font-size:1.15rem;color:var(--text);font-weight:700}
+  #calTimer{color:var(--line);font-weight:650;font-variant-numeric:tabular-nums}
+  #calBar{width:100%;height:.6rem;accent-color:var(--line)}
+  #calPeer,#calPause,#calCues,#calSoundStatus,#calNote,#calProgress{font-size:.9rem}
+  #calPeer{border-inline-start:3px solid var(--line);padding-inline-start:.65rem}
+  #calResults label{border-top:1px solid var(--rule);gap:.6rem;padding:.5rem 0}
+  #calResults label>span{display:flex;flex:1;flex-wrap:wrap;justify-content:space-between;gap:.15rem .55rem}
+  #calResults label span span{color:var(--muted);font-size:.92rem}
+  #calResults label span [data-active=true]{color:var(--line);font-weight:600}
+  #calControls input{width:1.15rem;height:1.15rem;flex:none;accent-color:var(--line)}
+  #calControls .row{margin-top:.8rem;align-items:stretch}
+  #calControls button{min-height:46px;flex:auto}#calCancel:enabled{background:transparent;color:var(--text)}
+  #dashboardPassword,#settings,#telegramSettings,#notificationSettings{margin:.8rem 0}
+  #setup summary{font-weight:650;cursor:pointer}#networkFields label{max-width:100%;grid-template-columns:minmax(0,1fr)}#networkSsid,#networkPassword{width:18rem;min-width:0}
+  #setupIntro{padding:.55rem .75rem;border-inline-start:.25rem solid var(--line);background:var(--bg);color:var(--text);font-weight:650}
+  .homeStep{display:none}#setup.home .homeStep{display:inline}
+  #setup.home #setupPanel .row{align-items:stretch}
+  #setup.home #setupPanel label{flex:1 1 15rem;min-width:0}
+  #setup.home #setupPanel input{width:100%;min-width:0}
+  #setup.home #setupPanel button,#setup.home #copyHandoff,#setup.home #finish{width:100%;min-height:44px}
+  #setup.home #savedNetwork:empty{display:none}
+  #setup.home #networkUseSaved{margin-bottom:.7rem}
+  #setup.home #setupPasswordDetails[open] #passwordDone{display:none}
+  #setup.home #handoffManual{width:100%;margin-top:.45rem;min-height:44px}
+  #setup.home #networkHandoff:not(.saved) #handoffAddress{border:0;padding:0}
+  #setup.home #copyHandoff.kept{background:var(--bg);color:var(--line);border-color:var(--line)}
+  #setup.home #copyHandoff.kept::after{content:" ✓"}
+  #afterSaveHint strong{display:block;color:var(--text)}
+  #setup.home #handoffCopyStatus:not(:empty){display:block;margin-top:.45rem}
+  #setup.home #setupPasswordDetails{margin-bottom:.8rem}
+  #setup.home #passwordFields{margin-top:.55rem}
+  .setupChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.55rem;margin:.75rem 0}
+  button.setupChoice:enabled{display:grid;grid-template-columns:auto 1fr;align-content:start;align-items:center;gap:.2rem .5rem;text-align:left;background:var(--bg);color:var(--text);padding:.7rem;border-color:var(--rule)}
+  button.setupChoice:is(:hover,:focus-visible){border-color:var(--line)}.setupChoice .icon{font-size:1.4rem}.setupChoice small{grid-column:1/-1;font-weight:400}
+  #setupBack:enabled{background:transparent;color:var(--line);border-color:transparent;padding-left:0}
+  #setupBack,#directStart,#networkActions{margin:.55rem 0}#directCredentials dd,#setupDashboard{overflow-wrap:anywhere}
+  #setupDashboard{color:var(--text);font-weight:650;user-select:all}
+  #networkHandoff{display:flex;flex-direction:column;gap:.7rem;margin:.7rem 0}
+  #networkHandoff h3{margin:0;font-size:1rem}
+  #handoffNext{border-inline-start:.25rem solid var(--line);background:var(--bg)}
+  #handoffNext ol{margin:.45rem 0 0;padding-inline-start:1.4rem}
+  #handoffNext li+li{margin-top:.3rem}
+  #handoffNext li::marker{color:var(--line);font-weight:700}
+  #handoffStatus:empty{display:none}
+  #networkHandoff.saved #handoffNext{order:-1}
+  #setup.home #networkHandoff.saved .homeStep{display:none}
+  summary{font-weight:650;cursor:pointer}summary::marker{color:var(--muted)}details>p{font-size:.92rem}
+  #graphHelp,#soundHelp{margin:.6rem 0}#diagnostics,#debugLog{margin-bottom:.8rem}#travelIndicator{font-size:.9rem}
+  #debugBadge{font-size:.9rem;font-weight:500;font-variant-numeric:tabular-nums}
+  #debugStop:enabled,#debugCancel:enabled{color:var(--text);background:transparent}
+  #debugErase:enabled{background:var(--limit)}#debugLog button{min-height:44px}#debugTelegram{margin-top:.6rem}
+  #notificationSettings fieldset>*+*{margin-top:.6rem}
+  #notificationSettings details+details{margin-top:1rem}#travelWhen{width:17rem}
+  .check{display:flex;align-items:center;gap:.4rem}.check input{width:auto}
+  #remoteDisplay{max-width:100%}
+  #ruleFields .noticeCard,#ruleLegacy{border:1px solid var(--rule);padding:.65rem .85rem;border-radius:.75rem}
+  #ruleLegacy{border-inline-start:4px solid var(--limit)}
+  #ruleFields .noticeCard{background:var(--bg)}
+  .noticeSwitch,.noticeSignal,.noticeCount{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:44px}
+  .noticeSwitch{font-weight:700;font-size:1.05rem;cursor:pointer}
+  .noticeSwitch input{appearance:none;flex:none;width:2.8rem;height:1.65rem;padding:.16rem;background:var(--muted);border:0;border-radius:2rem;cursor:pointer}
+  .noticeSwitch input::before{display:block;content:"";background:var(--card);height:1.33rem;width:1.33rem;border-radius:50%}
+  .noticeSwitch input:checked{background:var(--line)}
+  .noticeSwitch input:checked::before{transform:translateX(1.15rem)}
+  .noticePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+  .noticePair input,.noticeCard select,#sumPeriod{width:100%;min-width:0;min-height:44px}
+  .noticePair input{padding:.35rem .2rem}
+  #ruleFields summary{min-height:44px;padding:.55rem 0;color:var(--line)}
+  #ruleFields .check{min-height:44px}
+  .noticeCount input{width:5.5rem}
+  .noticeCard .noticeExample{padding:.55rem;background:var(--card);font-size:.92rem}
+  #ruleFields .noticeError{color:var(--limit);font-weight:600}
+  #ruleFields .noticeError:empty,.noticeExample:empty{display:none}
+  #ruleSave{width:100%;min-height:48px}
+  #ruleState:empty,#ruleDelivery:empty,#ruleTotals:empty,#travelIndicator:empty,#tgChange:empty{display:none}
+  a{color:var(--line)}#tgToken{width:18rem}#tgInvite,#tgReview,#tgPrivacy{margin:.8rem 0}
+  #tgInvite h3{font-size:1rem;margin:.9rem 0 .2rem}
+  #tgGroupChoice,#tgSavedActions,#tgNewBot{margin:.65rem 0}#tgVerifiedBot,#backupAddress{overflow-wrap:anywhere}
+  [data-active=true]{color:var(--line)}small{color:var(--muted)}
+  [data-pending=true]::before{content:"";display:inline-block;width:.72rem;height:.72rem;margin-right:.5rem;border:.12rem solid var(--rule);border-top-color:var(--line);border-radius:50%;animation:wait .8s linear infinite}
+  @keyframes wait{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){[data-pending=true]::before{animation:none}}
+  #entryStatus:empty,#settingsState:empty,.authStatus:empty{display:none}#settingsState{color:var(--line)}
+  .authForm{display:grid;gap:.55rem;margin:.45rem 0}.authForm button{justify-self:start;min-width:9rem}
+  button[aria-busy=true]{background:var(--line);color:var(--bg);opacity:.82}
+  .authStatus{font-weight:600}[aria-invalid=true]{border-color:var(--limit)}
+  [hidden]{display:none!important}.status{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:.65rem 0}
+  dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums}form+form{margin-top:.85rem}
+</style>
+<main>
+  <header class="row">
+    <h1 aria-label="mamorimi" data-i18n-label><img width="438" height="80" alt="mamorimi" data-brand="mamorimi-logo.svg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MzggODAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+bWFtb3JpbWk8L3RpdGxlPgogIDxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00IC0xMykgc2NhbGUoLjk0KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTA1MzNmIiBzdHJva2Utd2lkdGg9IjUuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKICAgICAgICBkPSJNMTAuNSA2Ny44IEMxNC44IDY3LjggMTQuMyA1OS41IDE4LjEgNTkuNSBTMjIgNzcuNSAyNiA3Ny41IFMzMC42IDUwLjMgMzQuOSA1MC4zIFMzOS43IDg0LjggNDQuMSA4NC44IFE0NS43IDg0LjggNDYuNiA4MC40IEM0OC42IDcyIDQ5LjUgNjggNTUuMyA2MS41IFE1Ny40IDU5LjIgNTUuMSA1Ny41IEExMi40IDEyLjQgMCAxIDEgNjkuMSA1Ny41IFE2Ni45IDU5LjEgNjkuMiA2MC45IEM3Mi44IDYzLjYgNzUuMSA2NC40IDc5LjIgNjUuNCBDODUuMSA2Ni44IDgzLjIgNzQuOSA3MS44IDcyLjIgUTY5LjYgNzEuNyA2OS44IDc0LjIgTDcwLjIgNzkuOSBRNzAuNSA4NSA3NC45IDg1ICBIODIgQzkzLjMgODUgOTAuMiA1MC4zIDk1LjUgNTAuMyBTOTkuOCA3Ny41IDEwMy41IDc3LjUgUzEwNy41IDU5LjUgMTExIDU5LjUgUzExNC4zIDY3LjggMTE3LjUgNjcuOCIvPgogIDx0ZXh0IHg9IjEyNiIgeT0iNjIiIHRleHRMZW5ndGg9IjI5NiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nQW5kR2x5cGhzIgogICAgICAgIGZvbnQtZmFtaWx5PSJBcmlhbCwgJ0xpYmVyYXRpb24gU2FucycsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iNjciIGxldHRlci1zcGFjaW5nPSItMyIgZmlsbD0iIzEwM2YzMiI+bWFtb3JpbWk8L3RleHQ+Cjwvc3ZnPgo="></h1>
+    <select id="pageLanguage" aria-label="表示言語" data-i18n-label>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="en" lang="en">English</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="es" lang="es">Español</option>
+    </select>
+  </header>
+  <p id="localeStatus" class="formStatus" role="status"></p>
+  <p id="entryStatus" role="status" data-pending="true" data-i18n>接続を確認中…</p>
+  <button id="entryRetry" type="button" hidden data-i18n>再接続</button>
+  <form id="login" class="authForm" novalidate hidden>
+    <label><span data-i18n>ダッシュボードのパスワード</span> <input id="password" type="password" required maxlength="72" autocomplete="current-password" aria-describedby="loginStatus"></label>
+    <button type="submit" data-i18n>ログイン</button>
+    <p id="loginStatus" class="authStatus" role="status"></p>
+    <details><summary data-i18n>パスワードを忘れたら</summary><p data-i18n>本体のBOOTを5秒押して離し、設定用Wi-Fiから再設定できます。</p></details>
+  </form>
+  <section id="setup" hidden>
+    <h2><span aria-hidden="true">⚙️</span> <span data-i18n>はじめの設定</span></h2>
+    <p id="setupIntro" data-i18n>スマホはESP32の設定用Wi-Fi（mamorimi-…）につないだまま進めます。</p>
+    <p id="setupRemaining" role="status"></p>
+    <div id="setupChoices" class="setupChoices" hidden>
+      <button id="chooseHome" type="button" class="setupChoice" aria-controls="setupPanel">
+        <span class="icon" aria-hidden="true">🏠</span><span data-i18n>家庭のWi-Fi（通常）</span>
+        <small data-i18n>家のルーターを使います。外出先でもTelegramで通知を受け取れます。</small>
+      </button>
+      <button id="chooseDirect" type="button" class="setupChoice" aria-controls="setupPanel directHost">
+        <span class="icon" aria-hidden="true">📱</span><span data-i18n>スマホと直結（実験用）</span>
+        <small data-i18n>ルーター不要。ESP32は1〜2台。Telegram通知は使えません。</small>
+      </button>
+    </div>
+    <button id="setupBack" type="button" hidden><span aria-hidden="true">←</span> <span data-i18n>戻る</span></button>
+    <fieldset id="setupPanel" hidden>
+      <h3 id="setupBranchTitle"></h3>
+      <details id="setupPasswordDetails" open>
+        <summary><span class="homeStep" id="passwordDone" hidden><span data-i18n>① 保存済み</span> · </span><span id="setupPasswordLabel" data-i18n>ダッシュボードのパスワード</span></summary>
+      <form id="passwordSetup">
+        <fieldset id="passwordFields">
+          <div class="row">
+            <label><span data-i18n>新しいパスワード</span> <input id="newPassword" type="password" required autocomplete="new-password" aria-describedby="passwordHelp passwordStatus"></label>
+            <button id="savePassword"><span class="homeStep">① </span><span data-i18n>パスワードを保存</span></button>
+          </div>
+          <p id="passwordHelp"><small data-i18n>12文字以上・UTF-8で72バイト以内。</small></p>
+        </fieldset>
+        <p id="passwordStatus" class="formStatus" role="status"></p>
+      </form>
+      </details>
+      <div id="setupNetwork" hidden>
+        <p id="networkHelp"></p>
+        <p id="savedNetwork"></p>
+        <button id="networkUseSaved" type="button" hidden><span class="homeStep">② </span><span data-i18n>保存済みWi-Fiで接続を確認</span></button>
+        <p id="networkAlternative" hidden data-i18n>または、別のWi-Fiを入力します。</p>
+        <form id="networkForm" novalidate>
+          <fieldset id="networkFields" disabled>
+            <div class="row">
+              <label><span id="networkNameLabel" data-i18n>ネットワーク名（SSID）</span><input id="networkSsid" type="text" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+              <label><span id="networkKeyLabel" data-i18n>Wi-Fiのパスワード</span><input id="networkPassword" type="password" maxlength="64" autocomplete="off" required></label>
+              <button id="networkTest"><span class="homeStep">② </span><span id="networkTestLabel" data-i18n>接続を確認</span></button>
+            </div>
+          </fieldset>
+        </form>
+        <button id="networkCancel" type="button" hidden data-i18n>接続確認を中止</button>
+        <p id="networkStatus" class="formStatus" role="status"></p>
+      </div>
+    </fieldset>
+    <div id="directHost" hidden>
+      <dl id="directCredentials" class="status" hidden>
+        <dt data-i18n>ネットワーク名（SSID）</dt><dd><code id="directSsid"></code></dd>
+        <dt data-i18n>Wi-Fiのパスワード</dt><dd><code id="directPassword"></code></dd>
+      </dl>
+      <p id="directStatus" class="formStatus" role="status"></p>
+      <button id="directRetry" type="button" hidden data-i18n>再接続</button>
+    </div>
+    <button id="chooseSensor" type="button" aria-controls="setupPanel" hidden data-i18n>既存の直結Wi-Fiに本体を追加</button>
+    <div id="networkHandoff" hidden>
+      <section id="handoffAddress">
+        <div id="handoffDetails">
+          <h3 data-i18n>ダッシュボードのアドレス</h3>
+          <p id="handoffReminder" data-i18n>保存後に画面が閉じることがあります。先にコピーしてください。</p>
+          <p><span id="setupDashboard"></span></p>
+        </div>
+        <button id="copyHandoff" type="button"><span class="homeStep">③ </span><span id="copyLabel" aria-live="polite" data-i18n>アドレスをコピー</span></button>
+        <span id="handoffCopyStatus" role="status"></span>
+        <button id="handoffManual" type="button" hidden><span class="homeStep">③ </span><span data-i18n>アドレスを控えました</span></button>
+      </section>
+      <section id="handoffNext" aria-labelledby="handoffTitle">
+        <p id="handoffStatus" role="status"></p>
+        <h3 id="handoffTitle" tabindex="-1"></h3>
+        <ol>
+          <li id="handoffConnect"></li>
+          <li data-i18n>書き込みページで「手順4へ ログインの準備」を押す。</li>
+          <li id="handoffScan"></li>
+        </ol>
+      </section>
+    </div>
+    <div id="networkActions" hidden>
+      <button id="finish" type="button" disabled><span class="homeStep">④ </span><span id="finishLabel" data-i18n>Wi-Fi設定を保存</span></button>
+      <p id="afterSaveHint" hidden><span data-i18n>保存後は画面が閉じることがあります。</span> <strong data-i18n>次はPCの書き込みページの手順4へ。</strong></p>
+      <p id="finishStatus" class="formStatus" role="status"></p>
+      <button id="networkRefresh" type="button" hidden data-i18n>保存結果を再確認</button>
+    </div>
+    <button id="directStart" type="button" hidden disabled data-i18n>Wi-Fiを開始</button>
+  </section>
+  <div id="dashboard" hidden>
+    <p id="connectionStatus" role="status"></p>
+    <p id="travelIndicator" role="status"></p>
+    <div class="tools">
+      <button id="settingsToggle" type="button" aria-expanded="false" aria-controls="walkTuning motionTuning breathTuning walkSoundControls motionSoundControls breathSoundControls soundHelp settings calibrationPanel debugSettings dashboardPassword firmwareUpdate telegramSettings notificationSettings"><span aria-hidden="true">⚙️</span> <span data-i18n>設定</span></button>
+      <a id="telegramJump" href="#telegramSettings" hidden data-i18n>通知の設定へ</a>
+      <a id="addressJump" href="#accessLinks" hidden data-i18n>本体のアドレス</a>
+      <p id="settingsState" role="status"></p>
+    </div>
+    <section id="calibrationPanel" hidden>
+      <details id="calibration">
+        <summary><span data-i18n>かんたん設置チェック</span></summary>
+        <fieldset id="calControls">
+          <div id="calIntro">
+            <p data-i18n>約5分で感度の目安が分かります。</p>
+            <p data-i18n>30秒以内に退室し、約3分後に戻ります。</p>
+            <p id="calPause" data-i18n>チェック中は検知と集計を休止します。無反応の時間はゼロから数え直します。</p>
+          </div>
+          <p id="calTitle" role="status"></p>
+          <p id="calTimer"></p>
+          <progress id="calBar" aria-hidden="true" hidden></progress>
+          <p id="calHelp"></p>
+          <p id="calProgress" role="status"></p>
+          <p id="calPeer"></p>
+          <details id="calGuide">
+            <summary data-i18n>準備と手順</summary>
+            <p id="calPath"></p>
+            <p id="calHotspot" data-i18n>テザリング時はスマホがルーターです。</p>
+            <p data-i18n>扉や家電は普段どおりに。外出は不要です。</p>
+            <p data-i18n>戻ったら同じWi-Fiでこの画面を開き、歩行と横切りを各1分試します。</p>
+          </details>
+          <div id="calOptions" hidden>
+            <label class="check"><input id="calRest" type="checkbox"><span data-i18n>座って呼吸の候補も確認（＋2分）</span></label>
+          </div>
+          <div id="calSoundOptions" hidden>
+            <label class="check"><input id="calSoundEnabled" type="checkbox" aria-describedby="calCues calSoundStatus"><span data-i18n>合図音を使う</span></label>
+            <p id="calCues"></p>
+            <p id="calSoundStatus" role="status"></p>
+          </div>
+          <div id="calResults" hidden>
+            <p id="calAdvice"></p>
+            <label class="check"><input id="calUseMotion" type="checkbox"><span><b data-i18n>日常の動き</b><span id="calMotionVerdict"></span></span></label>
+            <label class="check"><input id="calUseWalk" type="checkbox"><span><b data-i18n>横切り</b><span id="calWalkVerdict"></span></span></label>
+            <label class="check" id="calBreathRow"><input id="calUseBreath" type="checkbox"><span><b data-i18n>呼吸の候補</b><span id="calBreathVerdict"></span></span></label>
+            <details id="calDetails"><summary data-i18n>基準値と測定結果を見る</summary>
+              <p id="calQuality"></p>
+              <p id="calMotionValues"></p><p id="calWalkValues"></p><p id="calBreathValues"></p>
+              <p id="calNote" data-i18n>基準値が小さいほど敏感です。電波の変化から人数や呼吸の有無は分かりません。</p>
+            </details>
+          </div>
+          <div class="row">
+            <button type="button" id="calStart" data-i18n>空室測定を始める</button>
+            <button type="button" id="calWalk" hidden data-i18n>動きの確認を始める</button>
+            <button type="button" id="calSkip" hidden data-i18n>静止確認を省いて結果を見る</button>
+            <button type="button" id="calApply" hidden disabled data-i18n>おすすめ設定を適用</button>
+            <button type="button" id="calCancel" hidden data-i18n>中止する</button>
+          </div>
+        </fieldset>
+      </details>
+    </section>
+    <p id="calFeedback" class="formStatus" role="status"></p>
+    <section id="debugSettings" hidden>
+      <details id="debugLog" hidden>
+        <summary><span aria-hidden="true">📝</span> <span data-i18n>デバッグログ</span> <span id="debugBadge"></span></summary>
+        <p data-i18n>横切り・動き・呼吸の候補を1分ごとに集計し、本体に直近12時間分を残します。画面を閉じても記録は続きます。</p>
+        <p data-i18n>オフにするか本体を再起動するとログは消えます。必要なときは先にCSVを保存してください。</p>
+        <div class="row">
+          <button type="button" id="debugStart" data-i18n>記録を開始</button>
+          <button type="button" id="debugDownload" hidden data-i18n>CSVを保存</button>
+          <button type="button" id="debugStop" hidden aria-controls="debugConfirm" data-i18n>記録を終了…</button>
+        </div>
+        <div id="debugTelegram" hidden>
+          <label class="check"><input id="debugShare" type="checkbox" aria-describedby="debugShareHelp"><span data-i18n>今回のログのTelegram送信を許可</span></label>
+          <p id="debugShareHelp" data-i18n>登録した個人チャットの「メニュー」→「設定」→「デバッグログを取得」で最大12時間分のCSVが届きます。CSVはチャットに残ります。</p>
+        </div>
+        <p id="debugShareUnavailable" data-i18n hidden>Telegramで取得するには個人チャットの登録と時刻同期が必要です。</p>
+        <div id="debugConfirm" hidden>
+          <p data-i18n>本体のログをすべて削除し、記録用メモリを解放します。元には戻せません。</p>
+          <div class="row">
+            <button type="button" id="debugCancel" data-i18n>記録を続ける</button>
+            <button type="button" id="debugErase" data-i18n>オフにして削除</button>
+          </div>
+        </div>
+        <p id="debugStatus" class="formStatus" role="status"></p>
+      </details>
+    </section>
+    <p id="screenAwakeStatus" class="formStatus" role="status"></p>
+    <div id="calManual">
+    <div class="grid">
+      <section>
+        <h2><span aria-hidden="true">🚶</span> <span data-i18n>横切り</span></h2>
+        <output id="walkState" data-i18n>確認待ち</output>
+        <p class="readings"><span id="walkScore" data-i18n>強さ —</span>
+          <span id="walkApplied" class="limit" data-i18n>基準 —</span></p>
+        <canvas id="walkChart" role="img" aria-label="横切りの最近の強さと基準" data-i18n-label></canvas>
+        <label id="walkTuning" hidden><span data-i18n>基準を調整</span>
+          <input id="walkLimit" form="settings" type="number" inputmode="numeric" required min="1" max="3000" step="1">
+        </label>
+        <fieldset id="walkSoundControls" hidden>
+          <legend data-i18n>調整音</legend>
+          <div class="row">
+            <label class="check"><input id="walkSoundEnabled" type="checkbox" aria-describedby="walkSoundStatus"><span data-i18n>音オン</span></label>
+            <label><span data-i18n>間隔</span> <select id="walkSoundInterval"><option value="3" data-i18n>3秒</option><option value="5" selected data-i18n>5秒</option></select></label>
+          </div>
+          <p id="walkSoundStatus" class="formStatus" role="status" data-i18n>音オフ</p>
+        </fieldset>
+      </section>
+      <section>
+        <h2><span aria-hidden="true">👋</span> <span data-i18n>動き</span></h2>
+        <output id="motionState" data-i18n>確認待ち</output>
+        <p class="readings"><span id="motionScore" data-i18n>強さ —</span>
+          <span id="motionApplied" class="limit" data-i18n>基準 —</span></p>
+        <canvas id="motionChart" role="img" aria-label="動きの最近の強さと基準" data-i18n-label></canvas>
+        <label id="motionTuning" hidden><span data-i18n>基準を調整</span>
+          <input id="motionLimit" form="settings" type="number" inputmode="numeric" required min="1" max="3000" step="1">
+        </label>
+        <fieldset id="motionSoundControls" hidden>
+          <legend data-i18n>調整音</legend>
+          <div class="row">
+            <label class="check"><input id="motionSoundEnabled" type="checkbox" aria-describedby="motionSoundStatus"><span data-i18n>音オン</span></label>
+            <label><span data-i18n>間隔</span> <select id="motionSoundInterval"><option value="3" data-i18n>3秒</option><option value="5" selected data-i18n>5秒</option></select></label>
+          </div>
+          <p id="motionSoundStatus" class="formStatus" role="status" data-i18n>音オフ</p>
+        </fieldset>
+      </section>
+      <section>
+        <h2><span aria-hidden="true">🌬️</span> <span data-i18n>呼吸の候補</span></h2>
+        <output id="breathState" data-i18n>確認待ち</output>
+        <p class="readings"><span id="breathScore" data-i18n>強さ —</span>
+          <span id="breathApplied" class="limit" data-i18n>基準 —</span></p>
+        <canvas id="breathChart" role="img" aria-label="呼吸の最近の強さと基準" data-i18n-label></canvas>
+        <label id="breathTuning" hidden><span data-i18n>基準を調整</span>
+          <input id="breathLimit" form="settings" type="number" inputmode="numeric" required min="1" max="1000000" step="1">
+        </label>
+        <fieldset id="breathSoundControls" hidden>
+          <legend data-i18n>調整音</legend>
+          <div class="row">
+            <label class="check"><input id="breathSoundEnabled" type="checkbox" aria-describedby="breathSoundStatus"><span data-i18n>音オン</span></label>
+            <label><span data-i18n>間隔</span> <select id="breathSoundInterval"><option value="3" data-i18n>3秒</option><option value="5" selected data-i18n>5秒</option></select></label>
+          </div>
+          <p id="breathSoundStatus" class="formStatus" role="status" data-i18n>音オフ</p>
+        </fieldset>
+      </section>
+    </div>
+    <form id="settings" hidden>
+      <button id="thresholdSave" data-i18n>基準を保存</button>
+      <button id="thresholdReload" type="button" hidden data-i18n>読み直す</button>
+      <p id="thresholdStatus" class="formStatus" role="status"></p>
+    </form>
+    <details id="graphHelp"><summary><span aria-hidden="true">ℹ️</span> <span data-i18n>グラフの見方</span></summary>
+      <p data-i18n>実線＝強さ、破線＝保存済みの基準、点線＝調整中。基準（しきい値）を下げると反応しやすくなります。</p>
+      <p data-i18n>グラフと調整音は強さを示します。検知の確定や終了とタイミングがずれることがあります。</p>
+      <p data-i18n>検知は候補です。人体以外の変化にも反応します。</p>
+    </details>
+    <details id="soundHelp" hidden><summary data-i18n>調整音の使い方</summary>
+      <p data-i18n>入力中の基準で音を確認。音量はスマホで調整します。設定を閉じる・画面をロックすると音はオフ。</p>
+    </details>
+    </div>
+    <section id="dashboardPassword" hidden>
+      <h2><span aria-hidden="true">🔑</span> <span data-i18n>パスワード変更</span></h2>
+      <p data-i18n>保存すると全端末で再ログインします。</p>
+    </section>
+    <!-- local-update -->
+    <section id="firmwareUpdate" hidden>
+      <h2 data-i18n>本体の更新</h2>
+      <p><span data-i18n>現在の版</span> <code id="firmwareVersion"></code></p>
+      <p data-i18n>書き込みページから、この基板用の更新ファイルをダウンロードしてください。</p>
+      <form id="firmwareForm">
+        <fieldset id="firmwareFields" class="row">
+          <label><span data-i18n>更新ファイル（.bin）</span> <input id="firmwareFile" type="file" accept=".bin,application/octet-stream" required></label>
+          <button type="submit" data-i18n>更新する</button>
+        </fieldset>
+        <p id="firmwareStatus" class="formStatus" role="status"></p>
+      </form>
+      <button id="firmwareRefresh" type="button" hidden data-i18n>ページを開き直す</button>
+    </section>
+    <!-- /local-update -->
+    <section id="telegramSettings" hidden>
+      <h2><span aria-hidden="true">✉️</span> Telegram</h2>
+      <p id="tgRegistered" role="status"></p>
+      <p id="tgStatus" class="formStatus" role="status"></p>
+      <fieldset id="tgControls">
+        <div id="tgStart" hidden>
+          <p id="tgFirstHelp" data-i18n>まず自分のチャットにテスト通知を届けます。家族と共有したいときは、登録後に通知先を変更できます。</p>
+          <div id="tgSavedActions" hidden>
+            <button type="button" data-tg-command="test" data-i18n>テスト送信</button>
+            <button type="button" data-tg-command="begin" data-i18n>通知先を変更</button>
+            <p data-i18n>通知先は1か所です。「通知先を変更」で、自分のチャットと家族の非公開グループを切り替えられます。</p>
+          </div>
+          <details id="tgNewBot">
+            <summary id="tgBotFormLabel" data-i18n>1. Botを登録</summary>
+            <p><a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer" data-i18n>TelegramのBotFatherを開く</a></p>
+            <p><code>/newbot</code> <span data-i18n>で通知用のBotを作ります。名前やアイコンに個人情報を入れず、届いたトークンを下の欄に貼り付けてください。すでに専用Botがあれば、そのトークンを使えます。</span></p>
+            <form id="tgTokenForm" class="row">
+              <label><span data-i18n>Botトークン</span> <input id="tgToken" type="password" autocomplete="off" spellcheck="false" maxlength="127" required></label>
+              <button data-i18n>Botを確認</button>
+            </form>
+          </details>
+        </div>
+        <div id="tgInvite" hidden>
+          <h3 id="tgChooseTitle"></h3>
+          <p id="tgVerifiedBot"></p>
+          <div id="tgGroupChoice" hidden>
+            <p data-i18n>Telegramで家族だけの非公開グループを作り、次のリンクからそのグループにBotを追加します。</p>
+            <a id="tgGroupLink" target="_blank" rel="noopener noreferrer" data-i18n>家族のグループを選ぶ</a>
+          </div>
+          <a id="tgPrivateLink" target="_blank" rel="noopener noreferrer" data-i18n>自分のチャットを選ぶ</a>
+          <p data-i18n>Telegramで「開始」が出たら押します。Botの返事を待たずに、ブラウザーのこの画面に戻ってください。</p>
+          <h3 id="tgTestTitle" data-i18n>3. テスト通知を送る</h3>
+          <p data-i18n>10分以内に、ここからテスト通知を送ってください。</p>
+          <button type="button" data-tg-command="lookup" data-i18n>テスト通知を送る</button>
+        </div>
+        <div id="tgRetry" hidden>
+          <button type="button" data-tg-command="retry" data-i18n>テストを再送</button>
+        </div>
+        <div id="tgReview" hidden>
+          <h3 id="tgReviewTitle"></h3>
+          <p id="tgCandidate" role="status"></p>
+          <button id="tgConfirm" type="button" data-tg-command="confirm" data-i18n>受信を確認して登録</button>
+        </div>
+        <button id="tgCancel" type="button" data-tg-command="cancel" hidden><span aria-hidden="true">✕</span> <span data-i18n>取り消す</span></button>
+      </fieldset>
+      <p id="tgChange" class="formStatus" role="status"></p>
+      <details id="tgPrivacy" hidden>
+        <summary data-i18n>家族だけで使うには</summary>
+        <p data-i18n>Botの名前やプロフィールは検索で見つかることがあります。通知は本体に登録した1つのチャットへ届きます。</p>
+        <p data-i18n>家族で読む場合は、Telegramで招待制の非公開グループを作ります。招待リンクを開くと、参加前でもグループ名やアイコンが見える場合があります。グループ名も個人を特定できないものにし、招待リンクは家族だけに共有してください。招待リンクを使う場合は、Telegramで参加を承認制にできます。</p>
+      </details>
+      <form id="tgLanguageForm">
+        <fieldset id="tgLanguageFields" class="row" disabled>
+          <label><span data-i18n>通知と返信の言語</span>
+            <select id="tgLanguage">
+              <option value="ja" lang="ja">日本語</option>
+              <option value="en" lang="en">English</option>
+              <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+              <option value="es" lang="es">Español</option>
+            </select>
+          </label>
+          <button data-i18n>言語を保存</button>
+        </fieldset>
+        <p id="tgLanguageStatus" class="formStatus" role="status"></p>
+      </form>
+      <details id="remoteDetails">
+        <summary><span aria-hidden="true">📱</span> <span data-i18n>Telegramから操作</span></summary>
+        <form id="remoteDisplayForm">
+          <fieldset id="remoteDisplayFields" disabled>
+            <label><span data-i18n>状態確認の表示</span>
+              <select id="remoteDisplay">
+                <option value="brief" selected data-i18n>控えめ（反応の有無）</option>
+                <option value="detail" data-i18n>詳細（計測状況と検知の記録）</option>
+              </select>
+            </label>
+            <button data-i18n>表示を保存</button>
+          </fieldset>
+          <p><small data-i18n>どちらも通知設定を表示します。詳細では、通知対象外も含む全3項目の記録を確認できます（直近6時間、除外時間を含む）。</small></p>
+        </form>
+        <p data-i18n>通知先を登録すると、Telegramに「状態を確認」が届きます。「設定変更を許可」をオンにして保存すると「⚙️ 設定」も使えます。</p>
+        <form id="remoteForm">
+          <fieldset id="remoteFields" disabled>
+            <label class="check"><input id="remoteEnabled" type="checkbox"><span data-i18n>設定変更を許可</span></label>
+            <button data-i18n>操作許可を保存</button>
+            <p data-i18n>操作できる人（最大4人）</p>
+            <ul id="remoteUsers"></ul>
+            <div id="remoteFamily" hidden>
+              <p><span data-i18n>追加する家族は、通知先のグループで</span> <code id="remoteRequest">/request</code> <span data-i18n>を送ってください。申請は5分有効です。</span></p>
+              <p id="remoteCandidate"></p>
+              <button id="remoteApprove" type="button" disabled data-i18n>この人を許可</button>
+            </div>
+          </fieldset>
+        </form>
+        <p id="remoteStatus" class="formStatus" role="status"></p>
+        <button id="remoteRefresh" type="button" data-i18n>状態を確認</button>
+        <button id="remoteMenu" type="button" disabled data-i18n>操作ボタンを送る</button>
+      </details>
+    </section>
+    <section id="notificationSettings" hidden>
+      <details id="travelDetails">
+        <summary><span aria-hidden="true">🧳</span> <span data-i18n>旅行モード</span></summary>
+        <p id="travelState" role="status"></p>
+        <p data-i18n>「動きなし」の通知を休止。回数条件と終了時の集計は続きます。</p>
+        <details><summary><span aria-hidden="true">ℹ️</span> <span data-i18n>再開時の数え方</span></summary><p data-i18n>休止中は動きなしの計時も止め、再開時にゼロから数え直します。</p></details>
+        <form id="travelForm">
+          <fieldset id="travelFields" disabled>
+            <label><span data-i18n>再開日時（日本時間）</span> <input id="travelWhen" type="datetime-local" step="60" required></label>
+            <label class="check"><input id="travelAnnounce" type="checkbox"><span data-i18n>休止・再開を知らせる</span></label>
+            <div class="row">
+              <button id="travelSave" data-i18n>旅行モードを開始</button>
+              <button id="travelEnd" type="button" hidden data-i18n>今すぐ再開</button>
+            </div>
+          </fieldset>
+        </form>
+        <p id="travelStatus" class="formStatus" role="status"></p>
+        <button id="travelRefresh" type="button" data-i18n>読み直す</button>
+      </details>
+      <details id="ruleDetails">
+        <summary><span aria-hidden="true">🔔</span> <span data-i18n>通知設定</span></summary>
+        <p id="ruleState" role="status"></p>
+        <p id="ruleDelivery"></p>
+        <p id="ruleTotals"></p>
+        <p id="rulePair" hidden><a href="#telegramSettings" data-i18n>Telegramの登録とテスト送信へ</a></p>
+        <form id="rulesForm" novalidate>
+          <fieldset id="ruleFields" disabled>
+            <div id="ruleLegacy" hidden>
+              <strong data-i18n>以前の通知設定を使用中</strong>
+              <p id="previousRules"></p>
+              <p data-i18n>「合計」と組み合わせは終了し、2種類を別々に通知します。反応後は無反応を数え直します。保存するまで今の設定が続きます。</p>
+            </div>
+            <p><small data-i18n>両方をオンにできます。時刻は日本時間です。</small></p>
+            <div class="noticeCard">
+              <label class="noticeSwitch"><span data-i18n>反応があったら</span><input type="checkbox" role="switch" id="hitEnabled"></label>
+              <p id="hitPreview" aria-live="polite"></p>
+              <details id="hitEdit">
+                <summary data-i18n>時間帯・回数・再通知</summary>
+                <label><span data-i18n>見守る時間帯</span>
+                <select id="hitPeriod">
+                  <option value="all" data-i18n>終日（日本時間）</option>
+                  <option value="morning" data-i18n>朝（6:00〜12:00）</option>
+                  <option value="custom" data-i18n>時間帯を指定</option>
+                </select>
+              </label>
+              <div class="noticePair" id="hitStartPair" hidden>
+                <label><span data-i18n>開始</span><input id="hitStart" type="time" value="06:00"></label>
+                <label><span data-i18n>終了</span><input id="hitEnd" type="time" value="12:00"></label>
+              </div>
+                <label><span data-i18n>再通知までの間隔</span>
+                  <select id="hitRepeat" aria-describedby="repeatHelp">
+                    <option value="0" data-i18n>時間帯ごとに1回だけ</option>
+                    <option value="1" data-i18n>1分</option>
+                    <option value="5" data-i18n>5分</option>
+                    <option value="15" data-i18n>15分</option>
+                    <option value="30" data-i18n>30分</option>
+                    <option value="60" data-i18n>1時間</option>
+                    <option value="custom" data-i18n>自分で決める</option>
+                  </select>
+                </label>
+                <label id="repeatCustom" class="noticeCount" hidden><span data-i18n>間隔（分）</span>
+                  <input id="repeatMinutes" type="number" min="1" max="4320" inputmode="numeric">
+                </label>
+                <p><small id="repeatHelp" data-i18n>どれかが指定回数に達したら、その時間帯に1回だけ通知します。</small></p>
+                <details id="hitDetails"><summary data-i18n>詳細設定</summary>
+
+              <fieldset><legend data-i18n>使う反応</legend>
+                <div class="noticeSignal">
+                  <label class="check"><input id="hitSignal0" type="checkbox"><span data-i18n>横切り</span></label>
+                  <label class="noticeCount"><input id="need0" data-i18n-label aria-label="横切り" type="number" min="1" max="10000" inputmode="numeric" value="1"><span data-i18n>回</span></label>
+                </div>
+                <div class="noticeSignal">
+                  <label class="check"><input id="hitSignal1" type="checkbox"><span data-i18n>動き</span></label>
+                  <label class="noticeCount"><input id="need1" data-i18n-label aria-label="動き" type="number" min="1" max="10000" inputmode="numeric" value="1"><span data-i18n>回</span></label>
+                </div>
+                <div class="noticeSignal">
+                  <label class="check"><input id="hitSignal2" type="checkbox"><span data-i18n>呼吸の候補</span></label>
+                  <label class="noticeCount"><input id="need2" data-i18n-label aria-label="呼吸の候補" type="number" min="1" max="10000" inputmode="numeric" value="1"><span data-i18n>回</span></label>
+                </div>
+              </fieldset>
+              <label class="check"><input id="hitExclude" type="checkbox"><span data-i18n>毎日この時間は数えない</span></label>
+              <div class="noticePair" id="hitFromPair" hidden>
+                <label><span data-i18n>開始</span><input id="hitFrom" type="time" value="06:00"></label>
+                <label><span data-i18n>終了</span><input id="hitTo" type="time" value="12:00"></label>
+              </div>
+              <p id="hitSkipNote" hidden><small data-i18n>この間の反応は記録だけに残し、終了後は続きから数えます。</small></p>
+            </details>
+              </details>
+              <p id="hitError" class="noticeError" role="alert"></p>
+            </div>
+            <div class="noticeCard">
+              <label class="noticeSwitch"><span data-i18n>反応がなかったら</span><input type="checkbox" role="switch" id="idleEnabled"></label>
+              <p id="idlePreview" aria-live="polite"></p>
+              <p class="noticeExample" id="idleExample"></p>
+              <details id="idleEdit">
+                <summary data-i18n>時間を変更</summary>
+                <label><span data-i18n>反応がないまま何時間たったら？</span>
+                  <select id="idleDuration">
+                    <option value="360" data-i18n>6時間</option>
+                    <option value="720" data-i18n>12時間</option>
+                    <option value="1440" data-i18n>24時間</option>
+                    <option value="2880" data-i18n>48時間</option>
+                    <option value="4320" data-i18n>72時間</option>
+                    <option value="custom" data-i18n>自分で決める</option>
+                  </select>
+                </label>
+                <div class="noticePair" id="idleCustom" hidden>
+                  <label><span data-i18n>時間</span><input id="idleHours" type="number" min="0" max="72" inputmode="numeric"></label>
+                  <label><span data-i18n>分</span><input id="idleMinutes" type="number" min="0" max="59" inputmode="numeric"></label>
+                </div>
+                <p><small data-i18n>Wi-Fi切断や計測の途切れは、復帰確認を含めて5分まで一時停止します。反応があれば数え直します。5分を超えると数え直し、中断を通知します（1日1回まで）。</small></p>
+                <details id="idleDetails"><summary data-i18n>詳細設定</summary>
+              <label><span data-i18n>見守る時間帯</span>
+                <select id="idlePeriod">
+                  <option value="all" data-i18n>終日（日本時間）</option>
+                  <option value="morning" data-i18n>朝（6:00〜12:00）</option>
+                  <option value="custom" data-i18n>時間帯を指定</option>
+                </select>
+              </label>
+              <div class="noticePair" id="idleStartPair" hidden>
+                <label><span data-i18n>開始</span><input id="idleStart" type="time" value="06:00"></label>
+                <label><span data-i18n>終了</span><input id="idleEnd" type="time" value="12:00"></label>
+              </div>
+              <fieldset><legend data-i18n>使う反応</legend>
+                <div class="noticeSignal">
+                  <label class="check"><input id="idleSignal0" type="checkbox"><span data-i18n>横切り</span></label>
+                </div>
+                <div class="noticeSignal">
+                  <label class="check"><input id="idleSignal1" type="checkbox"><span data-i18n>動き</span></label>
+                </div>
+                <div class="noticeSignal">
+                  <label class="check"><input id="idleSignal2" type="checkbox"><span data-i18n>呼吸の候補</span></label>
+                </div>
+              </fieldset>
+              <label class="check"><input id="idleExclude" type="checkbox"><span data-i18n>毎日この時間は数えない</span></label>
+              <div class="noticePair" id="idleFromPair" hidden>
+                <label><span data-i18n>開始</span><input id="idleFrom" type="time" value="06:00"></label>
+                <label><span data-i18n>終了</span><input id="idleTo" type="time" value="12:00"></label>
+              </div>
+              <p id="idleSkipNote" hidden><small data-i18n>この間の反応は記録だけに残し、終了後は続きから数えます。</small></p>
+            </details>
+              </details>
+              <p id="idleError" class="noticeError" role="alert"></p>
+            </div>
+            <details id="summaryEdit">
+              <summary><span data-i18n>終了時の集計</span> <small id="summaryPreview"></small></summary>
+              <label class="check"><input id="ruleSummary" type="checkbox"><span data-i18n>終了時に集計を送る</span></label>
+              <label><span data-i18n>見守る時間帯</span>
+                <select id="sumPeriod">
+                  <option value="all" data-i18n>終日（日本時間）</option>
+                  <option value="morning" data-i18n>朝（6:00〜12:00）</option>
+                  <option value="custom" data-i18n>時間帯を指定</option>
+                </select>
+              </label>
+              <div class="noticePair" id="sumStartPair" hidden>
+                <label><span data-i18n>開始</span><input id="sumStart" type="time" value="06:00"></label>
+                <label><span data-i18n>終了</span><input id="sumEnd" type="time" value="12:00"></label>
+              </div>
+            </details>
+            <p id="summaryError" class="noticeError" role="alert"></p>
+            <label class="check" id="confirmMigration" hidden><input id="ruleMigrate" type="checkbox"><span data-i18n>内容を確認し、新しい設定に切り替える</span></label>
+            <button id="ruleSave" data-i18n>通知設定を保存</button>
+          </fieldset>
+          <p id="ruleStatus" class="formStatus" role="status"></p>
+        </form>
+        <button id="ruleReload" type="button" hidden data-i18n>読み直す</button>
+        <details id="rulesHelp"><summary><span aria-hidden="true">ℹ️</span> <span data-i18n>通知のしくみ</span></summary>
+          <p data-i18n>選んだどれか1つの反応で活動あり。選んだすべてを確認でき、反応がない時間だけ「動きなし」と数えます。反応が続く間は1回です。</p>
+          <p data-i18n>終日の連続時間は午前0時をまたいで最大72時間。時間帯を指定すると終了時にリセットします。</p>
+          <p data-i18n>直近6時間の履歴には、除外した時間の反応も含まれます。</p>
+        </details>
+      </details>
+    </section>
+    <section id="accessLinks" hidden>
+      <h2><span aria-hidden="true">🔗</span> <span data-i18n>本体のアドレス</span></h2>
+      <p id="accessHelp" data-i18n>本体と同じWi-Fiにつないだスマホで開けます。このアドレスをブックマークしておくと便利です。</p>
+      <p><a id="dashboardLink"></a></p>
+      <button id="copyDashboard" type="button" data-i18n>コピー</button>
+      <p id="accessStatus" role="status"></p>
+      <details id="accessName"><summary data-i18n>本体名で開く</summary><p><a id="backupAddress"></a></p><p id="discoveryStatus"></p></details>
+      <details><summary data-i18n>証明書の確認</summary><p data-i18n>初回はブラウザの証明書を確認します。SHA-256：</p><p id="tlsFingerprint" style="overflow-wrap:anywhere"></p></details>
+    </section>
+    <section>
+      <details id="diagnostics"><summary><span aria-hidden="true">🔎</span> <span data-i18n>本体の状態</span></summary>
+      <dl class="status">
+        <dt data-i18n>機種</dt><dd id="device">—</dd>
+        <dt data-i18n>計測</dt><dd id="monitor">—</dd>
+        <dt data-i18n>受信</dt><dd id="quality">—</dd>
+        <dt id="recoveryLabel" data-i18n>再開のお知らせ</dt><dd id="recoveryNotice">—</dd>
+        <dt data-i18n>空きメモリ</dt><dd id="heap">—</dd>
+        <dt id="tgDiagnosticLabel" data-i18n>Telegram通知</dt><dd id="tgDiagnostic">—</dd>
+      </dl></details>
+      <button id="logout" type="button" data-i18n>ログアウト</button>
+    </section>
+  </div>
+</main>
+<script>
+  const get = id => document.getElementById(id);
+  const history = { walk: [], breath: [], motion: [] };
+  let reading = false, signedIn = false, last = null, viewerRevision = 0;
+  function status(id, text, pending = false) {
+    const element = get(id);
+    setText(element, text);
+    element.dataset.pending = pending;
+  }
+  const entry = text => status('entryStatus', text);
+  const languages = ['ja', 'en', 'zh-Hans', 'es'];
+  const localeCache = new Map([['ja', {}]]);
+  const localizedText = new WeakMap();
+  const localizedAttributes = new WeakMap();
+  let language = 'ja', dictionary = localeCache.get('ja');
+  const phrase = (key, values) => ({key, values});
+  function translate(message) {
+    const {key, values} = message && typeof message === 'object' ? message : {key:message ?? ''};
+    const text = Object.prototype.hasOwnProperty.call(dictionary, key) ? dictionary[key] : key;
+    return values ? text.replace(/\{(\w+)\}/g, (_, name) => {
+      const value = values[name];
+      return typeof value === 'object' && value ? translate(value) : String(value ?? '');
+    }) : text;
+  }
+  function setText(element, message) {
+    localizedText.set(element, message);
+    if (!element.hasAttribute('data-i18n')) element.setAttribute('data-i18n', '');
+    const text = translate(message);
+    if (element.textContent !== text) element.textContent = text;
+  }
+  function setTranslatedAttribute(element, attribute, message) {
+    const values = localizedAttributes.get(element) || {};
+    values[attribute] = message;
+    localizedAttributes.set(element, values);
+    element.setAttribute('data-i18n-attrs', '');
+    element.setAttribute(attribute, translate(message));
+  }
+  for (const element of document.querySelectorAll('[data-i18n]')) {
+    localizedText.set(element, element.textContent.trim().replace(/\s+/g, ' '));
+  }
+  for (const element of document.querySelectorAll('[data-i18n-label]')) {
+    setTranslatedAttribute(element, 'aria-label', element.getAttribute('aria-label'));
+  }
+  const localeSelector = get('pageLanguage');
+  function preferredLanguage() {
+    const fromLink = new URLSearchParams(location.search).get('lang');
+    if (languages.includes(fromLink)) return fromLink;
+    try {
+      const saved = localStorage.getItem('mamorimi-language');
+      if (languages.includes(saved)) return saved;
+    } catch {}
+    for (const preference of navigator.languages || []) {
+      const base = preference.toLowerCase().split('-')[0];
+      if (base === 'zh') return 'zh-Hans';
+      if (languages.includes(base)) return base;
+    }
+    return 'en';
+  }
+  function rememberLanguage() {
+    try { localStorage.setItem('mamorimi-language', language); } catch {}
+  }
+  let handoff = null;
+  // The setup window may close on restart. Copy the address here, then open
+  // it in a separate browser tab after the verification page in step 4.
+  function refreshHandoffAddress() {
+    const field = get('setupDashboard');
+    const address = handoff ? handoff.address + '?lang=' + language : '';
+    if (field.textContent !== address) field.textContent = address;
+  }
+  function clearHandoff() {
+    handoff = null;
+    get('networkHandoff').hidden = get('handoffManual').hidden = true;
+    status('handoffCopyStatus','');
+    refreshHandoffAddress();
+  }
+  function addressKept(message) {
+    handoff.confirmation = message;
+    handoff.manual = false;
+    get('handoffManual').hidden = true;
+    const homeSetup=setupChoice==='home' && !handoff.saved;
+    status('handoffCopyStatus',homeSetup?'':message);
+    updateNetworkControls();
+    if(homeSetup)get('networkActions').scrollIntoView({block:'nearest'});
+  }
+  get('copyHandoff').addEventListener('click', async () => {
+    const offer = handoff;
+    if (!offer) return;
+    const field = get('setupDashboard');
+    const address = field.textContent;
+    try {
+      await navigator.clipboard.writeText(address);
+    } catch {
+      if (offer !== handoff || address !== field.textContent) return;
+      // Native selection on the HTTP setup page requires a rendered address.
+      get('handoffDetails').hidden = false;
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(field);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch {}
+      if (!copied) {
+        offer.manual = true;
+        offer.confirmation = '';
+        status('handoffCopyStatus','アドレスを長押ししてコピーするか、書き控えてください。');
+        get('handoffManual').hidden = setupChoice !== 'home' || offer.saved;
+        updateNetworkControls();
+        get('handoffAddress').scrollIntoView({block:'nearest'});
+        return;
+      }
+      selection.removeAllRanges();
+    }
+    if (offer === handoff && address === field.textContent) addressKept('コピーしました');
+  });
+  get('handoffManual').addEventListener('click', () => {
+    if (!handoff || get('handoffManual').hidden) return;
+    addressKept('アドレスを控えました');
+  });
+  async function selectLanguage(next) {
+    if (!languages.includes(next) || localeSelector.disabled) return;
+    localeSelector.disabled = true;
+    status('localeStatus', '', false);
+    try {
+      let messages = localeCache.get(next);
+      if (!messages) {
+        const response = await request('/locale?lang=' + next, {signal:requestTimeout(4000)});
+        if (!response.ok) throw new Error('locale');
+        messages = await response.json();
+        if (!messages || typeof messages !== 'object' || Array.isArray(messages)) throw new Error('locale');
+        localeCache.set(next, messages);
+      }
+      language = next;
+      dictionary = messages;
+      document.documentElement.lang = language;
+      for (const element of document.querySelectorAll('[data-i18n]')) setText(element, localizedText.get(element));
+      for (const element of document.querySelectorAll('[data-i18n-attrs]')) {
+        for (const [attribute, message] of Object.entries(localizedAttributes.get(element))) {
+          element.setAttribute(attribute, translate(message));
+        }
+      }
+      refreshHandoffAddress();
+      if (get('ruleDetails').open && notificationData) reviewRules();
+    } catch {
+      status('localeStatus', '言語を読み込めませんでした。もう一度お試しください。');
+    } finally {
+      localeSelector.value = language;
+      localeSelector.disabled = false;
+    }
+  }
+  localeSelector.addEventListener('change', async () => {
+    await selectLanguage(localeSelector.value);
+    rememberLanguage();
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', language);
+      window.history.replaceState(null, '', url);
+    }
+  });
+  function progress(id, message, slowMessage, current = () => true) {
+    status(id, message, true);
+    const timer = setTimeout(() => {
+      if (current()) status(id, slowMessage, true);
+    }, 3000);
+    return () => {
+      clearTimeout(timer);
+      if (current()) get(id).dataset.pending = false;
+    };
+  }
+  function requestTimeout(ms) {
+    if (typeof AbortSignal.timeout === 'function') return AbortSignal.timeout(ms);
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(), ms);
+    return controller.signal;
+  }
+  const request = (path, init = {}) => fetch(path, {
+    cache: 'no-store', signal: requestTimeout(15000), ...init
+  });
+  const viewerHeaders = {'X-CSI-Action': 'viewer', 'Content-Type': 'text/plain'};
+  const setupHeaders = {'X-CSI-Action': 'setup', 'Content-Type': 'text/plain', 'X-CSI-CSRF':document.querySelector('meta[name="mimamori-csrf"]')?.content || ''};
+  const directView = document.querySelector('meta[name="mimamori-direct"]')?.content === 'direct';
+
+  const soundNames = ['walk', 'motion', 'breath'];
+  const audioNames = [...soundNames, 'cal'];
+  const tuningSounds = Object.fromEntries(audioNames.map(name => [name, {enabled:false, token:0, lastAt:-Infinity}]));
+  const soundVoices = new Set();
+  let soundContext = null, soundQueueEnd = 0, soundSampleAt = -Infinity;
+  const soundVisible = name => signedIn && document.visibilityState === 'visible' &&
+    (name === 'cal' ? !get('calSoundOptions').hidden : !get('settings').hidden && !get('calManual').hidden);
+
+  let screenWake = null, screenWakePending = 0, screenWakeRevision = 0;
+  const screenWakeWanted = () => audioNames.some(name => soundVisible(name) && tuningSounds[name].enabled);
+  const screenWakeUnavailable = '自動消灯を防げません。スマホの画面消灯時間を延ばしてください。';
+
+  function releaseScreenWake(lock) {
+    try { lock?.release().catch(() => {}); } catch {}
+  }
+
+  function stopTuningScreen() {
+    screenWakeRevision++; screenWakePending = 0;
+    const lock = screenWake; screenWake = null;
+    releaseScreenWake(lock); status('screenAwakeStatus', '');
+  }
+
+  function syncTuningScreen() {
+    if (!screenWakeWanted()) { stopTuningScreen(); return; }
+    if (screenWake || screenWakePending) return;
+    if (!navigator.wakeLock?.request) { status('screenAwakeStatus', screenWakeUnavailable); return; }
+    const revision = ++screenWakeRevision;
+    screenWakePending = revision;
+    status('screenAwakeStatus', '点灯を準備中…', true);
+    const unavailable = () => {
+      if (revision === screenWakeRevision && screenWakeWanted()) status('screenAwakeStatus', screenWakeUnavailable);
+    };
+    try {
+      Promise.resolve(navigator.wakeLock.request('screen')).then(lock => {
+        if (revision !== screenWakeRevision || !screenWakeWanted()) { releaseScreenWake(lock); return; }
+        if (lock.released) { unavailable(); return; }
+        screenWake = lock;
+        lock.addEventListener('release', () => {
+          if (screenWake !== lock) return;
+          screenWake = null;
+          status('screenAwakeStatus', screenWakeWanted() ? '画面の点灯維持が解除されました。' : '');
+        });
+        status('screenAwakeStatus', tuningSounds.cal.enabled ? '' : '音オン中は点灯を維持');
+      }).catch(unavailable).finally(() => {
+        if (screenWakePending === revision) screenWakePending = 0;
+      });
+    } catch {
+      screenWakePending = 0; unavailable();
+    }
+  }
+
+  function releaseSoundVoice(voice, stop = false) {
+    if (stop) { try { voice.oscillator.stop(); } catch {} }
+    try { voice.oscillator.disconnect(); } catch {}
+    try { voice.gain.disconnect(); } catch {}
+    soundVoices.delete(voice);
+  }
+
+  function stopSoundVoices(name, automaticOnly = false) {
+    for (const voice of soundVoices) {
+      if ((name && voice.name !== name) || (automaticOnly && voice.confirmation)) continue;
+      releaseSoundVoice(voice, true);
+    }
+    if (!soundVoices.size) soundQueueEnd = soundContext?.currentTime || 0;
+  }
+
+  function closeIdleSound() {
+    if (audioNames.some(name => get(name + 'SoundEnabled').checked)) return;
+    const context = soundContext;
+    soundContext = null; soundQueueEnd = 0;
+    try { context?.close().catch(() => {}); } catch {}
+  }
+
+  function resetTuningSounds(message = '音オフ') {
+    for (const name of audioNames) {
+      const sound = tuningSounds[name];
+      sound.enabled = false; sound.token++; sound.lastAt = -Infinity;
+      get(name + 'SoundEnabled').checked = false;
+      status(name + 'SoundStatus', name === 'cal' && message === '音オフ' ? '' : message);
+    }
+    status('calCues', '');
+    stopTuningScreen(); stopSoundVoices(); closeIdleSound(); soundSampleAt = -Infinity;
+  }
+
+  function soundTone(name, confirmation = false) {
+    if (!soundContext || soundContext.state !== 'running' || soundVoices.size >= 6) return false;
+    let voice;
+    try {
+      const context = soundContext;
+      const start = Math.max(context.currentTime, soundQueueEnd);
+      const oscillator = context.createOscillator(), gain = context.createGain();
+      voice = {name, confirmation, oscillator, gain}; soundVoices.add(voice);
+      oscillator.type = 'sine'; oscillator.frequency.value = {walk:880, motion:1320, breath:1760, cal:990}[name];
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(.18, start + .008);
+      gain.gain.linearRampToValueAtTime(0, start + .09);
+      oscillator.connect(gain); gain.connect(context.destination);
+      oscillator.onended = () => releaseSoundVoice(voice);
+      oscillator.start(start); oscillator.stop(start + .1); soundQueueEnd = start + .16;
+      tuningSounds[name].lastAt = performance.now() + Math.max(0, start - context.currentTime) * 1000;
+      return true;
+    } catch {
+      if (voice) releaseSoundVoice(voice, true);
+      return false;
+    }
+  }
+
+  function checkTuningSounds() {
+    try { updateTuningSounds(); }
+    catch { resetTuningSounds('音の再生を停止しました。もう一度オンにしてください。'); }
+  }
+
+  function updateTuningSounds() {
+    if (!soundVisible()) return;
+    const now = performance.now();
+    // Direct mode publishes live scores without the home monitoring warm-up.
+    const ready = directView || (last?.measurementReady ?? last?.recovery === 'ready');
+    const valid = ready && last?.wifi && last.pps > 0 && now - soundSampleAt <= 2500;
+    for (const name of soundNames) {
+      const sound = tuningSounds[name];
+      if (!sound.enabled) continue;
+      if (!soundContext || soundContext.state !== 'running') {
+        resetTuningSounds('音が停止しました。もう一度オンにしてください。'); return;
+      }
+      const input = get(name + 'Limit'), limit = input.valueAsNumber;
+      const value = last?.[name], interval = get(name + 'SoundInterval').value === '3' ? 3000 : 5000;
+      let message;
+      if (!input.validity.valid || !Number.isFinite(limit)) message = '基準を確認してください。';
+      else if (!valid || !Number.isFinite(value) || value < 0) message = '🔊 音オン · データ待ち';
+      else if (name === 'breath' && (last.breathBlocked || last.breathing === null)) message = '🔊 音オン · 呼吸待ち';
+      else if (value < limit) message = '🔊 音オン · 基準未満';
+      else {
+        status(name + 'SoundStatus', phrase('🔊 音オン · 基準以上（{seconds}秒に1回まで）', {seconds:interval / 1000}));
+        if (now - sound.lastAt >= interval && !soundTone(name)) throw Error('audio');
+        continue;
+      }
+      stopSoundVoices(name, true); status(name + 'SoundStatus', message);
+    }
+  }
+
+  async function changeTuningSound(name) {
+    const sound = tuningSounds[name], input = get(name + 'SoundEnabled');
+    const token = ++sound.token;
+    sound.enabled = false; sound.lastAt = -Infinity;
+    stopSoundVoices(name);
+    if (!input.checked || !soundVisible(name)) {
+      input.checked = false; status(name + 'SoundStatus', name === 'cal' ? '' : '音オフ'); closeIdleSound(); syncTuningScreen(); return;
+    }
+    status(name + 'SoundStatus', '音を準備中…', true);
+    let timeout;
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) throw Error('unsupported');
+      if (!soundContext) {
+        const context = new Audio(); soundContext = context;
+        context.addEventListener('statechange', () => {
+          if (context === soundContext && context.state !== 'running' && audioNames.some(key => tuningSounds[key].enabled))
+            resetTuningSounds('音が停止しました。もう一度オンにしてください。');
+        });
+      }
+      const context = soundContext;
+      // Create/resume in the checkbox gesture, before awaiting anything.
+      const ready = context.resume();
+      await Promise.race([ready, new Promise((_, reject) => { timeout = setTimeout(() => reject(Error('timeout')), 3000); })]);
+      if (sound.token !== token || !input.checked || !soundVisible(name) || soundContext !== context) return;
+      if (context.state !== 'running' || !soundTone(name, true)) throw Error('unavailable');
+      sound.enabled = true;
+      status(name + 'SoundStatus', name === 'cal' ? '' : '🔊 音オン · 確認音');
+      syncTuningScreen();
+    } catch {
+      if (sound.token === token) {
+        input.checked = false; sound.enabled = false;
+        if (name === 'cal') status('calCues', '');
+        stopSoundVoices(name); status(name + 'SoundStatus', '音を開始できません。もう一度オンにしてください。'); closeIdleSound(); syncTuningScreen();
+      }
+    } finally { clearTimeout(timeout); }
+  }
+
+  for (const name of soundNames) {
+    get(name + 'SoundEnabled').addEventListener('click', () => changeTuningSound(name));
+    get(name + 'SoundInterval').addEventListener('change', checkTuningSounds);
+  }
+  get('calSoundEnabled').addEventListener('click', () => {
+    changeTuningSound('cal');
+    calCues(last?.calibration);
+  });
+  get('calRest').addEventListener('change', () => calCues(last?.calibration));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') resetTuningSounds(); });
+  addEventListener('pagehide', () => resetTuningSounds());
+  addEventListener('pageshow', () => resetTuningSounds());
+
+  function chart(name) {
+    const canvas = get(name + 'Chart');
+    const box = canvas.getBoundingClientRect();
+    const ratio = Math.min(devicePixelRatio, 2);
+    const width = Math.round(box.width * ratio), height = Math.round(box.height * ratio);
+    if (!width || !height) return;
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    const theme = getComputedStyle(document.documentElement);
+    const values = history[name];
+    const limit = last?.[name + 'Limit'];
+    const input = get(name + 'Limit');
+    const draft = get('settings').hidden || !input.validity.valid ? NaN : input.valueAsNumber;
+    const preview = draft === limit ? NaN : draft;
+    const max = Math.max(1, limit || 0, preview || 0, ...values.map(value => value || 0)) * 1.12;
+    const y = value => height - 2 - value / max * (height - 4);
+    for (const [value, color, dash] of [[limit, '--limit', 4], [preview, '--preview', 1]]) {
+      if (!Number.isFinite(value)) continue;
+      ctx.strokeStyle = theme.getPropertyValue(color);
+      ctx.setLineDash([dash * ratio, 4 * ratio]);
+      ctx.beginPath();
+      ctx.moveTo(0, y(value));
+      ctx.lineTo(width, y(value));
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.strokeStyle = theme.getPropertyValue('--line');
+    ctx.lineWidth = 2 * ratio;
+    ctx.beginPath();
+    let continuing = false;
+    values.forEach((value, i) => {
+      if (value === null) { continuing = false; return; }
+      const x = (60 - values.length + i) * width / 59;
+      if (continuing) ctx.lineTo(x, y(value)); else ctx.moveTo(x, y(value));
+      continuing = true;
+    });
+    ctx.stroke();
+  }
+
+  let debugSession = 0, debugMinutes = 0, debugBusy = false, debugRevision = 0;
+  let debugPrivate = 0, debugShared = false;
+  function showDebugLog(data) {
+    get('debugLog').hidden = data?.logSession == null;
+    if (debugSession !== data?.logSession || debugPrivate !== (data?.logPrivate || 0) ||
+        debugShared !== !!data?.logShared) {
+      get('debugConfirm').hidden = true;
+      status('debugStatus', '');
+    }
+    debugSession = data?.logSession || 0;
+    debugMinutes = data?.logMinutes || 0;
+    debugPrivate = data?.logPrivate || 0;
+    debugShared = !!data?.logShared;
+    const active = !!debugSession;
+    get('debugTelegram').hidden = !active || directView || !debugPrivate;
+    get('debugShareUnavailable').hidden = !active || directView || !!debugPrivate;
+    get('debugShare').checked = debugShared;
+    get('debugShare').disabled = debugBusy;
+    get('debugBadge').dataset.active = active;
+    setText(get('debugBadge'), active ? phrase('記録中 · {count}/720件', {count:debugMinutes}) : 'オフ');
+    get('debugStart').hidden = active;
+    get('debugDownload').hidden = get('debugStop').hidden = !active;
+    for (const button of get('debugLog').querySelectorAll('button')) button.disabled = debugBusy;
+    get('debugDownload').disabled = debugBusy || !debugMinutes;
+  }
+  async function debugAction(action) {
+    if (!signedIn || debugBusy) return;
+    const revision = ++debugRevision, current = () => signedIn && revision === debugRevision;
+    const download = action === 'download';
+    debugBusy = true;
+    get('debugShare').disabled = true;
+    get('debugShare').checked = debugShared;
+    for (const button of get('debugLog').querySelectorAll('button')) button.disabled = true;
+    status('debugStatus', download ? 'CSVを取得中…' : '記録状態を更新中…', true);
+    try {
+      const response = download
+        ? await request('/api/diagnostics.csv', {headers:viewerHeaders, signal:requestTimeout(60000)})
+        : await request('/api/debug-log', {method:'POST', headers:viewerHeaders, body:action});
+      if (!current()) return;
+      if (response.status === 403) {
+        view(false);
+        entry('閲覧セッションが終了しました。再ログインしてください。');
+      } else if (response.status === 503 && action === 'start') {
+        status('debugStatus', '空きメモリが不足しているため、記録を開始できません。');
+      } else if (response.status === 409) {
+        get('debugConfirm').hidden = true;
+        status('debugStatus', '記録状態が変わりました。表示を確認してください。');
+      } else if (!response.ok) {
+        throw new Error();
+      } else if (download) {
+        const csv = await response.blob();
+        if (!current()) return;
+        if (!csv.size || !csv.type.startsWith('text/csv')) throw new Error();
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(csv);
+        link.download = 'mamorimi-' + new Date().toISOString().slice(0,19).replace(/:/g,'-') + 'Z.csv';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+        status('debugStatus', 'CSVの保存を開始しました。記録は続いています。');
+      } else {
+        const data = await response.json();
+        if (!current()) return;
+        showDebugLog(data);
+        if (action.startsWith('share ') || action.startsWith('unshare ')) {
+          status('debugStatus', debugShared ? 'Telegramでの取得を許可しました。' : 'Telegramでの取得をオフにしました。');
+        } else status('debugStatus', data.logSession ? '記録を開始しました。' : 'ログを削除し、記録用メモリを解放しました。');
+      }
+    } catch {
+      if (current()) status('debugStatus', '操作を確認できませんでした。接続と記録状態を確認してください。');
+    } finally {
+      if (current()) {
+        debugBusy = false;
+        showDebugLog({logSession:debugSession, logMinutes:debugMinutes, logPrivate:debugPrivate, logShared:debugShared});
+      }
+    }
+  }
+  get('debugStart').onclick = () => debugAction('start');
+  get('debugShare').onchange = () => debugAction(get('debugShare').checked
+    ? 'share ' + debugSession + ' ' + debugPrivate : 'unshare ' + debugSession);
+  get('debugDownload').onclick = () => debugAction('download');
+  get('debugStop').onclick = () => {
+    get('debugConfirm').hidden = false;
+    get('debugCancel').focus();
+  };
+  get('debugCancel').onclick = () => {
+    get('debugConfirm').hidden = true;
+    get('debugStop').focus();
+  };
+  get('debugErase').onclick = () => debugAction('stop ' + debugSession);
+
+  let calBusy = false, calRevision = 0, calView = '';
+  const calStages = {
+    exit: '部屋を空けてください', warmup: '空室を測定中', quiet: '空室を測定中', confirm: '空室を測定中',
+    wait: '空室測定が終わりました', prepMove: '歩き始める場所へ移動してください',
+    move: '普段どおりに歩いてください', prepCross: '横切る場所へ移動してください',
+    cross: '{path}を何度か横切ります', rest: '座って静かにお待ちください',
+    result: 'チェック結果', failed: 'チェックを終了しました'
+  };
+  const calErrors = {
+    link: '本体の通信が変わりました。接続を確認してください。',
+    changed: '別の操作で基準が変わりました。設定を確認してください。',
+    timeout: '時間切れです。やり直してください。',
+    quality: 'データ不足です。電波の安定した場所でお試しください。',
+    noisy: '空室時の変動が大きいため、本体の位置を見直してください。'
+  };
+  const calSignals = [
+    {name:'Motion', bit:2, label:'日常の動き'},
+    {name:'Walk', bit:1, label:'横切り'},
+    {name:'Breath', bit:4, label:'呼吸の候補'}
+  ];
+  function calSelection() {
+    let mask = 0;
+    for (const {name,bit} of calSignals) {
+      const input = get('calUse' + name);
+      if (input.checked && !input.disabled) mask |= bit;
+    }
+    return mask;
+  }
+  function calUpdateSelection() {
+    const button = get('calApply');
+    const all = calSignals.every(({name}) => {
+      const el = get('calUse' + name);
+      return el.checked || el.disabled;
+    });
+    button.disabled = !calSelection();
+    setText(button, all ? 'おすすめ設定を適用' : '選んだ基準を保存');
+  }
+  function calResults(data, changed) {
+    const c = data.calibration;
+    status('calQuality', phrase('受信は良好 · 基本測定 {valid}/{total}秒',
+      {valid:c.valid, total:c.valid + c.missing}));
+    let changes = false;
+    for (const {name,bit,label} of calSignals) {
+      const key = name.toLowerCase(), input = get('calUse' + name);
+      const current = data[key + 'Limit'], next = c[key];
+      input.disabled = !next || next === current;
+      if (!input.disabled) changes = true;
+      if (changed || input.disabled) input.checked = !input.disabled;
+      let verdict;
+      if (next) verdict = next === current ? '変更なし' : next < current ? '感度を上げる' : '感度を下げる';
+      else if (key === 'breath') verdict = !(c.eligible & bit) ? '比較データ不足' : '空室との差が小さい';
+      else verdict = !(c.eligible & bit) ? '空室時の変動が大きい' : '反応が少ない';
+      const state = get('cal' + name + 'Verdict');
+      state.dataset.active = !input.disabled;
+      setText(state, verdict);
+      const value = next ? phrase('現在 {value} → 推奨 {next}', {value:current,next}) :
+        phrase('現在 {value} · 推奨なし', {value:current});
+      const evidence = key === 'breath' ?
+        (c.rest ? phrase('静止時の有効時間 {count}/60秒', {count:c.restValid}) : phrase('今回は省略しました')) :
+        phrase('反応した区間 {count}/3', {count:key === 'motion' ? c.moveParts : c.crossParts});
+      status('cal' + name + 'Values', phrase('{label}　{value}（{evidence}）', {label:phrase(label),value,evidence}));
+    }
+    get('calBreathRow').hidden = !c.rest;
+    if (changed) get('calDetails').open = false;
+    status('calAdvice', changes ? '変更する項目を選んでください。' :
+      c.detected ? '今の基準を使えます。' : '本体の位置や向きを変えてみましょう。');
+    get('calApply').hidden = !changes;
+    calUpdateSelection();
+  }
+  function calChime(phase) {
+    const sound = tuningSounds.cal;
+    const tones = {move:1, prepCross:2, rest:3, result:4, failed:4}[phase];
+    const end = ['idle','result','failed'].includes(phase);
+    if (end && !sound.enabled && get('calSoundEnabled').checked) resetTuningSounds();
+    if (!sound.enabled) return;
+    if (phase === 'idle') { resetTuningSounds(); return; }
+    if (!tones) return;
+    // A quick skip or reconnect can overtake the previous cue.
+    stopSoundVoices('cal');
+    for (let i = 0; i < tones; ++i) {
+      if (!soundTone('cal', true)) {
+        resetTuningSounds('音が停止しました。もう一度オンにしてください。');
+        return;
+      }
+    }
+    if (end) {
+      const token = sound.token;
+      setTimeout(() => { if (token === sound.token) resetTuningSounds(); }, 850);
+    }
+  }
+  function calCues(c) {
+    let hint = '';
+    if (get('calSoundEnabled').checked && c) {
+      if (c.phase === 'wait') hint = get('calRest').checked ?
+        '画面を開いたまま、1音で歩行、2音で横切りの準備、3音で着席、4音で終了。' :
+        '画面を開いたまま、1音で歩行、2音で横切りの準備、4音で終了。';
+      else if (c.phase === 'move') hint = '2音鳴ったら横切る準備を。';
+      else if (c.phase === 'cross' && c.rest) hint = '3音鳴ったら座ってください。';
+    }
+    status('calCues', hint);
+  }
+  function calCountdown(c) {
+    const seconds = c.remaining;
+    if (!seconds) return '';
+    const time = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0');
+    if (c.phase === 'wait') return phrase('開始期限まで {time}', {time});
+    if (c.phase === 'result') return phrase('有効期限まで {time}', {time});
+    return seconds < 60 ? phrase('残り{seconds}秒', {seconds}) : phrase('残り {time}', {time});
+  }
+  function showCalibration(data) {
+    const c = data?.calibration;
+    get('calControls').disabled = calBusy || !c;
+    if (!c) {
+      if (data || !signedIn) {
+        get('calibrationPanel').hidden = true;
+        get('calManual').hidden = false;
+      } else if (calView) status('calTimer', '再接続中…');
+      return;
+    }
+    const phase = c.phase, idle = phase === 'idle', result = phase === 'result', failed = phase === 'failed';
+    const active = !idle && !result && !failed;
+    const measuring = ['warmup','quiet','confirm'].includes(phase);
+    const empty = phase === 'exit' || measuring;
+    const changed = calView !== c.id + '/' + phase;
+    const phone = c.peer === 'phone' || (!c.peer && directView);
+    const pair = c.peer === 'sensor';
+    const path = phone ? '本体とスマホの間' : pair ? '2台の本体の間' : '本体とルーターの間';
+    calView = c.id + '/' + phase;
+    get('calibrationPanel').hidden = idle && get('settings').hidden;
+    get('calManual').hidden = !idle && !failed;
+    if (changed) {
+      if (!idle) {
+        get('calibration').open = true;
+        status('calFeedback', '');
+      }
+      if (idle && get('calFeedback').textContent) get('calibration').open = false;
+      if (phase === 'wait') get('calRest').checked = false;
+      if (!idle && soundNames.some(key => get(key + 'SoundEnabled').checked)) resetTuningSounds();
+      calChime(phase);
+    }
+    get('calIntro').hidden = get('calStart').hidden = !idle;
+    get('calStart').disabled = !data.wifi || data.walk == null || data.motion == null;
+    get('calGuide').hidden = !idle;
+    if (!idle) get('calGuide').open = false;
+    get('calOptions').hidden = get('calWalk').hidden = phase !== 'wait';
+    get('calSoundOptions').hidden = !active || empty;
+    calCues(c);
+    get('calSkip').hidden = phase !== 'rest';
+    get('calCancel').hidden = idle;
+    setText(get('calCancel'), result ? '今の基準を維持' : failed ? '閉じる' : '中止する');
+    get('calResults').hidden = get('calApply').hidden = !result;
+    status('calTitle', phase === 'cross' ? phrase(calStages.cross, {path:phrase(path)}) : calStages[phase] || '');
+    const bar = get('calBar');
+    bar.hidden = !active || phase === 'wait' || measuring;
+    if (!bar.hidden) {
+      bar.max = {exit:30,prepMove:10,move:60,prepCross:10,cross:60,rest:120}[phase];
+      bar.value = bar.max - c.remaining;
+    }
+
+    let timer = calCountdown(c), help = '', progress = '', peer = '';
+    const clearPath = phrase('{path}も空けてください。', {path:phrase(path)});
+    if (idle) {
+      status('calPath', clearPath);
+      get('calHotspot').hidden = phone || pair;
+      if (get('calStart').disabled) help = '計測できるまでお待ちください。';
+    }
+    // Show one return time across the internal empty-room phases.
+    if (empty) {
+      const back = new Date(Date.now() + Math.max(0, 180 - c.elapsed) * 1000);
+      const time = [back.getHours(),back.getMinutes(),back.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');
+      const returnAt = phrase('戻る目安 {time}', {time});
+      if (measuring) {
+        timer = returnAt;
+        if (!phone) help = '戻ったら同じWi-Fiでこの画面を開きます。';
+      } else {
+        help = returnAt;
+        progress = clearPath;
+      }
+    }
+    if (idle || phase === 'exit' || phase === 'wait' || (measuring && phone)) {
+      if (phone) peer = 'スマホは置いたまま、接続を保ちます。';
+      else if (pair) peer = '2台は固定し、スマホは手元に。';
+      else peer = 'スマホは手元に。テザリング時は固定。';
+    }
+    if (phase === 'wait')
+      help = phrase('1分歩き、次の1分は{path}を横切ります。', {path:phrase(path)});
+    if (phase === 'prepCross') help = phrase(path);
+    if (phase === 'move' || phase === 'cross')
+      progress = phrase('20秒ごとの反応 {count}/3', {count:phase === 'move' ? c.moveParts : c.crossParts});
+    if (phase === 'rest')
+      help = c.remaining > 60 ? '最初の1分は準備時間です。' : '呼吸の候補を確認中';
+    if (failed) {
+      help = calErrors[c.reason] || '';
+      if (c.reason !== 'changed') progress = '基準を変更せずに終了しました。';
+    }
+    status('calTimer', timer);
+    status('calPeer', peer);
+    status('calHelp', help);
+    status('calProgress', progress);
+    if (result) calResults(data, changed);
+  }
+  // Keep the revision paired with the editable fields. Live polls must
+  // never advance it underneath an unsaved draft.
+  let thresholdRevision = 0;
+  function loadThresholds(data) {
+    if (!Number.isInteger(data.thresholdRev) || data.thresholdRev < 1) throw new Error();
+    thresholdRevision = data.thresholdRev;
+    for (const key of ['walkLimit', 'breathLimit', 'motionLimit']) get(key).value = data[key];
+    get('thresholdReload').hidden = true;
+    get('thresholdSave').disabled = false;
+    status('thresholdStatus', '');
+  }
+  async function calAction(action) {
+    const c = last?.calibration;
+    if (!signedIn || !c || calBusy) return;
+    const mask = calSelection();
+    const body = action === 'start' ? action : action + ' ' + c.id + (action === 'apply' ? ' ' + mask : '');
+    if (action === 'apply' && (!mask || c.phase !== 'result')) return;
+    const revision = ++calRevision;
+    calBusy = get('calControls').disabled = true;
+    status('calFeedback', '確認中…', true);
+    try {
+      const response = await request('/api/calibration', {method:'POST', headers:viewerHeaders, body});
+      if (revision !== calRevision) return;
+      if (response.status === 403) {
+        view(false);
+        entry('閲覧セッションが終了しました。再ログインしてください。');
+        return;
+      }
+      if (!response.ok) throw new Error();
+      if (action === 'apply') {
+        const data = await response.json();
+        if (revision !== calRevision) return;
+        loadThresholds(data);
+      }
+      status('calFeedback', action === 'apply' ? '✅ 基準を保存しました' :
+        action === 'cancel' ? '基準を変更せずに終了しました。' : '');
+    } catch {
+      if (revision === calRevision)
+        status('calFeedback', '操作結果が不明です。再接続後に設定を確認してください。');
+    } finally {
+      if (revision === calRevision) {
+        calBusy = false;
+        poll();
+      }
+    }
+  }
+  get('calStart').onclick = () => calAction('start');
+  get('calWalk').onclick = () => calAction(get('calRest').checked ? 'walk-rest' : 'walk');
+  get('calSkip').onclick = () => calAction('skip');
+  get('calApply').onclick = () => calAction('apply');
+  get('calCancel').onclick = () => calAction('cancel');
+  for (const {name} of calSignals) get('calUse' + name).onchange = calUpdateSelection;
+
+  function render(data, logRevision = debugRevision) {
+    if (!calBusy) showCalibration(data);
+    last = data;
+    if (!debugBusy && logRevision === debugRevision) showDebugLog(data);
+    soundSampleAt = data ? performance.now() : -Infinity;
+    if (data) showTravelState(data.travelUntil || 0);
+    const model = { esp32c3: 'ESP32-C3', esp32s3: 'ESP32-S3' }[data?.target];
+    get('device').textContent = model || '—';
+    status('tgDiagnostic', data ? data.telegramConfigured ? '通知先を登録済み' : '通知先を未登録' : '—');
+    const preparing = (seconds, required) =>
+      phrase('計測準備 {seconds}/{required}秒', {seconds:seconds || 0,required:required || 30});
+    const recovery = {wifi:'Wi-Fiへの再接続待ち', clock:'時刻合わせ中',
+      csi:preparing(data?.stableSeconds), ready:'🟢 計測中'};
+    let monitoring = data?.wifi ? (data.walk == null ? '準備中' : '計測中') : '接続待ち';
+    if (!directView && data?.recovery) {
+      monitoring = recovery[data.recovery] || '復旧状態を確認中';
+      if (data.measurementReady !== undefined) {
+        monitoring = !data.wifi ? recovery.wifi : data.measurementReady ? recovery.ready
+          : preparing(data.measurementSeconds, data.measurementRequired);
+      }
+    }
+    status('monitor', monitoring);
+    const notices = {waiting:'計測待ち', sending:'送信中…', accepted:'✅ Telegram受付済み',
+      retry:'再接続後に送信', failed:'送信できません。通知先を確認してください',
+      unregistered:'起動時は通知先が未登録', changed:'通知先の変更により送信を取り消しました', unavailable:'確認できません'};
+    if (data?.measurementReady) {
+      if (data.recovery === 'clock') notices.waiting = '時刻合わせ中';
+      else if (data.recovery === 'csi') notices.waiting = '通知の準備中';
+    }
+    status('recoveryNotice', notices[data?.recoveryNotice] || '—');
+    status('quality', data
+      ? phrase('{state} · {rate}件/秒', {state:phrase(data.walk == null ? '確認待ち' : '受信中'),rate:data.pps})
+      : '—');
+    status('heap', data ? phrase('{now} KiB（最小 {min} KiB）', {now:Math.floor(data.heap / 1024),min:Math.floor(data.minHeap / 1024)}) : '—');
+    const crossing = !!data?.moving, movement = !!data?.motionDetected, breath = !!data?.breathing;
+    status('walkState', data?.walk == null || data.moving === null ? '確認待ち' : crossing ? '🟢 反応あり' : '⚪ 反応なし');
+    status('breathState', data?.breath == null ? '確認待ち' : data.breathBlocked ? '動きの影響あり'
+      : data.breathing === null ? '確認待ち' : breath ? '🟢 候補あり' : '⚪ 反応なし');
+    get('walkState').dataset.active = crossing;
+    status('motionState', data?.motion == null || data.motionDetected === null ? '確認待ち' : movement ? '🟢 反応あり' : '⚪ 反応なし');
+    get('motionState').dataset.active = movement;
+    get('breathState').dataset.active = breath;
+    for (const name of ['walk', 'motion', 'breath']) {
+      const value = data?.[name];
+      const limit = data?.[name + 'Limit'];
+      status(name + 'Score', name === 'breath' && data?.breathing
+        ? phrase('強さ {value} ／ 周期 {seconds} 秒',{value:value ?? '—',seconds:(600 / data.breathsTenths).toFixed(1)})
+        : phrase('強さ {value}',{value:value ?? '—'}));
+      status(name + 'Applied', phrase('基準 {limit}',{limit:limit ?? '—'}));
+      history[name].push(get('calManual').hidden ? null : value ?? null);
+      if (history[name].length > 60) history[name].shift();
+      chart(name);
+    }
+    checkTuningSounds();
+  }
+
+  function showTuning(active) {
+    for (const name of soundNames) get(name + 'SoundControls').hidden = !active;
+    get('soundHelp').hidden = !active;
+    if (!active && (!signedIn || !get('calSoundEnabled').checked)) resetTuningSounds();
+    get('walkTuning').hidden = get('motionTuning').hidden = get('breathTuning').hidden = get('settings').hidden = !active;
+    get('dashboardPassword').hidden = !active;
+    get('debugSettings').hidden = !active;
+    if (!active) {
+      get('debugLog').open = false;
+      get('debugConfirm').hidden = true;
+    }
+    if (!calBusy) showCalibration(last);
+    // local-update
+    get('firmwareUpdate').hidden = !active || !get('firmwareVersion').textContent;
+    // /local-update
+    if (!active) get('accessLinks').hidden = true;
+    get('addressJump').hidden = get('accessLinks').hidden;
+    get('telegramSettings').hidden = get('telegramJump').hidden = get('notificationSettings').hidden = directView || !active;
+    if (!active) get('ruleDetails').open = get('travelDetails').open = get('remoteDetails').open = false;
+    get('remoteRefresh').disabled = false;
+    get('remoteFields').disabled = true;
+    get('remoteDisplayFields').disabled = true;
+    get('remoteMenu').disabled = true;
+    status('remoteStatus', '');
+    get('tgDiagnosticLabel').hidden = get('tgDiagnostic').hidden = directView || active;
+    telegramRevision++;
+    get('travelRefresh').disabled = false;
+    get('travelFields').disabled = true;
+    status('travelStatus', '');
+    clearTimeout(telegramTimer);
+    telegramTimer = undefined;
+    get('tgToken').value = '';
+    if (active && !directView) {
+      get('tgStart').hidden = get('tgInvite').hidden = get('tgReview').hidden = get('tgRetry').hidden = get('tgCancel').hidden = true;
+      get('tgNewBot').open = false;
+      status('tgRegistered', '');
+      status('tgStatus', '');
+      status('tgLanguageStatus', '');
+      get('tgLanguageFields').disabled = true;
+      telegramRequest();
+    }
+    const toggle = get('settingsToggle');
+    toggle.setAttribute('aria-expanded', active);
+    setText(toggle, active ? '✕ 閉じる' : '⚙️ 設定');
+    status('settingsState', active ? '設定中' : '');
+    if (!active) {
+      get('newPassword').value = '';
+      status('thresholdStatus', '');
+      status('passwordStatus', '');
+      chart('walk');
+      chart('motion');
+      chart('breath');
+    }
+  }
+
+  function settingsBusy(busy) {
+    get('settingsToggle').disabled = get('thresholdReload').disabled = get('passwordFields').disabled = get('logout').disabled = busy;
+    get('thresholdSave').disabled = busy || !thresholdRevision;
+    get('walkLimit').readOnly = get('motionLimit').readOnly = get('breathLimit').readOnly = busy;
+  }
+
+  function view(active) {
+    viewerRevision++;
+    calRevision++;
+    calBusy = false;
+    calView = '';
+    get('calibrationPanel').hidden = true;
+    get('calSoundOptions').hidden = true;
+    get('calManual').hidden = false;
+    get('calibration').open = false;
+    status('calFeedback', '');
+    debugRevision++;
+    debugBusy = false;
+    showDebugLog(null);
+    signedIn = active;
+    get('dashboard').hidden = !active;
+    get('login').hidden = active;
+    if (active) {
+      entry('');
+      status('connectionStatus', 'データを取得中…', true);
+    } else {
+      showTuning(false);
+      status('loginStatus', '');
+      history.walk.length = history.motion.length = history.breath.length = 0;
+      last = null;
+    }
+  }
+
+  async function poll() {
+    if (!signedIn || reading || calBusy || debugBusy || get('settingsToggle').disabled) return;
+    const trialRevision = calRevision;
+    reading = true;
+    const logRevision = debugRevision;
+    const revision = viewerRevision, current = () => signedIn && revision === viewerRevision && trialRevision === calRevision;
+    const slow = setTimeout(() => {
+      if (current()) status('connectionStatus', '応答待ち…', true);
+    }, 3000);
+    try {
+      const response = await request('/api/status');
+      if (!current()) return;
+      if (response.status === 403) {
+        view(false);
+        entry('閲覧セッションが終了しました。再ログインしてください。');
+        return;
+      }
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (current()) {
+        status('connectionStatus', phrase('🟢 接続中 · {rate}件/秒',{rate:data.pps}));
+        render(data, logRevision);
+      }
+    } catch {
+      if (current()) {
+        status('connectionStatus', '再接続中…', true);
+        render(null, logRevision);
+      }
+    } finally {
+      clearTimeout(slow);
+      reading = false;
+    }
+  }
+
+  function authError(input, message, text) {
+    input.setAttribute('aria-invalid', 'true');
+    status(message, text);
+  }
+
+  function authPending(input, button, message, label) {
+    const original = localizedText.get(button) ?? button.textContent;
+    button.disabled = input.readOnly = true;
+    button.setAttribute('aria-busy', 'true');
+    setText(button, label);
+    input.blur();
+    const done = progress(message, '本体からの応答を待っています。', '本体の応答に時間がかかっています。');
+    return () => {
+      done();
+      button.disabled = input.readOnly = false;
+      button.removeAttribute('aria-busy');
+      setText(button, original);
+    };
+  }
+
+  // Let the mobile browser render the feedback before opening a connection.
+  const nextTask = () => new Promise(resolve => setTimeout(resolve, 0));
+
+  get('login').addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = event.currentTarget.querySelector('button');
+    if (button.disabled) return;
+    const input = get('password');
+    const password = input.value;
+    if (!password) {
+      authError(input, 'loginStatus', 'パスワードを入力してください。');
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    const done = authPending(input, button, 'loginStatus', 'ログイン中…');
+    try {
+      await nextTask();
+      const response = await request('/api/viewer/login', {method: 'POST', headers: viewerHeaders, body: password});
+      if (response.status === 429) {
+        const after = Number(response.headers.get('Retry-After'));
+        const message = Number.isFinite(after) && after > 0
+          ? phrase('パスワードの試行が続いています。約{seconds}秒待ってからログインしてください。',{seconds:Math.ceil(after)})
+          : '少し待ってからログインしてください。';
+        status('loginStatus', message);
+        input.removeAttribute('aria-invalid');
+        return;
+      }
+      if (response.status === 403) {
+        authError(input, 'loginStatus', 'パスワードが一致しません。');
+        return;
+      }
+      if (!response.ok) throw new Error();
+      input.value = '';
+      status('loginStatus', '');
+      view(true);
+      poll();
+    } catch { status('loginStatus', '本体から応答がありません。Wi‑Fiを確認して、もう一度ログインしてください。'); }
+    finally { done(); }
+  });
+  get('copyDashboard').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(get('dashboardLink').href); status('accessStatus', 'コピーしました'); }
+    catch { status('accessStatus', '上のアドレスを長押ししてコピーしてください'); }
+  });
+  get('logout').addEventListener('click', async () => {
+    try {
+      const response = await request('/api/viewer/logout', {method: 'POST', headers: viewerHeaders});
+      if (!response.ok) throw new Error();
+      view(false);
+      entry('ログアウトしました');
+    } catch { entry('ログアウトを確認できませんでした'); }
+  });
+  get('settingsToggle').addEventListener('click', async () => {
+    const button = get('settingsToggle');
+    if (!signedIn || button.disabled) return;
+    if (!get('settings').hidden) {
+      showTuning(false);
+      return;
+    }
+    const revision = telegramRevision;
+    const current = () => signedIn && revision === telegramRevision;
+    button.disabled = true;
+    setText(button, '開いています…');
+    button.setAttribute('aria-busy', 'true');
+    const done = progress('settingsState', '読み込み中…', '本体からの応答を待っています…', current);
+    try {
+      await nextTask();
+      const response = await request('/api/config', {headers: viewerHeaders});
+      if (!current()) return;
+      if (response.status === 403) {
+        view(false);
+        entry('ログインの有効期限が切れました。再ログインしてください。');
+        return;
+      }
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (!current()) return;
+      const identity = typeof data.deviceId === 'string' && /^[0-9a-f]{12}$/.test(data.deviceId)
+        && data.dashboardUrl === 'https://mamorimi-' + data.deviceId + '.local/';
+      get('accessLinks').hidden = !identity;
+      if (identity) {
+        const ip=typeof data.ipUrl==='string' && /^https:\/\/[0-9.]+\/$/.test(data.ipUrl)?data.ipUrl:'';
+        const address=ip || data.dashboardUrl;
+        get('dashboardLink').href = address;
+        get('dashboardLink').textContent = address;
+        get('accessName').hidden=directView || !ip;
+        status('discoveryStatus', {published:'本体で名前を公開中', unavailable:'名前の公開を再試行中です。IPアドレスからも開けます。', name_changed:'同じ名前との競合がありました。現在のIPから確認してください。'}[data.mdns] || '名前の公開を準備中');
+        get('backupAddress').href=data.dashboardUrl;
+        get('backupAddress').textContent=data.dashboardUrl;
+        status('tlsFingerprint', /^[0-9a-f]{64}$/.test(data.tlsSha256 || '') ? data.tlsSha256 : '確認できません');
+      }
+      loadThresholds(data);
+      // local-update
+      get('firmwareVersion').textContent = /^ota-[0-9]{8}-[0-9]{2}$/.test(data.firmwareVersion || '')
+        ? data.firmwareVersion : '';
+      // /local-update
+      done();
+      showTuning(true);
+      chart('walk');
+      chart('motion');
+      chart('breath');
+    } catch {
+      if (current()) status('settingsState', '本体から応答がありません。もう一度「⚙️ 設定」を押してください。');
+    } finally {
+      done();
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+      if (get('settings').hidden) setText(button, '⚙️ 設定');
+    }
+  });
+
+  // local-update
+  get('firmwareForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const fields = get('firmwareFields');
+    const file = get('firmwareFile').files[0];
+    if (!signedIn || fields.disabled || get('firmwareUpdate').hidden || !file) return;
+    const failed = '更新結果を確認できませんでした。ページを開き直して、現在の版を確認してください。';
+    const errors = new Map([
+      ['file', 'このファイルを更新に使えません。基板に合う公式の更新ファイルを選んでください。'],
+      ['version', '本体には同じ版か、より新しい版が入っています。'],
+      ['busy', '本体は更新後の起動を確認中です。少し待ってから開き直してください。'],
+      ['incomplete', 'ファイルの転送が途中で止まりました。同じWi-Fiにつないで再試行してください。'],
+    ]);
+    fields.disabled = true;
+    settingsBusy(true);
+    status('firmwareStatus', '更新ファイルを本体へ送っています。完了まで電源を入れたままにしてください。', true);
+    let restarting = false;
+    try {
+      const result = await request('/api/firmware/update', {
+        method: 'POST', headers: {...viewerHeaders, 'Content-Type': 'application/octet-stream'},
+        body: file, signal: requestTimeout(190000),
+      });
+      if (result.status === 202) {
+        restarting = true;
+        status('firmwareStatus', '本体が再起動します。少し待ってからページを開き直し、版と計測を確認してください。');
+        setTimeout(() => { get('firmwareRefresh').hidden = false; }, 10000);
+      } else if (result.status === 403) {
+        view(false);
+        entry('ログインの有効期限が切れました。再ログインしてください。');
+      } else {
+        const body = await result.json().catch(() => null);
+        status('firmwareStatus', errors.get(body?.error) || failed);
+      }
+    } catch {
+      status('firmwareStatus', failed);
+    } finally {
+      if (!restarting) {
+        fields.disabled = false;
+        settingsBusy(false);
+      }
+    }
+  });
+  get('firmwareRefresh').addEventListener('click', () => location.reload());
+  // /local-update
+
+  get('passwordSetup').addEventListener('submit', async event => {
+    event.preventDefault();
+    const live = get('dashboardPassword').contains(event.currentTarget);
+    const panel = get('setupPanel');
+    if (get('passwordFields').disabled || (live ? !signedIn : panel.disabled)) return;
+    const input = get('newPassword');
+    const password = input.value;
+    // Match dashboard_new_password_valid without truncating a pasted password.
+    if (password.length > 72 || new TextEncoder().encode(password).length > 72) {
+      authError(input, 'passwordStatus', 'UTF-8で72バイト以内のパスワードを入力してください');
+      return;
+    }
+    if (/[\u0000\uD800-\uDFFF]/u.test(password)) {
+      authError(input, 'passwordStatus', 'パスワードに使えない文字が含まれています');
+      return;
+    }
+    if (Array.from(password).length < 12) {
+      authError(input, 'passwordStatus', 'パスワードは12文字以上で入力してください');
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    if (live) settingsBusy(true);
+    else { panel.disabled = true; ++networkUiRevision; updateNetworkControls(); }
+    status('passwordStatus', 'パスワードを保存中…');
+    try {
+      const response = await request('/api/setup/password', {method: 'POST', headers: live ? viewerHeaders : setupHeaders, body: password});
+      if (!response.ok) throw new Error();
+      input.value = '';
+      if (live) {
+        view(false);
+        entry('パスワードを変更しました。新しいパスワードでログインしてください。');
+      } else {
+        status('passwordStatus', 'パスワードを保存しました');
+        setupPasswordState(true);loadNetwork();
+      }
+    } catch { status('passwordStatus', 'パスワードを保存できませんでした。もう一度お試しください'); }
+    finally {
+      if (live) settingsBusy(false);
+      else { panel.disabled = false; updateNetworkControls(); }
+    }
+  });
+
+  for (const name of ['walk', 'motion', 'breath']) {
+    get(name + 'Limit').addEventListener('input', () => {
+      if (thresholdRevision) status('thresholdStatus', '');
+      chart(name);
+      checkTuningSounds();
+    });
+  }
+  get('thresholdReload').addEventListener('click', async () => {
+    if (!signedIn || get('thresholdReload').disabled) return;
+    const revision = viewerRevision;
+    settingsBusy(true);
+    status('thresholdStatus', '読み込み中…');
+    try {
+      const response = await request('/api/config', {headers:viewerHeaders});
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (revision === viewerRevision) loadThresholds(data);
+    } catch {
+      if (revision === viewerRevision) status('thresholdStatus', '設定を取得または保存できませんでした。「読み直す」で状態を確認してください。');
+    } finally { settingsBusy(false); poll(); }
+  });
+  get('settings').addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = get('thresholdSave');
+    if (button.disabled || !signedIn || get('calManual').hidden) return;
+    const walk = get('walkLimit');
+    const breath = get('breathLimit');
+    settingsBusy(true);
+    status('thresholdStatus', '保存中…');
+    try {
+      const response = await request('/api/thresholds', {
+        method: 'POST', headers: viewerHeaders,
+        body: [walk.valueAsNumber, breath.valueAsNumber, get('motionLimit').valueAsNumber, thresholdRevision].join(',')
+      });
+      if (response.status === 409) {
+        thresholdRevision = 0;
+        get('thresholdReload').hidden = false;
+        status('thresholdStatus', '別の画面で設定が変わりました。読み直してください。');
+        return;
+      }
+      if (!response.ok) throw new Error();
+      loadThresholds(await response.json());
+      status('thresholdStatus', '✅ 基準を保存しました');
+    } catch { status('thresholdStatus', '基準を保存できませんでした。もう一度お試しください'); }
+    finally { settingsBusy(false); poll(); }
+  });
+
+  let setupActive=false, setupPasswordConfigured=false, networkState=null, networkReading=false, networkBusy=false;
+  let networkTimer, networkUiRevision=0, networkDraft=0, networkCheckedDraft=-1, networkOperation='', networkAttemptDraft=null;
+  let networkUseSavedAttempt=false, networkExpiresAt=0, networkSaving=false, networkUncertain=false;
+  let setupChoice='', directRequest=0;
+  const stationChoice=()=>setupChoice==='home' || setupChoice==='direct-sensor';
+  const setupRemaining=()=>Math.max(0,Math.ceil((networkExpiresAt-performance.now())/1000));
+  function updateNetworkControls() {
+    if(!setupActive)return;
+    const connecting=networkState?.state==='connecting';
+    const saved=!!networkState?.saved;
+    const busy=get('setupPanel').disabled || networkBusy || networkUncertain || connecting || saved || setupRemaining()===0;
+    get('setupChoices').hidden=!!setupChoice || saved;
+    get('setupBack').hidden=!setupChoice || saved;
+    get('setupBack').disabled=networkBusy || networkUncertain || connecting;
+    const directHost=setupChoice==='direct-host';
+    get('chooseSensor').hidden=!directHost || saved;
+    get('chooseSensor').disabled=busy || get('setupPanel').disabled;
+    get('directHost').hidden=!directHost || !setupPasswordConfigured;
+    get('directStart').hidden=get('directHost').hidden || saved;
+    get('directStart').disabled=busy || !setupPasswordConfigured || get('directCredentials').hidden || setupRemaining()<3;
+    get('setupPanel').hidden=!setupChoice || saved;
+    get('setupNetwork').hidden=!stationChoice() || !setupPasswordConfigured;
+    const homeSetup=setupChoice==='home' && !saved;
+    const confirmed=homeSetup && !!handoff?.confirmation;
+    get('handoffDetails').hidden=homeSetup && !handoff?.manual;
+    get('copyHandoff').classList.toggle('kept',confirmed);
+    status('copyLabel',confirmed?handoff.confirmation:'アドレスをコピー');
+    const needsCopy=homeSetup && !confirmed;
+    get('finish').hidden=needsCopy;
+    get('networkActions').hidden=get('setupPanel').hidden || get('setupNetwork').hidden
+      || (needsCopy && !networkUncertain && !networkSaving && !get('finishStatus').textContent);
+    get('networkUseSaved').hidden=setupChoice!=='home' || !networkState?.networkConfigured;
+    get('networkAlternative').hidden=get('networkUseSaved').hidden;
+    status('savedNetwork',get('networkUseSaved').hidden?'':phrase('保存済み：{ssid}',{ssid:networkState.savedSsid}));
+    get('networkFields').disabled=!setupPasswordConfigured || busy;
+    get('passwordFields').disabled=busy;
+    get('networkUseSaved').disabled=busy;
+    get('networkCancel').hidden=!connecting;
+    get('networkCancel').disabled=networkBusy;
+    status('networkTestLabel', connecting?'接続を確認中…':'接続を確認');
+    status('finishLabel', networkSaving?'保存しています…':'Wi-Fi設定を保存');
+    get('afterSaveHint').hidden=!confirmed || networkUncertain || !!get('finishStatus').textContent;
+    if(get('afterSaveHint').hidden)get('finish').removeAttribute('aria-describedby');
+    else get('finish').setAttribute('aria-describedby','afterSaveHint');
+    get('finish').disabled=busy || !setupPasswordConfigured || networkState?.state!=='ready'
+      || networkCheckedDraft!==networkDraft || setupRemaining()<3 || needsCopy;
+    setTranslatedAttribute(get('networkPassword'), 'placeholder',
+      networkState?.state==='ready' && networkCheckedDraft===networkDraft && !get('networkPassword').value?'確認済み（再入力は不要）':'');
+  }
+  function setupPasswordState(configured) {
+    setupPasswordConfigured=configured;
+    get('setupPasswordDetails').open=!configured;
+    get('passwordDone').hidden=!configured;
+    status('setupPasswordLabel', configured?'パスワードを再設定（必要な場合）':'ダッシュボードのパスワード');
+    updateNetworkControls();
+  }
+  async function loadDirect() {
+    const revision=++directRequest;
+    const current=()=>revision===directRequest && setupChoice==='direct-host';
+    get('directRetry').hidden=true;
+    status('directStatus','接続を確認中…',true);
+    try {
+      const response=await request('/api/setup/direct',{headers:setupHeaders,signal:requestTimeout(5000)});
+      if(!response.ok)throw Error('connection');
+      const {ssid,password,ipUrl}=await response.json();
+      if(!current())return;
+      if(!/^mamorimi-direct-[0-9a-f]{6}$/.test(ssid) || !/^[0-9a-f]{16}$/.test(password))throw Error('response');
+      get('directSsid').textContent=ssid;get('directPassword').textContent=password;
+      get('directCredentials').hidden=false;
+      networkHandoff({mode:'direct-host',ipUrl},!!networkState?.saved);
+      status('directStatus',networkState?.saved?'直結用Wi-Fiを開始しました。':'');
+    } catch {
+      if(current()) {
+        get('directRetry').hidden=false;
+        status('directStatus','ESP32の設定用Wi-Fiへの接続を確認してください。');
+      }
+    } finally {if(current())updateNetworkControls();}
+  }
+  function chooseSetup(choice) {
+    ++directRequest;
+    setupChoice=choice;
+    clearHandoff();
+    const home=choice==='home';
+    get('setup').classList.toggle('home',home);
+    status('setupIntro',home?'④の保存が終わるまで、スマホはESP32の設定用Wi-Fi（mamorimi-…）のままです。':'スマホはESP32の設定用Wi-Fi（mamorimi-…）につないだまま進めます。');
+    status('networkNameLabel',home?'ルーターのWi-Fi名（SSID）':'ネットワーク名（SSID）');
+    status('networkKeyLabel',home?'ルーターのWi-Fiパスワード':'Wi-Fiのパスワード');
+    status('setupBranchTitle',choice==='home'?'家庭のWi-Fi':choice==='direct-sensor'?'本体を追加':'スマホと直結');
+    if(stationChoice()) {
+      status('networkHelp',home?'ESP32をルーターの2.4 GHz帯につなぎます。家庭内の機器と分離できるゲストWi-Fiがおすすめです。':'1台目に表示されたWi-Fiを入力。');
+    }
+    if(choice==='direct-host')loadDirect();
+    else {
+      get('directCredentials').hidden=true;
+      get('directSsid').textContent=get('directPassword').textContent='';
+    }
+    updateNetworkControls();
+  }
+  for(const [id,choice] of [['chooseHome','home'],['chooseDirect','direct-host'],['chooseSensor','direct-sensor']]) {
+    get(id).addEventListener('click',()=>{
+      chooseSetup(choice);
+      get('setupBack').focus();
+    });
+  }
+  get('setupBack').addEventListener('click',async()=>{
+    if(networkBusy || networkUncertain || get('setupPanel').disabled)return;
+    if(stationChoice() && networkState?.state==='ready' && !await cancelNetwork())return;
+    if(networkState?.saved)return;
+    for(const id of ['newPassword','networkSsid','networkPassword'])get(id).value='';
+    networkDraft++;networkCheckedDraft=-1;networkAttemptDraft=null;
+    status('networkStatus','');status('finishStatus','');status('passwordStatus','');
+    const back=setupChoice==='direct-sensor'?'direct-host':'';
+    chooseSetup(back);
+    get(back?'chooseSensor':'chooseHome').focus();
+  });
+  get('directRetry').addEventListener('click',loadDirect);
+  get('directStart').addEventListener('click',async()=>{
+    if(get('directStart').disabled)return;
+    networkBusy=networkSaving=true;++networkUiRevision;clearTimeout(networkTimer);
+    status('directStatus','Wi-Fiを開始しています…',true);updateNetworkControls();
+    try {
+      const response=await request('/api/setup/direct',{method:'POST',headers:setupHeaders,signal:requestTimeout(5000)});
+      if(!response.ok)throw Error('connection');
+      renderNetwork(await response.json());
+    } catch {
+      status('directStatus','画面に出ているWi-Fiが見つからなければ、もう一度お試しください。');
+    } finally {
+      networkBusy=networkSaving=false;updateNetworkControls();loadNetwork();
+    }
+  });
+  function networkHandoff(data, saved) {
+    const direct=data.mode==='direct-sensor' || data.mode==='direct-host';
+    const hasAddress=/^https:\/\/(?:[0-9]{1,3}\.){3}[0-9]{1,3}\/$/.test(data.ipUrl || '');
+    const newAddress=handoff?.address!==data.ipUrl || handoff?.operation!==data.operationId;
+    if (!hasAddress || newAddress) {
+      clearHandoff();
+      if (!hasAddress && !saved) return;
+      if (hasAddress) handoff={address:data.ipUrl, operation:data.operationId, confirmation:'', manual:false};
+    }
+    if (handoff) handoff.saved=saved;
+    if (saved) get('handoffManual').hidden=true;
+    get('handoffAddress').hidden=!hasAddress;
+    get('handoffReminder').hidden=saved || !direct;
+    get('handoffNext').hidden=!saved && !direct;
+    refreshHandoffAddress();
+    get('networkHandoff').hidden=false;
+    get('networkHandoff').classList.toggle('saved',saved);
+    status('handoffStatus',saved?'保存しました。本体を再起動します。':'');
+    status('handoffTitle',saved?'次はパソコンの手順4へ':
+      data.mode==='direct-host'?'Wi-Fi開始後はパソコンの手順4へ':'保存後はパソコンの手順4へ');
+    status('handoffConnect',direct?'スマホをいったんインターネットにつなぐ。':'スマホを②で指定したルーターのWi-Fiに戻す。');
+    status('handoffScan',direct?'直結する前に「スマホで確認」を選び、この本体の確認用QRを読む。':
+      '「スマホで確認」を選び、確認用QRを読む。アドレスはその後、別のタブで開く。');
+    // Bring the next action into view only when the checked address changes.
+    if(newAddress && !direct && !saved)requestAnimationFrame(()=>{
+      if(!get('networkHandoff').hidden)get('copyHandoff').scrollIntoView({block:'nearest'});
+    });
+  }
+  function renderNetwork(data) {
+    if(!['idle','connecting','ready','failed','cancelled','expired'].includes(data.state))throw Error('response');
+    if (networkUncertain || data.saved) status('finishStatus','');
+    networkState=data;networkUncertain=false;get('networkRefresh').hidden=true;
+    networkExpiresAt=performance.now()+Math.max(0,Number(data.remainingSeconds)||0)*1000;
+    const remaining=setupRemaining();status('setupRemaining',phrase('残り {minutes}分{seconds}秒',{minutes:Math.floor(remaining/60),seconds:remaining%60}));
+    if(data.passwordConfigured!==setupPasswordConfigured)setupPasswordState(!!data.passwordConfigured);
+    if(!setupChoice && data.operationId && ['connecting','ready'].includes(data.state))
+      chooseSetup(data.mode==='direct-sensor'?'direct-sensor':'home');
+    if(data.operationId && data.operationId!==networkOperation) {
+      if(networkAttemptDraft==null || networkUseSavedAttempt) {
+        get('networkSsid').value=data.ssid || '';get('networkPassword').value='';
+      }
+      networkOperation=data.operationId;
+      networkCheckedDraft=networkAttemptDraft ?? networkDraft;
+      networkAttemptDraft=null;
+    }
+    const messages={idle:'ネットワーク名とWi-Fiのパスワードを入力してください。',
+      connecting:'Wi-Fiへの接続を確認中…（最大20秒）',ready:data.mode==='direct-sensor'?'直結Wi-Fiへの接続を確認しました。':'ESP32がルーターに接続できました。設定はまだ保存されていません。',
+      cancelled:'接続確認を中止しました。入力してやり直せます。',expired:'設定時間が終了しました。BOOTを5秒押して離し、ESP32の設定用Wi-Fiにつなぎ直してページを再読み込みしてください。'};
+    const reasons={authentication:'認証できませんでした。ネットワーク名とWi-Fiのパスワードを確認してください。',
+      not_found:'接続先が見つかりません。2.4 GHzのWi-Fi名と電源を確認してください。',
+      dhcp:'IPアドレスを取得できませんでした。ルーターを確認してやり直してください。',
+      timeout:'時間内に接続できませんでした。Wi-Fi名・パスワード・ルーターを確認してください。',
+      address:'家庭のWi-Fiと本体の設定用Wi-Fiのアドレスが重複しています。接続先を変更してください。',
+      connection:'接続が切れました。もう一度、接続を確認してください。',
+      direct:'1台目の直結Wi-Fiを選んでください。'};
+    const dirty=data.state==='ready' && networkCheckedDraft!==networkDraft;
+    status('networkStatus',dirty?'入力が変わりました。もう一度「接続を確認」を押してください。':data.state==='failed'
+      ? reasons[data.reason] || reasons.connection : messages[data.state],data.state==='connecting');
+    if(data.saved) {
+      networkUncertain=false;networkSaving=false;get('networkPassword').value='';
+      get('setupRemaining').hidden=get('setupIntro').hidden=true;entry('');
+      if(data.mode==='direct-host') {
+        if(setupChoice!=='direct-host')chooseSetup('direct-host');
+        status('directStatus','直結用Wi-Fiを開始しました。');
+      }
+      networkHandoff(data,true);
+      get('handoffTitle').focus();
+    } else if (stationChoice() && data.state==='ready' && !dirty && data.operationId) {
+      networkHandoff(data,false);
+    } else if (setupChoice!=='direct-host' || !remaining) {
+      clearHandoff();
+    }
+    updateNetworkControls();
+  }
+  function scheduleNetwork() {
+    clearTimeout(networkTimer);
+    if(setupActive && !networkState?.saved && !networkSaving && !networkUncertain && networkState?.state!=='expired')
+      networkTimer=setTimeout(loadNetwork,networkState?.state==='connecting'?1000:5000);
+  }
+  async function loadNetwork() {
+    if(!setupActive || networkReading || networkState?.saved)return;
+    networkReading=true;const revision=networkUiRevision;
+    try {
+      const response=await request('/api/setup/network',{headers:setupHeaders,signal:requestTimeout(5000)});
+      if(revision!==networkUiRevision || !setupActive)return;
+      if(!response.ok)throw Error('connection');
+      const data=await response.json();
+      if(revision===networkUiRevision)renderNetwork(data);
+    } catch {
+      if(revision===networkUiRevision)status('networkStatus',setupRemaining()===0
+        ?'設定時間が終了した場合は、BOOTを5秒押して離し、Wi-Fiにつなぎ直してページを再読み込みしてください。'
+        :'本体との接続を待っています。ESP32の設定用Wi-Fiにつないだままお待ちください。',setupRemaining()>0);
+    } finally {networkReading=false;scheduleNetwork();}
+  }
+  async function testNetwork(useSaved) {
+    if(networkBusy || networkState?.state==='connecting' || !setupPasswordConfigured || !stationChoice())return;
+    const ssid=get('networkSsid').value,password=get('networkPassword').value,bytes=new TextEncoder();
+    if(!useSaved && (!bytes.encode(ssid).length || bytes.encode(ssid).length>32)) {
+      status('networkStatus','ネットワーク名を確認してください（最大32バイト）。');return;
+    }
+    const size=bytes.encode(password).length;
+    if(!useSaved && !((size>=8 && size<=63) || /^[0-9a-fA-F]{64}$/.test(password))) {
+      status('networkStatus','Wi-Fiのパスワードを確認してください。');return;
+    }
+    const direct=setupChoice==='direct-sensor';
+    if(direct && !/^mamorimi-direct-[0-9a-f]{6}$/.test(ssid)) {
+      status('networkStatus','1台目に表示されたSSIDを入力してください。');return;
+    }
+    const revision=++networkUiRevision;networkBusy=true;networkUncertain=false;
+    networkAttemptDraft=networkDraft;networkUseSavedAttempt=useSaved;networkCheckedDraft=-1;
+    clearTimeout(networkTimer);clearHandoff();status('finishStatus','');
+    status('networkStatus','接続確認を開始しています…',true);updateNetworkControls();
+    try {
+      const response=await request('/api/setup/network',{method:'POST',headers:setupHeaders,
+        body:JSON.stringify(useSaved?{useSaved:true}:direct?{ssid,password,direct:true}:{ssid,password}),signal:requestTimeout(5000)});
+      if(revision!==networkUiRevision)return;
+      if(response.status!==202 && response.status!==409)throw Error('connection');
+      if(response.status===202) {const data=await response.json();if(revision===networkUiRevision)renderNetwork(data);}
+    } catch {if(revision===networkUiRevision)status('networkStatus','開始状況を確認しています。ESP32の設定用Wi-Fiへの接続を維持してください。',true);}
+    finally {networkBusy=false;updateNetworkControls();loadNetwork();scheduleNetwork();}
+  }
+  get('networkForm').addEventListener('submit',event=>{event.preventDefault();testNetwork(false);});
+  get('networkUseSaved').addEventListener('click',()=>testNetwork(true));
+  for(const id of ['networkSsid','networkPassword'])get(id).addEventListener('input',()=>{
+    networkDraft++;networkCheckedDraft=-1;clearHandoff();status('finishStatus','');
+    if(networkState?.state==='ready')status('networkStatus','入力が変わりました。もう一度「接続を確認」を押してください。');
+    updateNetworkControls();
+  });
+  async function cancelNetwork() {
+    if(networkBusy || !networkState?.operationId)return false;
+    networkBusy=true;++networkUiRevision;clearTimeout(networkTimer);updateNetworkControls();
+    try {
+      const response=await request('/api/setup/network/cancel',{method:'POST',headers:setupHeaders,
+        body:JSON.stringify({operationId:networkState.operationId}),signal:requestTimeout(5000)});
+      if(!response.ok)throw Error('connection');
+      renderNetwork(await response.json());get('networkPassword').value='';return true;
+    } catch {status('networkStatus','中止結果を確認しています。ESP32の設定用Wi-Fiへの接続を維持してください。',true);}
+    finally {networkBusy=false;updateNetworkControls();loadNetwork();}
+    return false;
+  }
+  get('networkCancel').addEventListener('click',cancelNetwork);
+  get('finish').addEventListener('click',async()=>{
+    if(get('finish').disabled || !networkState?.operationId)return;
+    networkBusy=networkSaving=true;++networkUiRevision;clearTimeout(networkTimer);updateNetworkControls();
+    status('finishStatus','保存しています…',true);
+    try {
+      const response=await request('/api/setup/finish',{method:'POST',headers:setupHeaders,
+        body:JSON.stringify({operationId:networkState.operationId,revision:networkState.revision}),signal:requestTimeout(5000)});
+      if(!response.ok) {
+        status('finishStatus',response.status===409?'接続状態が変わりました。もう一度、接続を確認してください。':'保存できませんでした。もう一度お試しください。');
+        if (response.status===409) { networkCheckedDraft=-1;clearHandoff(); }
+      } else renderNetwork(await response.json());
+    } catch {
+      networkUncertain=true;get('networkRefresh').hidden=false;
+      status('finishStatus','保存結果が不明です。ESP32の設定用Wi-Fiにつながっていれば「保存結果を再確認」を押してください。切れた場合はパソコンの手順4へ。');
+    } finally {networkBusy=networkSaving=false;updateNetworkControls();if(!networkUncertain)loadNetwork();}
+  });
+  get('networkRefresh').addEventListener('click',()=>loadNetwork());
+  setInterval(()=>{
+    if(!setupActive || !networkExpiresAt || networkState?.saved)return;
+    const remaining=setupRemaining();status('setupRemaining',phrase('残り {minutes}分{seconds}秒',{minutes:Math.floor(remaining/60),seconds:remaining%60}));
+    updateNetworkControls();
+  },1000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible' && setupActive)loadNetwork();});
+  addEventListener('pagehide',()=>{get('networkPassword').value='';clearTimeout(networkTimer);});
+
+  const telegramMessages = {
+    ready: '', working: 'Telegramに接続中…',
+    saved: '登録したTelegramのチャットを開き、「状態を確認」を押してください。',
+    waiting: '開始を確認できません。下のBot名を確かめ、リンクからTelegramを開き直してください。Botが違う場合は「取り消す」からトークンを入れ直せます。',
+    sent: 'Telegramがテストを受け付けました。チャットで受信を確認してください。',
+    expired: '登録の有効時間が過ぎました。最初から登録してください。',
+    token: 'Botトークンが無効です。BotFatherで確認してください。',
+    tokenFormat: 'BotFatherから発行されたトークンを貼り付けてください。',
+    webhook: 'このBotにはWebhookが設定されています。見守り専用のBotを作って登録してください。',
+    conflict: 'このBotは別のアプリが使用中です。見守り専用のBotを登録してください。',
+    clock: '本体の時刻を同期できません。テザリングのインターネット接続を確認してください。',
+    network: 'Telegramへ接続できません。テザリングのインターネット接続を確認して再試行してください。',
+    telegram: 'Telegramが要求を受け付けませんでした。Botが通知先で使えるか確認してください。',
+    rate: 'Telegramへの要求が続いています。少し時間をおいて再試行してください。',
+    response: 'Telegramからの応答を読めませんでした。再試行してください。',
+    storage: '通知先を本体に保存できませんでした。',
+    device: '本体で処理できませんでした。設定を開き直して状態を確認してください。',
+    unavailable: '本体でTelegram設定を開けませんでした。',
+    saved_preview_failed: '通知先を変更しましたが、変更前のチャットへの予告を送れませんでした。旧チャットは受信できない状態です。'
+  };
+  let telegramRevision = 0, telegramTimer;
+  const chatLabel = kind => kind === 'group' ? 'グループ' : '個人チャット';
+
+  function showTelegram(state, confirmed) {
+    get('tgControls').disabled = state.busy;
+    get('tgLanguageFields').disabled = state.busy;
+    get('tgLanguage').value = languages.includes(state.language) ? state.language : 'ja';
+    get('remoteRequest').textContent = state.savedBot ? '/request@' + state.savedBot : '/request';
+    if (confirmed) get('remoteDetails').open = false;
+    const idle = state.phase === 'idle';
+    const registration = confirmed ? '通知先を登録しました' : '登録済み';
+    status('tgRegistered', state.configured
+      ? phrase('{registration}　@{bot} ／ {chat}',{registration:phrase(registration),bot:state.savedBot,chat:phrase(chatLabel(state.savedKind))})
+      : '通知先は未登録です');
+    get('tgStart').hidden = !idle;
+    get('tgSavedActions').hidden = !state.configured;
+    get('tgFirstHelp').hidden = !!state.configured;
+    get('tgPrivacy').hidden = !state.configured;
+    status('tgBotFormLabel', state.configured ? 'Botを変更' : '1. Botを登録');
+    if (confirmed) get('tgNewBot').open = false;
+    else if (!state.configured && idle) get('tgNewBot').open = true;
+    get('tgInvite').hidden = state.phase !== 'waiting';
+    get('tgGroupChoice').hidden = !state.configured || state.phase !== 'waiting';
+    get('tgRetry').hidden = state.phase !== 'found';
+    get('tgReview').hidden = state.phase !== 'review';
+    get('tgCancel').hidden = idle;
+    if (state.phase === 'waiting') {
+      const bot = 'https://t.me/' + encodeURIComponent(state.bot);
+      const nonce = encodeURIComponent(state.nonce);
+      status('tgVerifiedBot', phrase('確認したBot：@{bot}', {bot:state.bot}));
+      status('tgChooseTitle', state.configured ? '1. 通知先を選ぶ' : '2. 自分のチャットでBotを開始する');
+      status('tgTestTitle', state.configured ? '2. テスト通知を送る' : '3. テスト通知を送る');
+      get('tgPrivateLink').href = bot + '?start=' + nonce;
+      if (state.configured) get('tgGroupLink').href = bot + '?startgroup=' + nonce;
+      else get('tgGroupLink').removeAttribute('href');
+    } else {
+      status('tgVerifiedBot','');
+      get('tgPrivateLink').removeAttribute('href');
+      get('tgGroupLink').removeAttribute('href');
+    }
+    const reviewing = state.phase === 'review';
+    if (reviewing) {
+      const group = state.kind === 'group';
+      status('tgReviewTitle', state.configured ? '3. 受信を確認して登録する' : '4. 受信を確認して登録する');
+      status('tgCandidate', group
+        ? 'Telegramで、通知が届いたグループの種類が「非公開」であることを確認してください。'
+        : '自分の個人チャットでテスト通知の受信を確認してください。');
+      status('tgConfirm', group ? '非公開と受信を確認して登録' : '受信を確認して登録');
+    }
+    status('tgStatus', reviewing && state.status === 'sent' ? '' : telegramMessages[state.status] ?? '', state.busy);
+    const change = state.change;
+    const label = event => ({first:'初回登録', completed:'通知先を変更', preview_failed:'通知先を変更（旧チャットへの予告失敗）',
+      save_failed:'通知先の保存に失敗'}[event] || '通知先の変更');
+    if (change) {
+      const when = Number(change.utc) > 0
+        ? phrase('{date}（JST）',{date:new Date((Number(change.utc) + 9 * 3600) * 1000).toISOString().slice(0, 16).replace('T', ' ')})
+        : phrase('時刻未同期');
+      status('tgChange', phrase('{event}：{when}{warning}　記録 {count}件', {
+          event:phrase(label(change.event)),when,count:change.count,
+          warning:phrase(change.result === 'failed' ? '　旧チャットへの予告は送信できませんでした。' : '')
+        }));
+    } else {
+      status('tgChange', '');
+    }
+  }
+
+  async function telegramRequest(command) {
+    if (!signedIn || get('telegramSettings').hidden) return;
+    const revision = telegramRevision;
+    clearTimeout(telegramTimer);
+    telegramTimer = undefined;
+    get('tgControls').disabled = true;
+    get('tgLanguageFields').disabled = true;
+    const changingLanguage = command?.startsWith('language ');
+    const message = changingLanguage ? 'tgLanguageStatus' : 'tgStatus';
+    const label = changingLanguage ? '言語を保存中…'
+      : command ? telegramMessages.working : localizedText.get(get('tgStatus')) || '本体に通知先の登録状況を確認中…';
+    const active = () => revision === telegramRevision;
+    const done = progress(message, label, '本体からの応答を待っています…', active);
+    try {
+      const response = await request('/api/telegram', {
+        method: command ? 'POST' : 'GET', headers: viewerHeaders, body: command
+      });
+      if (revision !== telegramRevision) return;
+      if (response.status === 403) {
+        status(message, 'パスワードでログインし直してください。');
+        return;
+      }
+      const data = await response.json();
+      if (revision !== telegramRevision) return;
+      if (data.error === 'state') {
+        telegramTimer = setTimeout(() => telegramRequest(command), 300);
+        return;
+      }
+      if (!response.ok) {
+        get('tgControls').disabled = get('tgLanguageFields').disabled = false;
+        status(message, changingLanguage ? '言語を保存できませんでした。もう一度お試しください。'
+          : telegramMessages[data.error] ?? telegramMessages.device);
+        return;
+      }
+      const confirmedChange = command === 'confirm' && (data.status === 'saved' || data.status === 'saved_preview_failed');
+      if (changingLanguage && !languages.includes(data.language)) throw new Error('language');
+      showTelegram(data, confirmedChange);
+      if (changingLanguage) status('tgLanguageStatus', '✅ 次のTelegram通知と返信から適用します。');
+      if (data.busy) telegramTimer = setTimeout(telegramRequest, 900);
+    } catch {
+      if (active()) {
+        get('tgControls').disabled = get('tgLanguageFields').disabled = false;
+        status(message, changingLanguage ? '言語を保存できませんでした。もう一度お試しください。'
+          : '本体との通信が途切れました。設定を開き直して確認してください。');
+      }
+    } finally {
+      done();
+      if (active() && telegramTimer && get('tgControls').disabled) get('tgStatus').dataset.pending = true;
+    }
+  }
+
+  get('tgTokenForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const input = get('tgToken');
+    const token = input.value.trim();
+    if (!/^[0-9]+:[A-Za-z0-9_-]+$/.test(token)) {
+      status('tgStatus', telegramMessages.tokenFormat);
+      return;
+    }
+    input.value = '';
+    telegramRequest('begin ' + token);
+  });
+  get('tgControls').addEventListener('click', event => {
+    const command = event.target.closest('[data-tg-command]')?.dataset.tgCommand;
+    if (command) telegramRequest(command);
+  });
+
+  get('tgLanguageForm').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!get('tgLanguageFields').disabled) telegramRequest('language ' + get('tgLanguage').value);
+  });
+
+  let remoteCandidate = '';
+  async function remoteRequest(command) {
+    if (!signedIn || get('telegramSettings').hidden || get('remoteRefresh').disabled) return;
+    const revision = telegramRevision;
+    const current = () => revision === telegramRevision;
+    get('remoteRefresh').disabled = get('remoteFields').disabled = get('remoteMenu').disabled = get('remoteDisplayFields').disabled = true;
+    const displayChange = command?.startsWith('display ');
+    const done = progress('remoteStatus', displayChange ? '表示を保存中…' : command ? '遠隔設定を保存中…' : '遠隔操作の状態を確認中…', '本体からの応答を待っています…', current);
+    try {
+      const response = await request('/api/telegram/remote', {
+        method: command ? 'POST' : 'GET', headers: viewerHeaders, body:command
+      });
+      if (!current()) return;
+      if (response.status === 403) { status('remoteStatus', 'パスワードでログインし直してください。'); return; }
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (!current()) return;
+      if (data.error) throw new Error();
+      get('remoteEnabled').checked = data.enabled;
+      get('remoteMenu').disabled = !data.paired;
+      get('remoteFamily').hidden = !(data.group && data.enabled);
+      get('remoteFields').disabled = !data.paired;
+      get('remoteDisplay').value = data.statusBrief === false ? 'detail' : 'brief';
+      get('remoteDisplayFields').disabled = false;
+      get('remoteUsers').replaceChildren();
+      for (const id of data.users) {
+        const row = document.createElement('li');
+        row.append(document.createTextNode('Telegram ID ' + id + ' '));
+        const button = document.createElement('button');
+        button.type = 'button'; setText(button, '解除'); button.dataset.removeUser = id;
+        row.append(button); get('remoteUsers').append(row);
+      }
+      remoteCandidate = data.candidate;
+      status('remoteCandidate', data.candidate ? phrase('操作申請　{name}（ID {id}）',{name:data.name || '',id:data.candidate}) : '操作申請はありません。');
+      get('remoteApprove').disabled = !data.candidate || data.users.length >= 4;
+      const states = {ready:data.enabled ? 'Telegramからの操作を受け付けています。' : '状態確認を受け付けています。設定変更はオフです。', starting:'Telegramの受信を開始しています。しばらくして状態を確認してください。',
+        clock:'本体の時刻同期待ちです。', rate:'Telegramの利用制限に合わせて待機中です。', conflict:'このBotを使う別の受信処理と競合しています。'};
+      status('remoteStatus', displayChange ? '✅ 表示を保存しました。次の状態確認から反映します。' : command === 'menu' ? '操作ボタンの送信を受け付けました。Telegramを確認してください。' : !data.paired ? '先にTelegramの通知先を登録してください。'
+        : states[data.state] || 'Telegramへの再接続しています。インターネット接続を確認してください。');
+    } catch {
+      if (current()) { get('remoteFields').disabled = false; status('remoteStatus', '保存または取得ができませんでした。通知先と申請の期限を確認して、状態を取得し直してください。'); }
+    } finally {
+      done();
+      if (current()) get('remoteRefresh').disabled = false;
+    }
+  }
+  get('remoteDetails').addEventListener('toggle', () => { if (get('remoteDetails').open) remoteRequest(); });
+  get('remoteRefresh').addEventListener('click', () => remoteRequest());
+  get('remoteMenu').addEventListener('click', () => remoteRequest('menu'));
+  get('remoteDisplayForm').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!get('remoteDisplayFields').disabled) remoteRequest('display ' + get('remoteDisplay').value);
+  });
+  get('remoteForm').addEventListener('submit', event => {
+    event.preventDefault();
+    remoteRequest(get('remoteEnabled').checked ? 'enable' : 'disable');
+  });
+  get('remoteApprove').addEventListener('click', () => { if (remoteCandidate) remoteRequest('approve ' + remoteCandidate); });
+  get('remoteUsers').addEventListener('click', event => {
+    const id = event.target.closest('[data-remove-user]')?.dataset.removeUser;
+    if (id) remoteRequest('remove ' + id);
+  });
+
+  const signalNames = ['横切り','動き','呼吸の候補'];
+  const countFields = ['walk','motion','breath'];
+  const ruleTime = minute => String(Math.floor(minute / 60)).padStart(2,'0') + ':' + String(minute % 60).padStart(2,'0');
+  const minuteOf = value => value ? Number(value.slice(0,2))*60 + Number(value.slice(3,5)) : -1;
+  const ruleRange = (a,b) => a===b ? translate('終日（日本時間）') :
+    ruleTime(a)+'〜'+(b<a ? translate('翌日') : '')+ruleTime(b);
+  const durationText = minutes => [
+    minutes >= 60 ? translate(phrase('{n}時間',{n:Math.floor(minutes/60)})) : '',
+    minutes%60 ? translate(phrase('{n}分',{n:minutes%60})) : ''
+  ].filter(Boolean).join(' ');
+  const inside = (t,a,b) => a<=b ? a<=t && t<b : t>=a || t<b;
+  let notificationData = null, ruleRequest = 0;
+  function signalText(mask, counts) {
+    return signalNames.map((name,i) => mask & (1<<i) ?
+      translate(name)+(counts ? ' '+translate(phrase('{n}回',{n:counts[countFields[i]]})) : '') : '').filter(Boolean).join(' / ');
+  }
+  function showSchedule(id,a,b) {
+    const custom = a!==b;
+    get(id+'Period').value = !custom?'all':a===360 && b===720?'morning':'custom';
+    get(id+'Start').value = ruleTime(custom?a:360);
+    get(id+'End').value = ruleTime(custom?b:720);
+  }
+  function readSchedule(id,v) {
+    const period=get(id+'Period').value, custom=period==='custom';
+    get(id+'StartPair').hidden=!custom;
+    const a=v[id+'Start']=custom?minuteOf(get(id+'Start').value):period==='morning'?360:0;
+    const b=v[id+'End']=custom?minuteOf(get(id+'End').value):period==='morning'?720:0;
+    if (a<0 || b<0 || (custom && a===b)) return '開始と終了を変えるか、「終日」を選んでください。';
+    if (id==='sum') return '';
+    const paused = get(id+'Exclude').checked;
+    get(id+'FromPair').hidden = get(id+'SkipNote').hidden = !paused;
+    const from=v[id+'From']=paused?minuteOf(get(id+'From').value):0;
+    const to=v[id+'To']=paused?minuteOf(get(id+'To').value):0;
+    if (paused && (from<0 || to<0 || from===to)) return '除外の開始と終了を別の時刻にしてください。';
+    if (a!==b && v[id]) {
+      let usable=0;
+      for (let i=a;i!==(b%1440);i=(i+1)%1440) if(!inside(i,from,to)) ++usable;
+      if (!usable) return '見守る時間がすべて除外されています。';
+      if (id==='idle' && v.streak>usable) return '終日にするか、時間を短くしてください。';
+    }
+    return '';
+  }
+
+  // A daily pause may extend a 72-hour condition over more than three dates.
+  function idleExample(v) {
+    const a=v.idleFrom,b=v.idleTo;
+    const allDay=v.idleStart===v.idleEnd;
+    let start=allDay?450:v.idleStart;
+    if (inside(start,a,b)) start=b;
+    const untilPause=(a-start+1440)%1440, available=1440-(b-a+1440)%1440;
+    const pauses=Math.max(0,Math.floor((v.streak-untilPause)/available)+1);
+    const finish=start+v.streak+pauses*(1440-available);
+    if (!allDay && finish-start >= (v.idleEnd-start+1440)%1440) return '';
+    const days=Math.floor(finish/1440);
+    const day=days===0?'今日':days===1?'明日':phrase('{n}日後',{n:days});
+    return phrase('例　今日{start}を最後に反応がなければ、{day} {end}に通知します。',{
+      start:ruleTime(start),day,end:ruleTime(finish%1440)
+    });
+  }
+
+  function reviewRules() {
+    if (!notificationData) return;
+    const data=notificationData;
+    status('previousRules',data.legacy ? phrase('{when} · {counts} · {signals}の反応なし 合計{total}分／連続{streak}分 · {mode}',{
+      when:ruleRange(data.hitStart,data.hitEnd),counts:signalText(data.oldCounts,data)||'—',
+      signals:signalText(data.oldMask),total:data.quiet,streak:data.oldStreak,
+      mode:translate(data.all?'すべて満たす':'どれかを満たす')
+    }):'');
+    const totals=[];
+    if (!data.legacy && (data.active & 1)) totals.push(signalText(data.hitMask,{
+      walk:data.walkNow,motion:data.motionNow,breath:data.breathNow
+    }));
+    if (data.active & 2) totals.push(translate(phrase('連続 {duration}',{
+      duration:durationText(Math.floor(data.streakNow/60)) || translate(phrase('{n}分',{n:0}))
+    })));
+    status('ruleTotals',totals.length?phrase('現在の集計 · {totals}',{totals:totals.join(' · ')}):'');
+    const v={v:4,rev:notificationData.rev,confirm:+get('ruleMigrate').checked,
+      hit:+get('hitEnabled').checked,idle:+get('idleEnabled').checked,summary:+get('ruleSummary').checked};
+    const repeat=get('hitRepeat').value;
+    get('repeatCustom').hidden=repeat!=='custom';
+    v.repeat=repeat==='custom'?get('repeatMinutes').valueAsNumber:Number(repeat);
+    const badRepeat=!Number.isInteger(v.repeat) || v.repeat>4320 || v.repeat<(repeat==='custom'?1:0);
+    status('repeatHelp',repeat==='0'?'どれかが指定回数に達したら、その時間帯に1回だけ通知します。':
+      '通知後は指定した間隔を空け、新しい反応をゼロから数えます。');
+    const own=get('idleDuration').value==='custom';
+    get('idleCustom').hidden=!own;
+    const hours=get('idleHours').valueAsNumber, minutes=get('idleMinutes').valueAsNumber;
+    v.streak=own?hours*60+minutes:Number(get('idleDuration').value);
+    const badDuration=own && (!Number.isInteger(hours)||!Number.isInteger(minutes)||hours<0||minutes<0||
+                                minutes>59||v.streak<1||v.streak>4320);
+    let valid=true;
+    for (const id of ['hit','idle']) {
+      let mask=0, badCount=false;
+      for (let i=0; i<3; ++i) {
+        const selected=get(id+'Signal'+i).checked;
+        if (selected) mask|=1<<i;
+        if (id==='hit') {
+          const input=get('need'+i);
+          input.disabled=!selected;
+          const n=input.valueAsNumber;
+          if (!Number.isInteger(n) || n<1 || n>10000) {
+            if (selected) badCount=true;
+            v[countFields[i]]=1;
+          } else v[countFields[i]]=n;
+        }
+      }
+      v[id+'Mask']=mask;
+      let error=readSchedule(id,v);
+      if (v[id] && !mask) error='使う反応を1つ以上チェックしてください。';
+      if (id==='hit' && badRepeat) error='再通知の間隔は1〜4320分の整数で指定してください。';
+      if (badCount) error='回数は1〜10000の整数で指定してください。';
+      if (id==='idle' && badDuration) error='1分〜72時間で設定してください。分は0〜59です。';
+      status(id+'Error',error);
+      if (error) valid=false;
+      const a=v[id+'Start'], b=v[id+'End'], from=v[id+'From'], to=v[id+'To'];
+      const exclusion=from===to?'':phrase('（{range}は除外）',{range:ruleRange(from,to)});
+      const info={when:ruleRange(a,b),exclude:exclusion,signals:signalText(mask,id==='hit'?v:null),duration:durationText(v.streak)};
+      const text=id==='hit' && v.repeat && !badRepeat ?
+        phrase((mask & (mask-1)) ?
+          '{when}、{signals} のいずれかで通知。{wait}後から数え直します。{exclude}' :
+          '{when}、{signals} で通知。{wait}後から数え直します。{exclude}',{...info,wait:durationText(v.repeat)}) :
+        id==='hit'?phrase((mask & (mask-1)) ?
+        '{when}、{signals} のいずれかに達したら1回通知。{exclude}':
+        '{when}、{signals} に達したら1回通知。{exclude}',info):
+        phrase('{when}、{signals} の反応が{duration}なければ1回通知。{exclude}',info);
+      status(id+'Preview',error?'':v[id]?text:!mask?'オフ':phrase('オフ · {text}',{text}));
+      if (id==='idle') status('idleExample',!error && v.idle && from!==to?idleExample(v):'');
+    }
+    let summaryError=readSchedule('sum',v);
+    if (v.summary && !(v.hitMask | v.idleMask)) summaryError='使う反応を1つ以上チェックしてください。';
+    status('summaryPreview',v.summary && !summaryError?ruleRange(v.sumStart,v.sumEnd):'');
+    status('summaryError',summaryError);
+    return valid && !summaryError ? v : null;
+  }
+
+  function renderRules(data) {
+    if(data.v!==4 || !data.rev || !Number.isInteger(data.repeat) || data.repeat<0 || data.repeat>4320) throw new Error();
+    notificationData=data;
+    for(const id of ['hit','idle']) {
+      get(id+'Enabled').checked=!!data[id];
+      showSchedule(id,data[id+'Start'],data[id+'End']);
+      const paused=data[id+'From']!==data[id+'To'];
+      get(id+'Exclude').checked=paused;
+      get(id+'From').value=ruleTime(paused?data[id+'From']:120);
+      get(id+'To').value=ruleTime(paused?data[id+'To']:180);
+      for(let i=0;i<3;++i) get(id+'Signal'+i).checked=!!(data[id+'Mask'] & (1<<i));
+    }
+    countFields.forEach((key,i)=>get('need'+i).value=data[key]);
+    const repeat=get('hitRepeat');
+    repeat.value=String(data.repeat);
+    if (!repeat.value) repeat.value='custom';
+    get('repeatMinutes').value=data.repeat || 5;
+    const preset=get('idleDuration');
+    preset.value=String(data.streak);
+    if(!preset.value) preset.value='custom';
+    get('idleHours').value=Math.floor(data.streak/60);
+    get('idleMinutes').value=data.streak%60;
+    get('ruleSummary').checked=!!data.summary;
+    showSchedule('sum',data.sumStart,data.sumEnd);
+    get('ruleMigrate').checked=false;
+    get('confirmMigration').hidden=get('ruleLegacy').hidden=!data.legacy;
+    get('rulePair').hidden=!!data.paired;
+    status('ruleState',!data.paired?'Telegramの通知先を登録してください':!data.enabled?'自動通知：オフ':
+      !data.clock?'時刻同期待ち':data.travelUntil?'旅行中は無反応の通知を休止します。':'自動通知：オン');
+    status('ruleDelivery',data.delivery==='accepted'?'直近の自動通知は✅ Telegram受付済み。':
+      data.delivery==='queued'||data.delivery==='sending'?'自動通知を送信中です。':
+      data.delivery==='none'?'':'直近の自動通知の送信に失敗しました。');
+    reviewRules();
+  }
+
+  async function notificationRequest(values) {
+    if (!signedIn || get('notificationSettings').hidden) return;
+    const revision=telegramRevision, seq=++ruleRequest;
+    const current=()=>revision===telegramRevision && seq===ruleRequest;
+    const message=values?'ruleStatus':'ruleState';
+    get('ruleFields').disabled=true;
+    get('ruleReload').hidden=true;
+    const done=progress(message,values?'通知設定を保存中…':'通知設定を読み込み中…','本体からの応答を待っています…',current);
+    try {
+      const response=await request('/api/notification/rules',{
+        method:values?'POST':'GET',headers:viewerHeaders,body:values?JSON.stringify(values):undefined
+      });
+      if (!current()) return;
+      if (response.status===409) {
+        get('ruleReload').hidden=false;
+        status(message,'別の画面で設定が変わりました。読み直してください。');
+        return;
+      }
+      if (response.status===400) {
+        status(message,'通知設定の入力内容を確認してください。');
+        return;
+      }
+      if (!response.ok) throw new Error();
+      const data=await response.json();
+      if (!current()) return;
+      renderRules(data);
+      get('ruleFields').disabled=false;
+      status('ruleStatus',values?'✅ 通知設定を保存しました。':'');
+    } catch {
+      if (current()) {
+        status(message,'通知設定を取得または保存できませんでした。');
+        get('ruleReload').hidden=false;
+      }
+    } finally {
+      done();
+      if (current() && values) get('ruleFields').disabled=false;
+    }
+  }
+  get('ruleReload').addEventListener('click',()=>notificationRequest());
+  get('ruleDetails').addEventListener('toggle',()=>{
+    if(get('ruleDetails').open) notificationRequest();
+  });
+  get('rulesForm').addEventListener('input',()=>{
+    reviewRules();
+    status('ruleStatus','選択を変更しました。「通知設定を保存」で反映します。');
+  });
+  get('rulesForm').addEventListener('submit',event=>{
+    event.preventDefault();
+    if (get('ruleFields').disabled) return;
+    const v=reviewRules();
+    if (!v) {
+      status('ruleStatus','通知設定の入力内容を確認してください。');
+      return;
+    }
+    if (notificationData.legacy && !v.confirm) {
+      status('ruleStatus','切り替える前に、以前の設定との違いを確認してください。');
+      return;
+    }
+    notificationRequest(v);
+  });
+
+  const travelDate = until => new Date((until + 9 * 3600) * 1000).toISOString().slice(0, 16);
+  function showTravelState(until) {
+    const text = until ? phrase('🧳 旅行モード：オン · 再開 {date}（日本時間）',{date:travelDate(until).replace('T', ' ')}) : '';
+    status('travelIndicator', text || '旅行モード：オフ');
+    status('travelState', text || '旅行モード：オフ');
+    get('travelEnd').hidden = !until;
+    status('travelSave', until ? '再開日時を保存' : '旅行モードを開始');
+  }
+
+  let travelRevision = 0;
+  async function travelRequest(values) {
+    if (!signedIn || get('notificationSettings').hidden || get('travelRefresh').disabled) return;
+    if (values && (!travelRevision || get('travelFields').disabled)) return;
+    if (!values) travelRevision = 0;
+    const revision = telegramRevision;
+    const current = () => revision === telegramRevision;
+    get('travelRefresh').disabled = get('travelFields').disabled = true;
+    const message = values ? '保存中…' : '旅行モードの設定を取得中…';
+    const done = progress('travelStatus', message, '本体からの応答を待っています…', current);
+    try {
+      const response = await request(values ? '/api/notification/travel' : '/api/notification/rules', {
+        method: values ? 'POST' : 'GET', headers: viewerHeaders, body: values ? JSON.stringify({...values, rev:travelRevision}) : undefined
+      });
+      if (!current()) return;
+      if (response.status === 403) {
+        status('travelStatus', 'パスワードでログインし直してください。');
+        return;
+      }
+      if (response.status === 400) {
+        status('travelStatus', '日本時間で、現在より後の再開日時を指定してください。');
+        return;
+      }
+      if (response.status === 409) {
+        const {error} = await response.json();
+        if (!current()) return;
+        if (error === 'clock') {
+          status('travelStatus', '本体の時刻を同期中です。インターネット接続を確認して、もう一度保存してください。');
+        } else {
+          travelRevision = 0;
+          status('travelStatus', '別の画面で設定が変わりました。読み直してください。');
+        }
+        return;
+      }
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (!current()) return;
+      if (data.error || !Number.isInteger(data.rev) || data.rev < 1) throw new Error();
+      travelRevision = data.rev;
+      showTravelState(data.travelUntil);
+      get('travelWhen').value = data.travelUntil ? travelDate(data.travelUntil) : '';
+      get('travelAnnounce').checked = data.travelAnnounce;
+      get('travelSave').disabled = !data.clock;
+      status('travelStatus', !data.clock ? '本体の時刻同期を待っています。同期後に「読み直す」を押してください。'
+        : values ? data.travelUntil ? '✅ 旅行モードを保存しました。' : '動きなしの計時を再開しました。' : '');
+      get('travelFields').disabled = false;
+    } catch {
+      if (current()) status('travelStatus', '設定を取得または保存できませんでした。「読み直す」で状態を確認してください。');
+    } finally {
+      done();
+      if (current()) {
+        get('travelRefresh').disabled = false;
+        if (values && travelRevision) get('travelFields').disabled = false;
+      }
+    }
+  }
+  get('travelDetails').addEventListener('toggle', () => {
+    if (get('travelDetails').open) travelRequest();
+  });
+  get('travelRefresh').addEventListener('click', () => travelRequest());
+  get('travelForm').addEventListener('submit', event => {
+    event.preventDefault();
+    if (get('travelFields').disabled) return;
+    const until = Date.parse(get('travelWhen').value + '+09:00') / 1000;
+    if (!Number.isInteger(until) || until <= 0 || until > 4294967295) {
+      status('travelStatus', '再開する日付と時刻を指定してください。');
+      return;
+    }
+    travelRequest({until, announce:get('travelAnnounce').checked});
+  });
+  get('travelEnd').addEventListener('click', () => travelRequest({until:0, announce:false}));
+
+  function showEntry(state) {
+    if (state.setup) {
+      setupActive=true;get('setup').hidden=false;
+      if(/^[0-9a-f]{32}$/.test(state.csrf || ''))setupHeaders['X-CSI-CSRF']=state.csrf;
+      if(!/^[0-9a-f]{32}$/.test(setupHeaders['X-CSI-CSRF'])) {
+        get('setupPanel').disabled=true;entry('設定画面を読み込み直してください。');return;
+      }
+      networkExpiresAt=performance.now()+600000;
+      setupPasswordState(!!state.configured);
+      entry('');loadNetwork();
+    } else if (state.configured) {
+      if(directView) {
+        get('recoveryLabel').hidden=get('recoveryNotice').hidden=get('tgDiagnosticLabel').hidden=get('tgDiagnostic').hidden=true;
+        status('accessHelp','直結Wi-Fiにつないで開きます。');
+      }
+      get('dashboardPassword').append(get('passwordSetup'));
+      view(state.viewer);
+      entry('');
+      if (state.viewer) poll();
+    } else {
+      entry('パスワードを設定するには、本体のBOOTを5秒押して離してください。');
+    }
+  }
+
+  async function start() {
+    const mode = document.querySelector('meta[name="mimamori-entry"]')?.content;
+    if (mode) {
+      showEntry({setup: mode === 'setup' || mode === 'reset', configured: mode !== 'setup' && mode !== 'unconfigured', viewer: mode === 'viewer', networkConfigured: document.querySelector('meta[name="mimamori-network"]')?.content !== 'missing',csrf:document.querySelector('meta[name="mimamori-csrf"]')?.content || ''});
+      return;
+    }
+
+    get('entryRetry').hidden = true;
+    const done = progress('entryStatus', '接続を確認中…', '本体からの応答を待っています…');
+    try {
+      const response = await request('/api/session');
+      if (!response.ok) throw new Error();
+      showEntry(await response.json());
+    } catch {
+      entry('本体から応答がありません。Wi‑Fiの接続を確認してください。');
+      get('entryRetry').hidden = false;
+    } finally { done(); }
+  }
+  get('entryRetry').addEventListener('click', start);
+  selectLanguage(preferredLanguage()).then(() => {
+    if (new URLSearchParams(location.search).get('lang') === language) rememberLanguage();
+    start();
+  });
+  setInterval(poll, 1000);
+  addEventListener('resize', () => { chart('walk'); chart('motion'); chart('breath'); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { chart('walk'); chart('motion'); chart('breath'); });
+</script>
+</html>

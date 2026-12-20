@@ -1,0 +1,50 @@
+menu "CSI live trial"
+
+    config CSI_LIVE_IMPROVED_DETECTION
+        bool "Use experimental CSI filtering and confirmed detections"
+        default n
+        help
+            Enable isolated-frame rejection, periodicity checks and hysteresis
+            for all readers including notifications. Leave off for baseline
+            measurements. Both builds count isolated frames for comparison.
+
+    config CSI_LIVE_USB_DEBUG_LOG
+        bool "Allow starting the RAM debug log from the USB test console"
+        default n
+        help
+            For local bench tests only. The physical console accepts log-start
+            and log-status during measurement. Logging still starts disabled
+            on every boot. Reading or deleting records requires dashboard login.
+
+    config CSI_LIVE_DEV_METRICS
+        bool "USB CPU, chip temperature, CSI and DNS diagnostics (development)"
+        depends on SOC_TEMP_SENSOR_SUPPORTED && !CSI_LIVE_LOCAL_UPDATE
+        depends on FREERTOS_GENERATE_RUN_TIME_STATS && FREERTOS_RUN_TIME_COUNTER_TYPE_U64
+        depends on FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER
+        default n
+        help
+            Use sdkconfig.dev-metrics in a separate build directory. Runtime
+            accounting costs time on every task switch. Only the perf command
+            samples the per-core counters and the internal temperature sensor.
+            Track boot totals and recent selector events in fixed RAM. Read
+            them with csi-diag during measurement. Cap DNS backoff at 400 ms
+            during reply gaps. Other builds retain the 3200 ms cap.
+
+    config CSI_LIVE_TELEGRAM_REUSE
+        bool "Keep one Telegram HTTP client for the requests of a worker cycle"
+        default y
+        help
+            Reuse one HTTP client for the requests a Telegram worker cycle issues
+            (getUpdates, answerCallbackQuery, sendMessage) and close it when the
+            cycle ends. Disable to build the previous one-client-per-request
+            behaviour for an A/B measurement.
+
+    config CSI_LIVE_LOCAL_UPDATE
+        bool "Accept signed firmware files on the local dashboard"
+        default n
+        help
+            Build with the two-slot partition layout and signed application
+            verification in sdkconfig.local-update. Sign the USB bootstrap app
+            and all subsequent updates with the same release key.
+
+endmenu
