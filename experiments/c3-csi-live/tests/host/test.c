@@ -59,6 +59,7 @@ static notification_config_t staged_config; static bool config_pending;
 static esp_http_client_config_t client;
 static char mock_path[256];
 static const char *mock_post_field;
+static bool mock_content_type;
 static telegram_destination_t stored, staged;
 static bool storage_ready, fail_commit, synchronized = true;
 static void (*clock_callback)(struct timeval *);
@@ -132,6 +133,7 @@ esp_http_client_handle_t esp_http_client_init(const esp_http_client_config_t *co
     assert(config->method == HTTP_METHOD_POST);
     expect_next(config->path);
     client = *config;
+    mock_content_type = false;
     snprintf(mock_path, sizeof(mock_path), "%s", config->path);
     client.path = mock_path;
     ++http_clients;
@@ -156,17 +158,21 @@ int esp_http_client_set_header(esp_http_client_handle_t c, const char *name, con
 {
     (void)c;
     assert(!strcmp(name, "Content-Type"));
+    if (!value) {
+        if (!mock_content_type) return ESP_ERR_NOT_FOUND;
+        mock_content_type = false;
+        return ESP_OK;
+    }
     assert(!strcmp(value, strstr(c->path, "/sendDocument")
         ? "multipart/form-data; boundary=----mamorimi-debug-csv" : "application/json"));
+    mock_content_type = true;
     return ESP_OK;
 }
 int esp_http_client_set_post_field(esp_http_client_handle_t c, const char *body, size_t length)
 {
-    (void)c;
-    // Match IDF 5.4.1: NULL clears the pointer, but set_header then rejects
-    // its NULL value. An empty static body succeeds and releases the old one.
+    // IDF 5.5.7 deletes Content-Type on NULL and keeps it on an empty body.
     mock_post_field = body;
-    if (!body) { assert(!length); return ESP_ERR_INVALID_ARG; }
+    if (!body) return esp_http_client_set_header(c, "Content-Type", NULL);
     if (!length) { assert(!body[0]); return ESP_OK; }
     assert(strlen(body) == length);
     if (strstr(c->path, "/sendMessage")) { free(last_message); last_message=strdup(body); }
@@ -2055,7 +2061,7 @@ static void reuse_tests(void)
     assert(stats.reused == 1 && stats.discarded == 0);
     assert(http_clients == clients_before + 1 && http_cleaned == cleaned_before);
     assert(!client.user_data); // the request-local response pointer is detached
-    assert(mock_post_field && !mock_post_field[0]);
+    assert(mock_post_field && !mock_post_field[0] && mock_content_type);
 #else
     assert(stats.reused == 0 && stats.discarded == 2);
     assert(http_clients == clients_before + 2 && http_cleaned == cleaned_before + 2);

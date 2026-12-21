@@ -2,7 +2,7 @@
 
 #include "sdkconfig.h"
 
-// ESP-IDF 5.4.1 の既定 512 バイトでは、スマホのヘッダーと管理 Cookie が収まらない。
+// スマホのヘッダーと管理 Cookie 用に、ESP-IDF 5.5.7 の既定 1024 バイトから拡張する。
 #if CONFIG_HTTPD_MAX_REQ_HDR_LEN < 2048
 #undef CONFIG_HTTPD_MAX_REQ_HDR_LEN
 #define CONFIG_HTTPD_MAX_REQ_HDR_LEN 2048

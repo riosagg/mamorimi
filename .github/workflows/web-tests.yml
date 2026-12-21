@@ -13,6 +13,11 @@ on:
       - 'user-guide/**'
       - 'brand/**'
       - 'technical/brand/**'
+      - 'docs/idf-version.txt'
+      - 'LICENSE-EXCEPTION'
+      - 'SBOM.cdx.json'
+      - 'THIRD_PARTY_NOTICES'
+      - 'licenses/**'
       - 'docs/publication.md'
       - '.github/workflows/build.yml'
       - '.github/workflows/web-tests.yml'
@@ -28,7 +33,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Prepare Firefox fonts and virtual audio output
@@ -49,10 +54,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Check logos and icons across the dashboard, writer and guides
         run: python3 tools/sync-brand.py --check
       - name: Test guide links, archive layout and Cloudflare Pages headers
         run: python3 tools/tests/test_release_navigation.py -v
+      - name: Check C3 and S3 storage probe RAM segments
+        run: node --test dashboard-installer/tests/storage-check.test.mjs

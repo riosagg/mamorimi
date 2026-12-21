@@ -1,34 +1,34 @@
 # Third-party notices for mamorimi
 
-更新日 2026-12-19
+更新日 2026-12-21
 
 mamorimiの独自コードはAGPL v3（LICENSE）、自作の文書・画像はMIT（リポジトリでは docs/LICENSE、書き込み用ZIPと対応ソースZIPでは LICENSE-DOCS）で提供します。Copyright (c) 2026 riosagg。C3／S3のダッシュボード版に適用する追加許可は LICENSE-EXCEPTION を参照してください。第三者のソフトウェア・データには下表の原ライセンスが適用されます。原文と著作権表示は licenses/ に、取得元とSHA-256は licenses/manifest.json に収録しています。
 
-ESP-IDF v5.4.1: 4c2820d377d1375e787bcef612f0c32c1427d183。mDNS: 1.15.1、component hashは依存lockとSBOMを参照。SDKのファイル単位のヘッダーは集約文書より優先する。SDK全体の説明は licenses/esp-idf-COPYRIGHT.rst を参照。
+ESP-IDF v5.5.7: 90072eb93770b5edeea9fe97456a240fc71645fd。mDNS: 1.15.1、component hashは依存lockとSBOMを参照。SDKのファイル単位のヘッダーは集約文書より優先する。SDK全体の説明は licenses/esp-idf-COPYRIGHT.rst を参照。
 
 | 部品 | 確認した版 | 原ライセンス | 用途 | 原文 |
 |---|---|---|---|---|
-| ESP-IDF | 5.4.1 | Apache-2.0 | firmware SDK | licenses/esp-idf-APACHE-2.0.txt |
+| ESP-IDF | 5.5.7 | Apache-2.0 | firmware SDK | licenses/esp-idf-APACHE-2.0.txt |
 | espressif/mdns | 1.15.1 | Apache-2.0 | dashboard firmware; managed component | licenses/mdns-APACHE-2.0.txt |
 | FreeRTOS-Kernel | 10.5.1 | MIT | firmware RTOS | licenses/freertos-MIT.txt |
 | lwIP (Espressif fork) | 2.2.0 | BSD-3-Clause | firmware TCP/IP | licenses/lwip-BSD-3-Clause.txt、licenses/lwip-linked-notices.txt |
-| Mbed TLS (Espressif fork) | 3.6.2 | Apache-2.0 | firmware TLS and password verification | licenses/mbedtls-APACHE-2.0.txt |
-| cJSON | 1.7.18 | MIT | firmware JSON and host tests | licenses/cjson-MIT.txt |
+| Mbed TLS (Espressif fork) | 3.6.8 | Apache-2.0 | firmware TLS and password verification | licenses/mbedtls-APACHE-2.0.txt |
+| cJSON | 1.7.19 | MIT | firmware JSON and host tests | licenses/cjson-MIT.txt |
 | HTTP Parser | 2.7.0 | MIT | firmware HTTP | licenses/http-parser-MIT.txt |
 | wpa_supplicant | 2.10 | BSD-3-Clause AND Apache-2.0 | firmware Wi-Fi authentication | licenses/wpa-supplicant-BSD-3-Clause.txt、licenses/wpa-supplicant-linked-notices.txt |
-| fastpbkdf2 (SDK copy) | esp-idf-v5.4.1 | CC0-1.0 | SDK Wi-Fi authentication; configuration dependent | licenses/CC0-1.0.txt |
-| TLSF (Espressif fork) | ba64d198a845df70b481e2c55004521ca643dea6 | BSD-3-Clause | firmware allocator | licenses/tlsf-BSD-3-Clause.txt |
+| fastpbkdf2 (SDK copy) | esp-idf-v5.5.7 | CC0-1.0 | SDK Wi-Fi authentication; configuration dependent | licenses/CC0-1.0.txt |
+| TLSF (Espressif fork) | 2867f6883a12920b1969ff9624c0ab0e4185c2ce | BSD-3-Clause | firmware allocator | licenses/tlsf-BSD-3-Clause.txt |
 | Newlib | 4.3.0 | Newlib license collection; see COPYING.NEWLIB | firmware C library; toolchain | licenses/newlib-toolchain-COPYING.NEWLIB |
-| GCC runtime (libgcc/libstdc++) | 14.2.0 | GPL-3.0-or-later WITH GCC-exception-3.1 | firmware compiler runtime; esp-14.2.0_20241119 | licenses/gcc-runtime-GPL-3.0.txt |
-| esp32-wifi-lib | 3b8d9c40491730667c835dcbb03e1c224ba19941 | Apache-2.0 | firmware vendor binary library | licenses/esp-wifi-APACHE-2.0.txt |
-| FreeBSD net80211 (upstream portions of libnet80211.a) | ESP-IDF v5.4.1 | BSD-2-Clause (FreeBSD upstream) | C3 and S3 firmware Wi-Fi | licenses/net80211-BSD-2-Clause.txt |
-| esp-phy-lib | aa6bac1e0a83ea70fa3f03a72041efddaeb7b898 | Apache-2.0 | firmware vendor binary library | licenses/esp-phy-APACHE-2.0.txt |
-| esp-coex-lib | bd19cd56bc0831a33d1fcad338f32859f6fd7d45 | Apache-2.0 | firmware vendor binary library | licenses/esp-coex-APACHE-2.0.txt |
-| Xtensa/Cadence HAL and support headers | HAL `b014610`、headers from ESP-IDF v5.4.1 | MIT | S3 kernel and CPU support | licenses/xtensa-hal-MIT.txt、licenses/xtensa-MIT.txt |
-| SD/MMC support (OpenBSD-derived portions) | esp-idf-v5.4.1 | ISC AND Apache-2.0 | SDK component; linker/configuration dependent | licenses/sdmmc-ISC-notices.txt |
+| GCC runtime (libgcc/libstdc++) | 14.4.0 | GPL-3.0-or-later WITH GCC-exception-3.1 | firmware compiler runtime; esp-14.4.0_20261030 | licenses/gcc-runtime-GPL-3.0.txt |
+| esp32-wifi-lib | 28ba110ec55236d20796097a986cb21f6bf65760 | Apache-2.0 | firmware vendor binary library | licenses/esp-wifi-APACHE-2.0.txt |
+| FreeBSD net80211 (upstream portions of libnet80211.a) | ESP-IDF v5.5.7 | BSD-2-Clause (FreeBSD upstream) | C3 and S3 firmware Wi-Fi | licenses/net80211-BSD-2-Clause.txt |
+| esp-phy-lib | 5695f4f38108658bc4a33e4712c1ebcb34911434 | Apache-2.0 | firmware vendor binary library | licenses/esp-phy-APACHE-2.0.txt |
+| esp-coex-lib | 5c9ffdeae3c0ec601c59cf740c950ab558dfe1ab | Apache-2.0 | firmware vendor binary library | licenses/esp-coex-APACHE-2.0.txt |
+| Xtensa/Cadence HAL and support headers | HAL `b014610`、headers from ESP-IDF v5.5.7 | MIT | S3 kernel and CPU support | licenses/xtensa-hal-MIT.txt、licenses/xtensa-MIT.txt |
+| SD/MMC support (OpenBSD-derived portions) | esp-idf-v5.5.7 | ISC AND Apache-2.0 | SDK component; linker/configuration dependent | licenses/sdmmc-ISC-notices.txt |
 | micro-ecc | 1.1 | BSD-2-Clause | SDK bootloader component; configuration dependent | licenses/micro-ecc-BSD-2-Clause.txt |
-| Mozilla CA certificate bundle (curl extraction) | 2024-09-24 | MPL-2.0 | firmware HTTPS trust data | licenses/MPL-2.0.txt |
-| qrcode | 8.2 | BSD-3-Clause AND MIT | PC QR-generation tool | licenses/qrcode-LICENSE.txt |
+| Mozilla CA certificate bundle (curl extraction) | 2025-02-25 | MPL-2.0 | firmware HTTPS trust data | licenses/MPL-2.0.txt |
+| qrcode | 8.3.1 | BSD-3-Clause AND MIT | PC QR-generation tool | licenses/qrcode-LICENSE.txt |
 | Pillow | 13.0.0 | MIT-CMU | PC QR PNG-generation tool | licenses/pillow-LICENSE.txt |
 | pyserial | 3.5 | BSD-3-Clause | PC serial capture and QR-generation tools | licenses/pyserial-LICENSE.txt |
 | colorama | 0.4.6 | BSD-3-Clause | qrcode dependency on Windows | licenses/colorama-LICENSE.txt |
@@ -36,6 +36,9 @@ ESP-IDF v5.4.1: 4c2820d377d1375e787bcef612f0c32c1427d183。mDNS: 1.15.1、compon
 
 ## 著作権表示と補足
 
+- esp32-wifi-lib のファイルは Copyright (C) 2015-2016 Espressif Systems.
+- esp-phy-lib のファイルは Copyright (C) 2015-2021 Espressif Systems.
+- C3／S3の追加許可は、上記2リポジトリのうち LICENSE-EXCEPTION に列挙した未改変のアーカイブに限る。部品表には構成によって使われる部品も含む。
 - 原文の著作権者・免責条項・ライセンス本文を保持する。SDKのApache条件、個々のBSD/MIT条件、GCCのランタイム例外を分けて適用する。
 - lwIPとwpa_supplicantでは、C3／S3でリンクしたソースと、そのビルドで参照したヘッダーにある個別の著作権表示も同梱する。
 - TLSFはEspressif固定forkのSPDX表示（Matthew Conte、2006–2016、BSD-3-Clause）と原作者のライセンスを照合した。

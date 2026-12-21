@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: AGPL-3.0-only
+ * Additional permission under AGPL v3 section 7: see LICENSE-EXCEPTION.
+ */
 #include "telegram_api.h"
 
 #include <inttypes.h>
@@ -165,7 +168,7 @@ static esp_err_t perform_request(esp_http_client_handle_t client, response_t *re
 {
     if (!response->polling) return esp_http_client_perform(client);
 
-    // IDF 5.4.1 logs each timed header read as a warning. This is the only
+    // IDF 5.5.7 logs each timed header read as a warning. This is the only
     // HTTP client in the application. Keep errors visible and restore its level.
     esp_log_level_t level = esp_log_level_get("HTTP_CLIENT");
     if (level > ESP_LOG_ERROR) esp_log_level_set("HTTP_CLIENT", ESP_LOG_ERROR);
@@ -351,9 +354,8 @@ static const char *call_api(const char *token, const char *method, const char *b
              method, reused ? "yes" : "no", statistics.last_ms, status_code, error ? error : "ok");
     // ESP-IDF keeps these pointers without copying them. Neither may outlive
     // this call, even while the HTTP client survives until the end of a cycle.
-    // IDF 5.4.1 clears post_data on NULL but then returns an error while
-    // removing Content-Type. A static empty string also detaches the old
-    // pointer and avoids that error without extending its lifetime.
+    // NULL also deletes Content-Type in IDF 5.5.7. Use a static empty body
+    // to detach the old pointer without changing headers on a reused client.
     if (esp_http_client_set_user_data(client, NULL) != ESP_OK
         || esp_http_client_set_post_field(client, "", 0) != ESP_OK) clean = false;
     // Keep the connection only when the whole body was read. Any other outcome

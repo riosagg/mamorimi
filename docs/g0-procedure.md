@@ -10,16 +10,16 @@
 
 ### 1.1 ESP-IDF の用意
 
-ESP-IDF **v5.4.1**（`docs/idf-version.txt` に固定。別 PC と版を揃える）。G0 では `esp-radar` を使わないため v5.2 以上でも動くが、G1 以降で `esp-radar` を使うため版を揃えておく。
+ESP-IDF **v5.5.7**（`docs/idf-version.txt` に固定。別 PC と版を揃える）。G0とダッシュボードは同じ版でビルドする。
 
 ```powershell
 # 例: C:\Espressif に導入済みの場合
-C:\Espressif\frameworks\esp-idf-v5.4\export.ps1
+C:\Espressif\frameworks\esp-idf-v5.5.7\export.ps1
 idf.py --version
 ```
 
 `idf.py` が見つからない場合は、ESP-IDF のインストーラで導入してから本手順を続ける。
-**版は `docs/idf-version.txt`（v5.4.1）に揃える。**
+**版は `docs/idf-version.txt`（v5.5.7）に揃える。**
 
 ### 1.2 機材
 

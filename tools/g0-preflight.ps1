@@ -56,11 +56,11 @@ Write-Item "firmware/main" $main (Test-Path $main)
 Write-Host ""
 if (-not $idfPy) {
     Write-Host "次にすること:"
-    Write-Host "  ESP-IDF を導入する（v5.4 以上を推奨）"
+    Write-Host "  ESP-IDF を導入する（v5.5.7 に固定）"
     Write-Host "    方法A: Espressif 公式インストーラ"
     Write-Host "           https://dl.espressif.com/dl/esp-idf/"
     Write-Host "    方法B: git で取得し install.ps1 を実行"
-    Write-Host "           git clone -b v5.4.1 --recursive https://github.com/espressif/esp-idf.git C:\esp\esp-idf"
+    Write-Host "           git clone -b v5.5.7 --recursive https://github.com/espressif/esp-idf.git C:\esp\esp-idf"
     Write-Host "           C:\esp\esp-idf\install.ps1 esp32c3"
     Write-Host "           C:\esp\esp-idf\export.ps1"
     Write-Host ""

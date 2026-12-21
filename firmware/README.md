@@ -41,7 +41,7 @@ firmware/
     └── g0_console.c         # 計測の対話コマンド
 ```
 
-必要な ESP-IDF: **v5.4.1**（`../docs/idf-version.txt` に固定。変更時は全 PC で揃える）
+必要な ESP-IDF: **v5.5.7**（`../docs/idf-version.txt` に固定。変更時は全 PC で揃える）
 
 ## ビルド
 

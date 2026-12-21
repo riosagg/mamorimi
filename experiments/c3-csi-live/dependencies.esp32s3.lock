@@ -12,10 +12,10 @@ dependencies:
   idf:
     source:
       type: idf
-    version: 5.4.1
+    version: 5.5.7
 direct_dependencies:
 - espressif/mdns
 - idf
-manifest_hash: 0ede719b314179e1fe1901f5c9f286f9c17f3e8fc18673b0298cdf8fcba0dcdc
+manifest_hash: e187e4e7e4fbfb4b81206f651b0bea8a28e489194cbead3ba0af7989a74975ee
 target: esp32s3
 version: 2.0.0

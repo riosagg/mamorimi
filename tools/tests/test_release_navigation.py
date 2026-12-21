@@ -125,7 +125,31 @@ class ReleaseNavigationTest(unittest.TestCase):
                 self.assertEqual(features["serial"], "(self)" if path in writer else "()")
                 self.assertEqual(features["clipboard-read"], "(self)" if path in writer | check else "()")
 
-    def test_license_files_in_public_source(self):
+    def test_esp_idf_pins(self):
+        root = builder["ROOT"]
+        version = builder["IDF_VERSION"]
+        self.assertRegex(version, r"^v\d+\.\d+\.\d+$")
+        workflow = (root / ".github/workflows/build.yml").read_text(encoding="utf-8")
+        images = re.findall(r"image: espressif/idf:(\S+)", workflow)
+        self.assertGreaterEqual(len(images), 2)
+        self.assertEqual(len(set(images)), 1)
+        self.assertRegex(images[0], rf"^{re.escape(version)}@sha256:[0-9a-f]{{64}}$")
+        for target in builder["TARGETS"]:
+            lock = root / builder["DASHBOARD"] / f"dependencies.{target}.lock"
+            self.assertIn(f"type: idf\n    version: {version[1:]}\n", lock.read_text(encoding="utf-8"))
+        for name in ("SOURCE.md", "SOURCE-LOCAL-UPDATE.md"):
+            text = (builder["INSTALLER"] / name).read_text(encoding="utf-8")
+            self.assertIn(version, text)
+            self.assertIn(builder["IDF_COMMIT"], text)
+
+    def test_release_uses_current_sbom_and_notices(self):
+        release = json.loads((builder["INSTALLER"] / "release.json").read_bytes())
+        packaged = builder["distribution_notices"](release)
+        sbom = json.loads(packaged["SBOM.cdx.json"])
+        current = json.loads((builder["ROOT"] / "SBOM.cdx.json").read_bytes())
+        self.assertEqual(sbom["components"], current["components"])
+        self.assertIn({"name": "mamorimi:installerBaseArchiveSHA256", "value": release["archiveSha256"]},
+                      sbom["metadata"]["properties"])
         files = set()
         for base, manifest in ((builder["ROOT"], "licenses/manifest.json"),
                                (builder["INSTALLER"], "browser-licenses.json")):
@@ -134,7 +158,8 @@ class ReleaseNavigationTest(unittest.TestCase):
                 with self.subTest(file=name):
                     self.assertNotIn(name, files)
                     files.add(name)
-                    self.assertEqual(sha256((base / name).read_bytes()).hexdigest(), item["sha256"])
+                    self.assertEqual(sha256(packaged[name]).hexdigest(), item["sha256"])
+        self.assertEqual(files, {item["file"] for item in json.loads(packaged["licenses/manifest.json"])["files"]})
 
     def test_installer_documents_in_repository_and_archives(self):
         installer = builder["INSTALLER"]
@@ -156,11 +181,18 @@ class ReleaseNavigationTest(unittest.TestCase):
                         self.assertIn(f"](licenses/{license_file})", packaged)
 
     def test_writer_readme_in_corresponding_source(self):
-        writing = builder["writer_source"]()
+        root = builder["ROOT"]
+        release = json.loads((builder["INSTALLER"] / "release.json").read_bytes())
+        writing = builder["distribution_notices"](release)
+        writing.update(builder["writer_source"]())
+        writing["SOURCE.md"] = (builder["INSTALLER"] / "SOURCE.md").read_bytes()
+        writing["LICENSE-DOCS"] = (root / "user-guide/LICENSE").read_bytes()
+        writing["firmware/manifest.json"] = b"{}"
+        writing["licenses.html"] = builder["build_license_page"](writing, release["usbVersion"])
+        self.assertIn("LICENSE-EXCEPTION", Links(writing["licenses.html"]).targets)
         root_docs = ("firmware/manifest.json", "SOURCE.md", "THIRD_PARTY_NOTICES",
                      "SBOM.cdx.json", "SBOM.browser.cdx.json")
         documents = (*root_docs, *builder["PROJECT_LICENSE_FILES"])
-        writing.update({name: name.encode() for name in documents})
         original = writing["README.md"]
         source = builder["corresponding_source"](writing, {})
         self.assertEqual(writing["README.md"], original)
@@ -172,6 +204,16 @@ class ReleaseNavigationTest(unittest.TestCase):
                     self.assertIn(f"]({name})", original.decode())
                     self.assertIn(f"]({link})", readme)
                     self.assertEqual(package.read(normpath(f"writer/{link}")), writing[name])
+
+        writing[builder["SOURCE_ARCHIVE"]] = source
+        archives = builder["release_archives"](writing, {}, self.tag, cloudflare_pages=True)
+        permission = (root / "LICENSE-EXCEPTION").read_bytes()
+        for name, prefix in ((f"mamorimi-usb-writer-{self.tag}-agpl.zip", ""), (self.site_name, "writer/")):
+            with self.subTest(archive=name), ZipFile(BytesIO(archives[name])) as outer:
+                self.assertEqual(outer.read(prefix + "LICENSE-EXCEPTION"), permission)
+                with ZipFile(BytesIO(outer.read(prefix + builder["SOURCE_ARCHIVE"]))) as inner:
+                    for path in ("LICENSE-EXCEPTION", "writer/LICENSE-EXCEPTION"):
+                        self.assertEqual(inner.read(path), permission)
 
     def test_guide_local_references(self):
         # Check assets against the release file lists without compressing every PNG.

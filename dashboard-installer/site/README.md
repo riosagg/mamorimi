@@ -48,6 +48,6 @@ mamorimiは現状のまま提供されます。ご自身の判断と責任でご
 - **独自コード**はAGPL v3です。[AGPL v3原文](../../LICENSE)
 - **自作の文書・画像**はMITです。[MIT原文](../../docs/LICENSE)
 
-C3／S3のファームウェアには、指定したEspressifライブラリとのリンク例外が付きます。[リンク例外](../../LICENSE-EXCEPTION)
+C3／S3のダッシュボード版の[リンク例外](../../LICENSE-EXCEPTION)は、ESP-IDF v5.5.7で指定した未改変のWi-Fi・PHYライブラリに限ります。
 
 [対応ソースとビルド手順](../SOURCE.md)・[第三者のライセンス](../../THIRD_PARTY_NOTICES)・[ファームウェアとSDKの部品表](../../SBOM.cdx.json)・[書き込みページの部品表](../SBOM.browser.cdx.json)

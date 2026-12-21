@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: AGPL-3.0-only
+ * Additional permission under AGPL v3 section 7: see LICENSE-EXCEPTION.
+ */
 #include "threshold_settings.h"
 #include <string.h>
 #include "freertos/FreeRTOS.h"

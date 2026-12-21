@@ -2,6 +2,8 @@
 
 初回配布版は、ESP32-C3とESP32-S3のどちらもPCからUSBで導入・更新します。スマホではQRからWi-Fiを設定し、ダッシュボードで計測とTelegramの設定を行えます。スマホとTelegramからのファームウェア更新は受け付けません。
 
+**[v0.1.1 試験公開版](releases/v0.1.1.md)**　USB版 `usb-20261221-01` の[リンク例外](licensing.md#v011-開発版の配布前確認)はESP-IDF v5.5.7用に更新済みです。再帰チェックアウトしたSDKを使い、配布ビルドで両機種のリンク結果とライブラリ原本の照合に合格したことを確認してください。以下の初回公開の記録はv0.1のものです。
+
 ## 初回公開までのチェックリスト
 
 2026年12月20日更新。試験公開 **v0.1** の対象は、5分ルールを含むC3・S3のUSB版 `usb-20261220-01` です。旧版や開発版の記録は今回の実機試験の結果に含めません。[リリースノート](releases/v0.1.md)と[配布版の実機確認](development-status.md#v01-試験公開に向けた確認)で進捗を確認できます。
@@ -45,14 +47,14 @@
 
 ## USB専用の初回配布版を作る
 
-C3／S3用のツールチェーンを含むESP-IDF v5.4.1の環境を有効にし、リポジトリのルートで実行します。参照用ZIPには `archiveSha256` が一致する原本を指定します。[ビルド環境](../dashboard-installer/SOURCE.md#ファームウェアをビルドする--building-the-firmware)
+C3／S3用のツールチェーンを含むESP-IDF v5.5.7の環境を有効にし、リポジトリのルートで実行します。参照用ZIPには `archiveSha256` が一致する原本を指定します。[ビルド環境](../dashboard-installer/SOURCE.md#ファームウェアをビルドする--building-the-firmware)
 
 ```sh
 . "$HOME/esp/esp-idf/export.sh"
 python3 tools/build-public-release.py /path/to/mamorimi-dashboard-rc-20261208.zip --cloudflare-pages
 ```
 
-[release.json](../dashboard-installer/release.json) の `usbVersion` が配布する版です。次の配布時は `usb-YYYYMMDD-NN` の日付と連番を変更します。参照用ZIPはハッシュを照合し、書き込みページのライブラリとライセンス資料などに使います。ファームウェアとRAM用の事前確認プログラムは、作業ツリーの配布対象ソースからビルドします。
+[release.json](../dashboard-installer/release.json) の `usbVersion` が配布する版です。次の配布時は `usb-YYYYMMDD-NN` の日付と連番を変更します。参照用ZIPはハッシュを照合し、書き込みページのライブラリに使います。ファームウェアの部品表とライセンス資料には現在のリポジトリの内容を使います。ファームウェアとRAM用の事前確認プログラムは、作業ツリーの配布対象ソースからビルドします。
 
 | `build/public-release-pages/` の出力 | 用途 |
 | --- | --- |
@@ -215,6 +217,7 @@ for part in writer guide source; do
   (cd "$preview/$part" && sha256sum -c SHA256SUMS)
 done
 python3 tools/sync-brand.py --check
+python3 tools/tests/test_link_exception.py
 python3 tools/tests/test_release_navigation.py
 MAMORIMI_INSTALLER_DIR="$preview/writer" node --test dashboard-installer/tests/*.test.mjs
 MAMORIMI_USB_DASHBOARD="$PWD/$preview/source/experiments/c3-csi-live/main/index.html" bash experiments/c3-csi-live/tests/run-browser.sh

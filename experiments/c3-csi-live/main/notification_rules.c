@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: AGPL-3.0-only
+ * Additional permission under AGPL v3 section 7: see LICENSE-EXCEPTION.
+ */
 #include "notification_rules.h"
 
 enum { MAX_COUNT = 10000, JST_OFFSET = 9 * 3600 };

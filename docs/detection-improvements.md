@@ -83,7 +83,7 @@ python3 tests/replay.py --csv /path/to/selected.csv --labels /path/to/events.csv
 
 ## 実機比較と切り戻し
 
-ESP-IDF v5.4.1で `experiments/c3-csi-live` から実行する。通常版と別のビルドディレクトリを使う。下記の `menuconfig` で「CSI live trial」→「Use experimental CSI filtering and confirmed detections」をオンにして保存する。S3は `target=esp32s3` にする。
+ESP-IDF v5.5.7で `experiments/c3-csi-live` から実行する。通常版と別のビルドディレクトリを使う。下記の `menuconfig` で「CSI live trial」→「Use experimental CSI filtering and confirmed detections」をオンにして保存する。S3は `target=esp32s3` にする。
 
 ```sh
 target=esp32c3

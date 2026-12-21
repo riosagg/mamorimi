@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: AGPL-3.0-only
+ * Additional permission under AGPL v3 section 7: see LICENSE-EXCEPTION.
+ */
 #pragma once
 #include "esp_event.h"
 #include "esp_http_server.h"

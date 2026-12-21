@@ -23,7 +23,7 @@ cd mamorimi
 
 OS 別の導入手順は **`docs/linux-setup.md`**（Arch/CachyOS、Ubuntu、macOS、WSL2）。
 
-ESP-IDF は **v5.4.1** に固定（`docs/idf-version.txt`）。全 PC で揃える。
+ESP-IDF は **v5.5.7** に固定（`docs/idf-version.txt`）。全 PC で揃える。
 
 現在のダッシュボード試作は `experiments/c3-csi-live/`。下のG0とは別のファームなので、試作は [専用README](../experiments/c3-csi-live/README.md) のターゲット別ビルド手順を使う。実装済みと残作業は [開発状況](development-status.md)、S3の測定結果は [試験レポート](esp32s3-csi-trial.md) で共有する。
 
@@ -130,7 +130,7 @@ Refs: docs/g0-report.md#2-2
 `.github/workflows/build.yml` が次を行う。
 
 1. `python3 tools/check_g0.py`（括弧・宣言の整合）
-2. `idf.py build`（ESP-IDF v5.4.1 / esp32c3）
+2. `idf.py build`（ESP-IDF v5.5.7 / esp32c3）
 3. バイナリサイズの表示と artifact の保存
 
 **実機を持たない PC でも「壊していない」ことが分かる**状態を保つ。

@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: AGPL-3.0-only
+ * Additional permission under AGPL v3 section 7: see LICENSE-EXCEPTION.
+ */
 // Message id, Japanese, English, Simplified Chinese, Spanish.
 // Formatted strings must keep the same printf arguments in every language.
 TG_MESSAGE(LOG_BUTTON, "📥 デバッグログを取得", "📥 Get debug log", "📥 获取调试日志", "📥 Descargar registro de depuración")

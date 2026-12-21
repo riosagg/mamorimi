@@ -66,25 +66,13 @@ GUIDE_SOURCE = (
 )
 WRITER_VENDOR = ("assets/vendor/esptool.js", "assets/vendor/qrcode.js")
 LICENSE_MANIFEST = "licenses/manifest.json"
-FIRMWARE_LICENSE_ADDITIONS = (
-    "licenses/lwip-linked-notices.txt",
-    "licenses/net80211-BSD-2-Clause.txt",
-    "licenses/wpa-supplicant-linked-notices.txt",
-    "licenses/xtensa-hal-MIT.txt",
-)
 BROWSER_SBOM = "SBOM.browser.cdx.json"
 FIRMWARE_MANIFEST = "firmware/manifest.json"
 SOURCE_ARCHIVE = "source/mamorimi-source.zip"
 DASHBOARD = "experiments/c3-csi-live"
 USB_RELEASE_DEFAULTS = "sdkconfig.usb-release"
 STORAGE_CHECK = "tools/usb-storage-check"
-DASHBOARD_MAIN = f"{DASHBOARD}/main/main.c"
-DASHBOARD_LICENSE_NOTICE = (
-    b"\n/* SPDX-License-Identifier: AGPL-3.0-only\n"
-    b" * Copyright (c) 2026 riosagg\n"
-    b" * Additional permission under AGPL v3 section 7: see LICENSE-EXCEPTION.\n"
-    b" */\n"
-)
+DASHBOARD_LICENSE_NOTICE = b"Additional permission under AGPL v3 section 7: see LICENSE-EXCEPTION."
 TARGETS = ("esp32c3", "esp32s3")
 BUILD_SOURCE = (
     f"{DASHBOARD}/CMakeLists.txt",
@@ -120,7 +108,8 @@ ADDITIONAL_SOURCE = (
 )
 USB_TABLE_SHA256 = "86e2fd84a49715c99b23c3a8a65078fac312ea1117755bac39c969b37f00974b"
 LOCAL_UPDATE_TABLE_SHA256 = "af9ac4e45130db8d08251ef0ef2a177291c3e9d281821a520f8346e4145ad254"
-IDF_COMMIT = "4c2820d377d1375e787bcef612f0c32c1427d183"
+IDF_VERSION = (ROOT / "docs/idf-version.txt").read_text(encoding="utf-8").strip()
+IDF_COMMIT = "90072eb93770b5edeea9fe97456a240fc71645fd"
 
 
 def sha256(data):
@@ -174,37 +163,31 @@ def reference_files(path, release):
                 raise ValueError(f"Firmware size or SHA-256 mismatch for {name}.")
 
     writing = {name: contents[name] for name in included}
-    writing.update(distribution_notices(contents, release["tag"]))
-    firmware_sbom = json.loads(contents["SBOM.cdx.json"])
-    metadata = firmware_sbom["metadata"]
-    metadata["component"]["licenses"] = [{"license": {"id": "AGPL-3.0-only"}}]
-    metadata["properties"] = [
-        item for item in metadata["properties"]
-        if item["name"] not in {"mamorimi:firmwareSourceCommit", "mamorimi:installerBaseArchiveSHA256"}
-    ] + [
-        {"name": "mamorimi:installerBaseArchiveSHA256", "value": release["archiveSha256"]},
-        {"name": "mamorimi:additionalPermissions", "value": "LICENSE-EXCEPTION"},
-    ]
-    project_sbom = json.loads((ROOT / "SBOM.cdx.json").read_bytes())
-    project_components = {item["bom-ref"]: item for item in project_sbom["components"]}
-    firmware_sbom["components"] = [
-        project_components[item["bom-ref"]] if item["bom-ref"] in {"lwip", "wpa", "xtensa"} else item
-        for item in firmware_sbom["components"]
-    ]
-    writing["SBOM.cdx.json"] = (json.dumps(firmware_sbom, indent=2) + "\n").encode()
+    writing.update(distribution_notices(release))
     return writing
 
 
-def distribution_notices(contents, release_tag):
-    manifest = json.loads(contents[LICENSE_MANIFEST])
-    project_manifest = json.loads((ROOT / LICENSE_MANIFEST).read_bytes())
-    project_entries = {row["file"]: row for row in project_manifest["files"]}
-    manifest["files"].extend(project_entries[name] for name in FIRMWARE_LICENSE_ADDITIONS)
+def distribution_notices(release):
+    # The reference archive pins browser assets. Its firmware used an older SDK.
+    firmware_sbom = json.loads((ROOT / "SBOM.cdx.json").read_bytes())
+    sdk = next(item for item in firmware_sbom["components"] if item["bom-ref"] == "esp-idf")
+    if sdk["version"] != IDF_VERSION.removeprefix("v") or not any(
+        ref["url"].endswith("/" + IDF_COMMIT) for ref in sdk["externalReferences"]
+    ):
+        raise ValueError("Firmware SBOM does not match the pinned ESP-IDF release.")
+    metadata = firmware_sbom["metadata"]
+    metadata["properties"].append(
+        {"name": "mamorimi:installerBaseArchiveSHA256", "value": release["archiveSha256"]}
+    )
+
+    manifest = json.loads((ROOT / LICENSE_MANIFEST).read_bytes())
+    project_files = {row["file"] for row in manifest["files"]}
     browser = json.loads((INSTALLER / "browser-licenses.json").read_bytes())
     manifest["browserReviewed"] = browser["reviewed"]
     manifest["files"].extend(browser["files"])
 
-    files = {}
+    files = load_source(ROOT, ("LICENSE", "LICENSE-EXCEPTION"))
+    files["SBOM.cdx.json"] = (json.dumps(firmware_sbom, indent=2) + "\n").encode()
     for row in manifest["files"]:
         name = row["file"]
         if (
@@ -212,12 +195,7 @@ def distribution_notices(contents, release_tag):
             or name.endswith(("/.", "/..")) or name in files
         ):
             raise ValueError("Invalid or duplicate license manifest entry.")
-        if name in FIRMWARE_LICENSE_ADDITIONS:
-            notice = (ROOT / name).read_bytes()
-        elif name in contents:
-            notice = contents[name]
-        else:
-            notice = (INSTALLER / name).read_bytes()
+        notice = ((ROOT if name in project_files else INSTALLER) / name).read_bytes()
         if sha256(notice) != row["sha256"]:
             raise ValueError(f"License SHA-256 mismatch for {name}.")
         files[name] = notice
@@ -232,7 +210,7 @@ def distribution_notices(contents, release_tag):
     files[LICENSE_MANIFEST] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
 
     sbom = (INSTALLER / BROWSER_SBOM).read_bytes()
-    if json.loads(sbom)["metadata"]["component"]["version"] != release_tag:
+    if json.loads(sbom)["metadata"]["component"]["version"] != release["tag"]:
         raise ValueError("The browser SBOM does not match the pinned release.")
     files[BROWSER_SBOM] = sbom
     return files
@@ -367,8 +345,9 @@ def release_source(local_update):
         if path.resolve() != path:
             raise ValueError(f"Unexpected source link in {name}.")
         sources[name] = path.read_bytes()
-    if not sources[DASHBOARD_MAIN].endswith(DASHBOARD_LICENSE_NOTICE):
-        sources[DASHBOARD_MAIN] += DASHBOARD_LICENSE_NOTICE
+        if (name.startswith(f"{DASHBOARD}/main/") and path.suffix in {".c", ".h", ".inc"}
+                and DASHBOARD_LICENSE_NOTICE not in sources[name]):
+            raise ValueError(f"Missing LICENSE-EXCEPTION notice in {name}.")
     if not local_update:
         page = f"{DASHBOARD}/main/index.html"
         sources[page] = usb_only_page(sources[page])
@@ -393,10 +372,10 @@ def idf_build(sdk, project, target, version, defaults):
 
 def build_firmware(writing, sources, version, signing_key):
     if "IDF_PATH" not in os.environ:
-        raise ValueError("Activate ESP-IDF v5.4.1 before building the release.")
+        raise ValueError(f"Activate ESP-IDF {IDF_VERSION} before building the release.")
     sdk = Path(os.environ["IDF_PATH"]).resolve()
     if check_output(["git", "-C", str(sdk), "rev-parse", "HEAD"], text=True).strip() != IDF_COMMIT:
-        raise ValueError("The release requires the pinned ESP-IDF v5.4.1 checkout.")
+        raise ValueError(f"The release requires the pinned ESP-IDF {IDF_VERSION} checkout.")
     key = signing_key.resolve(strict=True) if signing_key else None
     local_update = key is not None
     profile = "sdkconfig.local-update" if local_update else USB_RELEASE_DEFAULTS
@@ -405,7 +384,7 @@ def build_firmware(writing, sources, version, signing_key):
     source_digest = sha256(checksums(sources))
     manifest = {
         "version": 1, "releaseCandidate": tag, "firmwareVersion": version,
-        "espIdf": "v5.4.1", "espIdfCommit": IDF_COMMIT, "minimumFlashBytes": 4 * 1024 * 1024,
+        "espIdf": IDF_VERSION, "espIdfCommit": IDF_COMMIT, "minimumFlashBytes": 4 * 1024 * 1024,
         "localUpdate": local_update, "sourceSha256": source_digest, "targets": {},
     }
 
@@ -429,6 +408,10 @@ def build_firmware(writing, sources, version, signing_key):
                 if config.get("CSI_LIVE_USB_DEBUG_LOG") is not False:
                     raise ValueError(f"USB debug log commands must be disabled for release on {target}.")
             probe = idf_build(sdk, project / STORAGE_CHECK, target, version, "ram.defaults")
+            run_build_command([
+                sys.executable, str(ROOT / "tools/check_link_exception.py"),
+                "--target", target, "--app", str(app), "--probe", str(probe), "--sdk", str(sdk),
+            ], cwd=ROOT, description=f"{target} linking permission check")
             partition_table = (app / "partition_table/partition-table.bin").read_bytes()
             if local_update:
                 image = sign_image(sdk, app, key, target)
@@ -635,7 +618,6 @@ def main():
     try:
         release = json.loads((INSTALLER / "release.json").read_text(encoding="utf-8"))
         writing = reference_files(args.candidate, release)
-        writing.update(load_source(ROOT, ("LICENSE", "LICENSE-EXCEPTION")))
         writing["SOURCE.md"] = (INSTALLER / "SOURCE.md").read_bytes()
         if not re.fullmatch(r"usb-[0-9]{8}-[0-9]{2}", release["usbVersion"]):
             raise ValueError("Expected a USB release version like usb-20261211-01.")

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-: "${IDF_PATH:?Read ESP-IDF v5.4.1 export.sh before running this test.}"
+: "${IDF_PATH:?Read ESP-IDF v5.5.7 export.sh before running this test.}"
 test_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 project_dir="$(cd -- "$test_dir/.." && pwd)"
 components="$IDF_PATH/components"
@@ -40,7 +40,8 @@ if [[ $suite != identity ]]; then
         -I "$probe_dir" -I "$test_dir/storage_host" -I "$project_dir/main" -I "$mbed_source/include" \
         -iquote "$components/nvs_flash/include" -iquote "$components/nvs_sec_provider/include" \
         -iquote "$components/esp_partition/include" -iquote "$components/esp_common/include" \
-        -iquote "$components/esp_hw_support/include" -iquote "$components/soc/esp32c3/include" \
+        -iquote "$components/esp_hw_support/include" -iquote "$components/hal/include" \
+        -iquote "$components/soc/esp32c3/include" \
         -iquote "$components/efuse/include" -iquote "$components/efuse/esp32c3/include" \
         "$test_dir/storage_host/test.c" "$probe_dir/check.c" "$project_dir/main/user_storage.c" \
         "$project_dir/main/storage_key.c" "$lib/libmbedcrypto.a" -o "$test_tmp/storage"

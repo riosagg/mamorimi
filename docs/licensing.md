@@ -2,13 +2,29 @@
 
 mamorimiの独自コードはAGPL v3（`AGPL-3.0-only`）で提供します。著作権表示は **Copyright (c) 2026 riosagg**。自作の文書・画像にはMITを適用します。以前MITで入手した版は、そのライセンスに従って利用できます。[AGPL v3原文](../LICENSE)・[MIT原文](LICENSE)
 
-C3／S3のダッシュボードには、ESP-IDF v5.4.1で実際にリンクされたWi-Fi・無線制御のアーカイブを対象とする、第7条の追加許可が付きます。対象アーカイブの実装ソースを省いて、リンク済みのファームウェアを配布できます。mamorimi本体とその改変、対応するビルド手順やスクリプトにはAGPL v3のソース提供条件が適用されます。[リンク例外の原文](../LICENSE-EXCEPTION)
+C3／S3ダッシュボード版には、AGPL v3第7条に基づく[リンク例外](../LICENSE-EXCEPTION)が付きます。ファームウェアの配布時に実装ソースを省略できるのは、指定した版の未改変アーカイブに限ります。mamorimi本体とその改変、必要なビルド・インストール用スクリプトなど、その他の対応ソースは引き続き提供します。公開済みv0.1には[ESP-IDF v5.4.1用の例外](https://github.com/riosagg/mamorimi/blob/v0.1/LICENSE-EXCEPTION)が適用されます。
 
 第三者のソフトウェア、証明書データ、ライセンス原文はそれぞれの原条件で提供される。対象・用途・版・原文の保存先は [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES)、依存一覧は [SBOM](../SBOM.cdx.json) にまとめる。`licenses/manifest.json` に取得元と同梱文書のSHA-256を記録する。
 
+## v0.1.1 開発版の配布前確認
+
+2026年12月21日に[ESP-IDF v5.5.7](https://github.com/espressif/esp-idf/tree/90072eb93770b5edeea9fe97456a240fc71645fd)の通常ビルドとUSB用ビルドのリンカーマップを照合しました。追加許可の対象は下表の固定コミットのうち、C3用6本とS3用5本です。ファイル名が同じ場合も機種ごとに区別します。
+
+| ESP-IDF v5.5.7の部品 | C3とS3の両方 | C3のみ |
+| --- | --- | --- |
+| [esp32-wifi-lib](https://github.com/espressif/esp32-wifi-lib/tree/28ba110ec55236d20796097a986cb21f6bf65760) | `libcore.a`、`libespnow.a`、`libnet80211.a`、`libpp.a` | `libmesh.a` |
+| [esp-phy-lib](https://github.com/espressif/esp-phy-lib/tree/5695f4f38108658bc4a33e4712c1ebcb34911434) | `libphy.a` | なし |
+
+両機種で `libespnow.a` のデータが3バイトずつ配置されたため、対象に追加しました。ブートローダーとRAM確認プログラムには対象のアーカイブは含まれません。S3の `libxt_hal.a` はMITの原文と対応ソースの入手先を別途提供します。
+
+- `python3 tools/tests/test_link_exception.py -v` で、固定版・部品表・第三者表示・例外本文・ソース中の参照を照合します。
+- CIは通常ビルド後に両機種のアプリとブートローダーを検査します。手元でも `python3 tools/check_link_exception.py --target esp32c3 --app experiments/c3-csi-live/build/esp32c3` で実行できます。S3では両方の `esp32c3` を `esp32s3` に置き換えます。
+- 配布ツールはRAM確認プログラムも検査し、SDKとサブモジュールのコミット、対象ファイルの内容をGitの記録と照合します。検査はメモリー領域に配置されたSDK内のアーカイブを対象とし、破棄されたセクション、読み込み一覧、デバッグ情報を除きます。
+- 対象が増減した場合やSDKを更新した場合は、再配布条件と対応ソースの有無を調べ、追加許可を出せる権利者が範囲を確認します。テストは追加許可を自動で拡張しません。
+
 ## 確認範囲
 
-USB配布版 `usb-20261220-01` の部品表は、書き込み用ZIPとその中の対応ソースZIPの `SBOM.cdx.json`（主要部品・SDK・PC用ツール24件）と `SBOM.browser.cdx.json`（ブラウザー用5件）です。配布版のライセンス原文・表示43件は `licenses/manifest.json` のSHA-256で照合できます。[対応ソースの確認方法](publication.md#ファームウェアのマニフェスト)
+公開済みv0.1のUSB配布版 `usb-20261220-01` の部品表は、書き込み用ZIPとその中の対応ソースZIPの `SBOM.cdx.json`（主要部品・SDK・PC用ツール24件）と `SBOM.browser.cdx.json`（ブラウザー用5件）です。配布版のライセンス原文・表示43件は `licenses/manifest.json` のSHA-256で照合できます。[対応ソースの確認方法](publication.md#ファームウェアのマニフェスト)
 
 リポジトリ直下の部品表は開発用の一覧です。[書き込みページの部品表](../dashboard-installer/SBOM.browser.cdx.json)は[参照用ZIPの版](../dashboard-installer/release.json)に合わせています。配布ツールは、配布する版の識別子とファームウェアのビルド入力の照合値をZIPに記録します。
 
@@ -17,7 +33,7 @@ USB配布版 `usb-20261220-01` の部品表は、書き込み用ZIPとその中�
 配布候補 `dashboard-rc-20261208-fa4b941` のダッシュボード、ブートローダー、RAM用の事前確認プログラムについて、リンク結果とSDK・ツールチェーンのライセンスを確認しました。
 
 - FreeRTOSとcJSONはMIT、lwIP・TLSF・wpa_supplicantなどのBSD由来部分は各ライセンスの表示を同梱します。lwIPとwpa_supplicantは、リンクされたソースと参照ヘッダーから個別の著作権表示を抜き出して添付しています。ESP-IDFとmDNSのApache 2.0原文、Mbed TLSとNewlibの表示も同梱しています。[部品と原文の一覧](../THIRD_PARTY_NOTICES)
-- 例外は、両機種の `libcore.a`、`libnet80211.a`、`libpp.a`、`libphy.a` と、C3で使う `libmesh.a` に適用します。S3の `libxt_hal.a` は、Espressifのビルド記録にあるアーカイブと配布版で使うアーカイブを照合しました。対応ソースの入手先と、元ソースのMIT原文を添付します。[対象と版](../LICENSE-EXCEPTION)・[Xtensa HALの対応ソース](../dashboard-installer/SOURCE.md#esp32-s3のxtensa-hal)
+- v0.1の例外は両機種の `libcore.a`、`libnet80211.a`、`libpp.a`、`libphy.a` と、C3の `libmesh.a` が対象でした。[v0.1の対象と版](https://github.com/riosagg/mamorimi/blob/v0.1/LICENSE-EXCEPTION)・[Xtensa HALの対応ソース](../dashboard-installer/SOURCE.md#esp32-s3のxtensa-hal)
 - ブラウザー側はesptool-js、atob-lite、pakoとそのzlib由来部分、esp-flasher-stub、qrcode-generatorを照合しました。各原文と、バージョンを固定したソースの入手先を添付します。[ブラウザーの同梱部品](../dashboard-installer/BROWSER_NOTICES.md)
 
 SBOMはCycloneDX 1.6形式の手動管理一覧で、SDKの主要な推移依存とPC用ツールを含む。対象はソースとビルド環境の部品。OS、ブラウザ、Python標準ライブラリ、全てのネイティブwheel内部部品、CIの全推移依存までは分解していないため、completenessは`incomplete`とする。配布バイナリ固有の最終部品表は、配布版の確定時にビルドから更新する。

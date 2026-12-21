@@ -8,7 +8,7 @@ mamorimi is free, open-source software that helps you check in on family members
 
 [Setup guide](https://mamorimi.tooluu.co.uk/guide/en) · [USB installer](https://mamorimi.tooluu.co.uk/writer/?lang=en#install) · [Placement and test results](https://mamorimi.tooluu.co.uk/data/en/)
 
-**v0.1 pre-release · USB build `usb-20261220-01`** · [Release files](https://github.com/riosagg/mamorimi/releases/tag/v0.1) · [Release notes and board tests (Japanese)](docs/releases/v0.1.md) · [Licenses and corresponding source](https://mamorimi.tooluu.co.uk/writer/licenses)
+**v0.1.1 pre-release · USB build `usb-20261221-01`** · [Release files](https://github.com/riosagg/mamorimi/releases/tag/v0.1.1) · [Release notes and board tests (Japanese)](docs/releases/v0.1.1.md) · [Licenses and corresponding source](https://mamorimi.tooluu.co.uk/writer/licenses)
 
 ## What can I do with mamorimi?
 
@@ -27,12 +27,12 @@ For best results, place the ESP32 and router on opposite sides of a path people 
 
 You’ll need a supported board with at least 4 MiB of flash memory, a USB data cable, a computer running Chrome or Edge, and a phone. For Telegram alerts, the ESP32 needs a 2.4 GHz Wi-Fi network with internet access.
 
-| Board | What we tested in v0.1 |
+| Board | What we tested in v0.1.1 |
 | --- | --- |
-| **ESP32-C3 (recommended)** | On a physical board, we updated the firmware while keeping settings, reconnected to Wi-Fi, resumed monitoring and received a Telegram alert after a prolonged interruption. |
+| **ESP32-C3 (recommended)** | We built the firmware and ran simulated USB tests. The physical C3 tests for settings retention, Wi-Fi reconnection and Telegram alerts used [v0.1](docs/releases/v0.1.md). |
 | **ESP32-S3 (experimental)** | We built the firmware and ran simulated USB tests. We haven’t tested this release on a physical S3. |
 
-See the [board test records (Japanese)](docs/development-status.md#v01-試験公開に向けた確認). If your router supports it, use a [guest network](https://mamorimi.tooluu.co.uk/guide/en#guest-wifi) isolated from your main network. To open the dashboard, your phone must be on the same network as the ESP32, and the router must allow the two devices to communicate.
+See the [v0.1.1 test records (Japanese)](docs/development-status.md#v011-開発版の互換性確認). If your router supports it, use a [guest network](https://mamorimi.tooluu.co.uk/guide/en#guest-wifi) isolated from your main network. To open the dashboard, your phone must be on the same network as the ESP32, and the router must allow the two devices to communicate.
 
 ### Install and verify the device
 
@@ -72,7 +72,7 @@ The [packaging guide (Japanese)](docs/publication.md) covers the combined Cloudf
 
 ## Development
 
-Use [ESP-IDF v5.4.1](docs/idf-version.txt). Keep local build settings, device-specific QR codes, Wi-Fi and Telegram credentials, and raw measurements private. Most of the development notes below are in Japanese.
+Use [ESP-IDF v5.5.7](docs/idf-version.txt). Keep local build settings, device-specific QR codes, Wi-Fi and Telegram credentials, and raw measurements private. Most of the development notes below are in Japanese.
 
 | Component | What you’ll find |
 | --- | --- |
@@ -87,6 +87,6 @@ Use [ESP-IDF v5.4.1](docs/idf-version.txt). Keep local build settings, device-sp
 
 Copyright © 2026 riosagg.
 
-- Original code is licensed under the [GNU AGPL v3](LICENSE), including the CSS and JavaScript for the installer, dashboard, user guide and technical pages. The C3/S3 dashboard firmware has a [linking exception](LICENSE-EXCEPTION) for specific Espressif libraries.
+- Original code is licensed under the [GNU AGPL v3](LICENSE), including the CSS and JavaScript for the installer, dashboard, user guide and technical pages. The C3/S3 dashboard firmware has a [linking exception](LICENSE-EXCEPTION) limited to the listed unmodified libraries in ESP-IDF v5.5.7. The published v0.1 release retains [its original exception](https://github.com/riosagg/mamorimi/blob/v0.1/LICENSE-EXCEPTION).
 - Original documentation and images are licensed under the [MIT License](docs/LICENSE), including the READMEs, specifications, guide text and diagrams.
 - Third-party libraries and assets retain their own licenses. See [third-party notices](THIRD_PARTY_NOTICES), the [firmware software bill of materials](SBOM.cdx.json), the [installer software bill of materials](dashboard-installer/SBOM.browser.cdx.json) and [licensing notes (Japanese)](docs/licensing.md).

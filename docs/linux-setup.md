@@ -4,7 +4,7 @@ Windows と同じ成果物を作る。配布版の導入・更新はPCのChrome�
 ここに書くのは**開発環境の手順**だけ。
 
 - 対象: Linux（Arch / CachyOS / Ubuntu など）、macOS、Windows 上の WSL2
-- 固定する ESP-IDF: **v5.4.1**（`docs/idf-version.txt`）
+- 固定する ESP-IDF: **v5.5.7**（`docs/idf-version.txt`）
 - 変わるのは「ポート名」と「ツールの入れ方」だけ
 
 ---
@@ -54,11 +54,13 @@ ls -l /dev/ttyACM0
 
 Debian/Ubuntu 系は `dialout`。
 
-### 2.3 ESP-IDF v5.4.1
+### 2.3 ESP-IDF v5.5.7
+
+旧版を残す場合は、以下の `$HOME/esp/esp-idf` を別の空きディレクトリに読み替え、v5.5.7用に新しいビルド先を使う。既存の `sdkconfig` とビルドキャッシュは流用しない。
 
 ```bash
 mkdir -p "$HOME/esp"
-git clone -b v5.4.1 --recursive https://github.com/espressif/esp-idf.git "$HOME/esp/esp-idf"
+git clone -b v5.5.7 --recursive https://github.com/espressif/esp-idf.git "$HOME/esp/esp-idf"
 cd "$HOME/esp/esp-idf"
 ```
 
@@ -67,7 +69,7 @@ CachyOS のシステム Python が 3.14 の場合は、ESP-IDF 用に Python 3.1
 
 ```bash
 sudo pacman -S --needed python313  # CachyOS
-python3.13 tools/idf_tools.py install --targets=esp32c3
+python3.13 tools/idf_tools.py install --targets=esp32c3,esp32s3
 python3.13 tools/idf_tools.py install-python-env
 ```
 
@@ -75,20 +77,20 @@ Python 3.13 で導入した環境を、ESP-IDF を使う端末で開く。
 
 ```fish
 # fish
-set -gx IDF_PYTHON_ENV_PATH "$HOME/.espressif/python_env/idf5.4_py3.13_env"
+set -gx IDF_PYTHON_ENV_PATH "$HOME/.espressif/python_env/idf5.5_py3.13_env"
 source "$HOME/esp/esp-idf/export.fish"
 idf.py --version
 ```
 
 ```bash
 # Bash / Zsh
-export IDF_PYTHON_ENV_PATH="$HOME/.espressif/python_env/idf5.4_py3.13_env"
+export IDF_PYTHON_ENV_PATH="$HOME/.espressif/python_env/idf5.5_py3.13_env"
 . "$HOME/esp/esp-idf/export.sh"
 idf.py --version
 ```
 
-システム Python を使う場合は `./install.sh esp32c3` で導入し、シェルに合った `export.sh` または `export.fish` を読み込む。
-`idf.py --version` で `ESP-IDF v5.4.1` を確認する。有効化は **ESP-IDF を使う端末を開くたびに必要**。
+システム Python を使う場合は `./install.sh esp32c3,esp32s3` で導入し、シェルに合った `export.sh` または `export.fish` を読み込む。
+`idf.py --version` で `ESP-IDF v5.5.7` を確認する。有効化は **ESP-IDF を使う端末を開くたびに必要**。
 
 ### 2.4 確認
 
@@ -109,7 +111,7 @@ sudo apt install git wget flex bison gperf python3 python3-pip python3-venv \
 sudo usermod -aG dialout "$USER"     # 再ログイン
 ```
 
-以降は CachyOS と同じ（ESP-IDF の clone と `install.sh esp32c3`）。
+以降は CachyOS と同じ（ESP-IDF の clone と `install.sh esp32c3,esp32s3`）。
 
 ---
 

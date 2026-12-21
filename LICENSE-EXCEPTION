@@ -19,19 +19,22 @@ its modifications, the required build and installation scripts, and the
 information needed to obtain and use the listed libraries. The original
 license conditions for third-party materials apply.
 
-The permission is limited to the following archives distributed with ESP-IDF
-v5.4.1.
+The permission is limited to the following unmodified archives distributed
+with ESP-IDF v5.5.7, commit 90072eb93770b5edeea9fe97456a240fc71645fd.
+Paths are relative to the named Espressif repository at the stated commit.
 
-  Espressif esp32-wifi-lib, commit 3b8d9c40491730667c835dcbb03e1c224ba19941
+  Espressif esp32-wifi-lib, commit 28ba110ec55236d20796097a986cb21f6bf65760
     esp32c3/libcore.a
+    esp32c3/libespnow.a
     esp32c3/libmesh.a
     esp32c3/libnet80211.a
     esp32c3/libpp.a
     esp32s3/libcore.a
+    esp32s3/libespnow.a
     esp32s3/libnet80211.a
     esp32s3/libpp.a
 
-  Espressif esp-phy-lib, commit aa6bac1e0a83ea70fa3f03a72041efddaeb7b898
+  Espressif esp-phy-lib, commit 5695f4f38108658bc4a33e4712c1ebcb34911434
     esp32c3/libphy.a
     esp32s3/libphy.a
 

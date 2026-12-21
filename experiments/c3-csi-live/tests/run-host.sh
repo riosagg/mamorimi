@@ -3,7 +3,7 @@ set -euo pipefail
 
 test_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 project_dir="$(cd -- "$test_dir/.." && pwd)"
-: "${IDF_PATH:?Read ESP-IDF v5.4.1 export.sh before running this test.}"
+: "${IDF_PATH:?Read ESP-IDF v5.5.7 export.sh before running this test.}"
 json_dir="$IDF_PATH/components/json/cJSON"
 if [[ ! -f "$json_dir/cJSON.c" ]]; then
     printf 'cJSON source not found in ESP-IDF: %s\n' "$json_dir" >&2

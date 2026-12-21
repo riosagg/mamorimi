@@ -8,7 +8,7 @@ mamorimiは、カメラやマイクを使わずに、離れて暮らす家族を
 
 [セットアップガイド](https://mamorimi.tooluu.co.uk/guide/) · [PCでUSB書き込み](https://mamorimi.tooluu.co.uk/writer/) · [設置例と検証データ](https://mamorimi.tooluu.co.uk/data/) · [English guide](https://mamorimi.tooluu.co.uk/guide/en)
 
-**v0.1 試験公開版 · USB版 `usb-20261220-01`**　[リリースノートと機種別の確認状況](docs/releases/v0.1.md) · [ライセンスと対応ソース](https://mamorimi.tooluu.co.uk/writer/licenses)
+**v0.1.1 試験公開版 · USB版 `usb-20261221-01`**　[配布ファイル](https://github.com/riosagg/mamorimi/releases/tag/v0.1.1) · [リリースノートと機種別の確認状況](docs/releases/v0.1.1.md) · [ライセンスと対応ソース](https://mamorimi.tooluu.co.uk/writer/licenses)
 
 ## どんなことができる？
 
@@ -23,7 +23,7 @@ Wi-FiルーターとESP32を結ぶ線の近くを通ると、動きに反応し�
 
 ESP32-C3またはESP32-S3の対応基板（フラッシュメモリ4 MiB以上）、データ通信対応のUSBケーブル、ChromeかEdgeを使えるPC、スマホを用意します。Telegram通知を使う場合は、インターネットにつながる家庭の2.4 GHz Wi-Fiを用意します。
 
-初めて使う方には **ESP32-C3** をおすすめします。実機で設定を残した更新、Wi-Fiの再接続、計測の再開、Telegramの中断通知を確認しました。**ESP32-S3は試験対応**です。この版ではビルドと模擬試験まで確認しています。[機種別の試験記録](docs/development-status.md#v01-試験公開に向けた確認)
+初めて使う方には **ESP32-C3** をおすすめします。**ESP32-S3は試験対応**です。v0.1.1では両機種のビルドと模擬USB試験を行いました。この版の実機での導入・更新は未確認です。C3で設定を残した更新、Wi-Fi再接続、Telegramの中断通知を確認したのは[前回のv0.1](docs/releases/v0.1.md)です。
 
 ルーターが対応していれば、**家庭内の機器と分離できるゲストWi-Fi**をおすすめします。ダッシュボードを開くときは、スマホも本体と同じゲストWi-Fiにつなぎます。[ゲストWi-Fiの設定と確認](https://mamorimi.tooluu.co.uk/guide/#guest-wifi)
 
@@ -64,13 +64,13 @@ mamorimiは現状のまま提供されます。ご自身の判断と責任でご
 | [G0/G2計測ファーム](firmware/README.md)・[専用書き込みサイト](installer/README.md) | CSI取得や初期設定を評価するための開発用構成 |
 | [開発状況](docs/development-status.md)・[並行開発の手順](docs/collaboration.md) | 実機試験の範囲、長時間運転や検知精度の評価、担当の分け方 |
 
-ESP-IDFは [v5.4.1](docs/idf-version.txt) を使います。ローカルのビルド設定、機器別の設定用QR、Wi-Fi・Telegramの認証情報、生の計測データは非公開で管理します。
+ESP-IDFは [v5.5.7](docs/idf-version.txt) を使います。ローカルのビルド設定、機器別の設定用QR、Wi-Fi・Telegramの認証情報、生の計測データは非公開で管理します。
 
 ## ライセンス
 
 - **独自コード**はAGPL v3です。書き込みページ、ダッシュボード、利用者ガイド、技術紹介ページのCSS・JavaScriptも含みます。[AGPL v3原文](LICENSE)
 - **自作の文書・画像**はMITです。README、仕様書、利用者ガイド、技術紹介ページの本文・自作図などに適用します。[MIT原文](docs/LICENSE)
 
-Copyright (c) 2026 riosagg。C3／S3のダッシュボード版には、指定したEspressifライブラリとのリンク例外が付きます。[リンク例外](LICENSE-EXCEPTION)
+Copyright (c) 2026 riosagg。C3／S3ダッシュボード版の[リンク例外](LICENSE-EXCEPTION)は、ESP-IDF v5.5.7の指定した未改変ライブラリに限ります。公開済みのv0.1には[当時の例外](https://github.com/riosagg/mamorimi/blob/v0.1/LICENSE-EXCEPTION)が適用されます。
 
 第三者のライブラリと素材は、それぞれのライセンスで提供します。[第三者の表示](THIRD_PARTY_NOTICES)・[ファームウェアの部品表](SBOM.cdx.json)・[書き込みページの部品表](dashboard-installer/SBOM.browser.cdx.json)・[配布時の扱い](docs/licensing.md)

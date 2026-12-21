@@ -4,9 +4,9 @@ name: build
 #
 # 目的: 実機を持たない PC でも「ファームを壊していない」ことを即座に確認できるようにする。
 #
-# 参照の固定（2026-11-24 に公式情報から確認）:
-#   - コンテナー: espressif/idf の v5.4.1 マニフェスト digest
-#     （docs/idf-version.txt の v5.4.1 に一致。release-v5.4 は移動タグのため使わない）
+# 参照の固定（2026-12-21 に公式情報から確認）:
+#   - コンテナー: espressif/idf の v5.5.7 マニフェスト digest
+#     （docs/idf-version.txt の v5.5.7 に一致。release-v5.5 は移動タグのため使わない）
 #   - Actions: タグが指す commit SHA。Dependabot 等で更新するときは SHA も更新する。
 #     Node.js 20 の非推奨警告を避けるため、node24 で動く版を選んでいる。
 #   - permissions は contents: read だけに絞る。
@@ -14,19 +14,18 @@ name: build
 on:
   push:
     branches: [main]
-    paths:
+    paths: &build_paths
+      - 'docs/idf-version.txt'
+      - 'LICENSE-EXCEPTION'
+      - 'SBOM.cdx.json'
+      - 'THIRD_PARTY_NOTICES'
       - 'firmware/**'
       - 'installer/**'
       - 'experiments/c3-csi-live/**'
       - 'tools/**'
       - '.github/workflows/build.yml'
   pull_request:
-    paths:
-      - 'firmware/**'
-      - 'installer/**'
-      - 'experiments/c3-csi-live/**'
-      - 'tools/**'
-      - '.github/workflows/build.yml'
+    paths: *build_paths
   workflow_dispatch:
 
 permissions:
@@ -36,11 +35,13 @@ jobs:
   static-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (node24)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (node24)
       - name: Static check (brackets / declarations)
         run: python3 tools/check_g0.py
       - name: Check capture output permissions and file handling
         run: python3 tools/tests/test_g0_capture.py
+      - name: Check dashboard linking permission and SDK pins
+        run: python3 tools/tests/test_link_exception.py -v
       - name: Test installer partition planning and USB protocol
         working-directory: installer
         run: |
@@ -51,9 +52,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container:
-      image: espressif/idf:v5.4.1@sha256:6b4adab7b282e9261a154d7130fb4945a3c28bd35c2e914357c2f522643cb92a
+      image: espressif/idf:v5.5.7@sha256:aa17bee083eb2dddc80b9e42303da1b37c2339cec539fcb38ebf32c5c3e5cafe
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (node24)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (node24)
 
       - name: Host tests (security, dashboard, setup, identity and storage)
         working-directory: experiments/c3-csi-live
@@ -65,9 +66,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     container:
-      image: espressif/idf:v5.4.1@sha256:6b4adab7b282e9261a154d7130fb4945a3c28bd35c2e914357c2f522643cb92a
+      image: espressif/idf:v5.5.7@sha256:aa17bee083eb2dddc80b9e42303da1b37c2339cec539fcb38ebf32c5c3e5cafe
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (node24)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (node24)
 
       - name: Build G0 firmware
         working-directory: firmware
@@ -98,6 +99,14 @@ jobs:
             -DSDKCONFIG="$PWD/build/esp32s3/sdkconfig" \
             -DSDKCONFIG_DEFAULTS='sdkconfig.defaults' build
 
+      - name: Check linked archives against LICENSE-EXCEPTION
+        run: |
+          set -e
+          for target in esp32c3 esp32s3; do
+            python3 tools/check_link_exception.py --target "$target" \
+              --app "experiments/c3-csi-live/build/$target"
+          done
+
       - name: Dashboard size report
         working-directory: experiments/c3-csi-live
         run: |
@@ -108,7 +117,7 @@ jobs:
           done
 
       - name: Upload G0 artifacts
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0 (node24)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (node24)
         with:
           name: g0-firmware
           path: |

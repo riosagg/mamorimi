@@ -1246,7 +1246,7 @@ static void wifi_start(void)
         if (ap_mode) ESP_ERROR_CHECK(esp_netif_dhcps_stop(wifi));
         else ESP_ERROR_CHECK(esp_netif_dhcpc_stop(wifi));
         ESP_ERROR_CHECK(esp_netif_set_ip_info(wifi,&address));
-        // IDF v5.4.1 leases .2 through .101 on this subnet. The sensor's .250 is reserved.
+        // IDF v5.5.7 leases .2 through .101 on this subnet. The sensor's .250 is reserved.
         if (ap_mode) {
             ESP_ERROR_CHECK(esp_netif_dhcps_start(wifi));
             portENTER_CRITICAL(&lock);

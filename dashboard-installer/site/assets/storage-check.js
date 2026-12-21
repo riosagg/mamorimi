@@ -3,9 +3,12 @@ export function ramSegments(bytes, chipId) {
   const invalid = () => { throw new Error('Invalid storage check image'); };
   if (bytes.length < 24 || bytes[0] !== 0xe9 || !bytes[1] || bytes[1] > 16) invalid();
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  if (view.getUint16(12, true) !== chipId) invalid();
+  if ((chipId !== 5 && chipId !== 9) || view.getUint16(12, true) !== chipId) invalid();
   const entry = view.getUint32(4, true);
-  const ranges = [[0x3fc80000, 0x3fd00000], [0x40370000, 0x40400000], chipId === 9 ? [0x600fe000, 0x60100000] : [0x50000000, 0x50004000]];
+  // IDF 5.5.7 places .rtc.force_slow in the 8 KiB RTC region on both chips.
+  // S3 also has a separate RTC FAST region used by the IDF 5.4.1 probe.
+  const ranges = [[0x3fc80000, 0x3fd00000], [0x40370000, 0x40400000], [0x50000000, 0x50002000]];
+  if (chipId === 9) ranges.push([0x600fe000, 0x60100000]);
   const segments = [];
   let at = 24;
   for (let i = 0; i < bytes[1]; ++i) {

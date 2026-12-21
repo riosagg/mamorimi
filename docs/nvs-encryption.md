@@ -25,7 +25,7 @@ USBコンソールを使う場合は115200 baudで `nvs-status` を送ります�
 
 鍵はeFuseに保存し、HMAC周辺回路でNVSのAES-XTS鍵を導出します。フラッシュ単体の読み出しから保存設定を守る機能です。任意のファームウェアを実行できる物理アクセスへの対策は、Secure Bootなどを含む別の工程です。[EspressifのC3向け仕様](https://docs.espressif.com/projects/esp-idf/en/v5.4.1/esp32c3/api-reference/storage/nvs_encryption.html#nvs-encryption-hmac-peripheral-based-scheme) · [S3向け仕様](https://docs.espressif.com/projects/esp-idf/en/v5.4.1/esp32s3/api-reference/storage/nvs_encryption.html#nvs-encryption-hmac-peripheral-based-scheme)
 
-USBページの事前判定には `tools/usb-storage-check/` のRAM専用プログラムを使います。ESP-IDF v5.4.1でこのディレクトリを開き、対象ごとに次のようにビルドします。ESP32-S3では `esp32c3` を `esp32s3` に置き換えます。
+USBページの事前判定には `tools/usb-storage-check/` のRAM専用プログラムを使います。ESP-IDF v5.5.7でこのディレクトリを開き、対象ごとに次のようにビルドします。ESP32-S3では `esp32c3` を `esp32s3` に置き換えます。
 
 ```sh
 idf.py -B build/esp32c3 -DIDF_TARGET=esp32c3 -DSDKCONFIG="$PWD/build/esp32c3/sdkconfig" -DSDKCONFIG_DEFAULTS=ram.defaults build

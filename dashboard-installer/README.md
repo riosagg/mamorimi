@@ -7,7 +7,7 @@ PCのChrome／EdgeからC3／S3にUSBで書き込み、更新もできる静的�
 - `site/assets/ui.js` は表示、言語切り替え、USB操作の進行、QRの描画を担当します。
 - `site/check.html` と `site/assets/phone.js` は手順4のスマホ用照合画面です。`site/assets/certificate.js` でパソコンと同じ形式のSHA-256を確認します。HTTPSで公開した書き込みページで、USBから読んだ証明書の指紋に毎回異なる乱数を加えたハッシュをQRのURLフラグメントに入れます。読み込み時にフラグメントを消し、スマホ内で照合します。QRの発行元の認証は行えないため、自分のパソコンで生成したQRを直接読んだことを使用者に確認します。
 - `site/assets/device.js` はマニフェスト、USB書き込み、読み戻し、起動後の機器情報を扱います。`storage-check.js` はRAM専用の互換性確認とやり取りします。
-- [release.json](release.json) にUSB配布版の `usbVersion` と、参照用ZIPの版、コミット、SHA-256を記録します。参照用ZIPからはブラウザー用ライブラリやライセンスを取得します。ファームとRAM用プログラムは作業ツリーからビルドします。
+- [release.json](release.json) にUSB配布版の `usbVersion` と、参照用ZIPの版、コミット、SHA-256を記録します。ブラウザー用ライブラリは参照用ZIPから取得し、部品表とライセンスはリポジトリのファイルを使います。ファームとRAM用プログラムは作業ツリーからビルドします。
 
 配布物の作成とローカルプレビューは[公開手順](../docs/publication.md)を参照してください。G0/G2の計測用ファームとその書き込みページは[計測用インストーラー](../installer/README.md)から使えます。
 

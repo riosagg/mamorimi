@@ -15,7 +15,7 @@ PC のページは共通の配布ファイルを取得し、USB の操作をブ�
 
 ## サイト配布物のビルド
 
-配布する PC で ESP-IDF v5.4.1 を有効にし、リポジトリのルートから実行する。
+配布する PC で ESP-IDF v5.5.7 を有効にし、リポジトリのルートから実行する。
 
 ```bash
 npm --prefix installer ci --ignore-scripts

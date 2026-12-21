@@ -86,7 +86,7 @@ if [ -n "$py" ]; then
     item "$py" "$(command -v $py) ($pyver)" 0
     case "$pyver" in
         3.8|3.9|3.1[0-9]) ;;
-        *) item "python version" "ESP-IDF v5.4 の推奨は 3.10〜3.13。$pyver は避ける" 1 ;;
+        *) item "python version" "ESP-IDF v5.5 での推奨は 3.10〜3.13。$pyver は避ける" 1 ;;
     esac
 else
     item "python3" "(未導入)" 1
@@ -146,7 +146,7 @@ echo "    sudo pacman -S --needed gcc git make flex bison gperf python cmake nin
 echo "    sudo pacman -S --needed python-pyserial"
 echo "    sudo usermod -aG uucp \$USER      # 再ログインが必要"
 echo
-echo "  ESP-IDF v5.4.1 の導入と有効化は docs/linux-setup.md の 2.3 を参照（fish 対応）"
+echo "  ESP-IDF v5.5.7 の導入と有効化は docs/linux-setup.md の 2.3 を参照（fish 対応）"
 echo
 echo "  その後:"
 echo "    cd firmware"

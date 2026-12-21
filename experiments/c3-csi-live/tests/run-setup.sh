@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-: "${IDF_PATH:?Read ESP-IDF v5.4.1 export.sh before running this test.}"
+: "${IDF_PATH:?Read ESP-IDF v5.5.7 export.sh before running this test.}"
 test_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 project_dir="$(cd -- "$test_dir/.." && pwd)"
 json_dir="$IDF_PATH/components/json/cJSON"

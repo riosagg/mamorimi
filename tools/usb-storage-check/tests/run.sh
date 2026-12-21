@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-: "${IDF_PATH:?Set IDF_PATH to ESP-IDF v5.4.1}"
+: "${IDF_PATH:?Set IDF_PATH to ESP-IDF v5.5.7}"
 dir="$(cd -- "$(dirname -- "$0")" && pwd)"
 storage="$dir/../../../experiments/c3-csi-live"
 c="$IDF_PATH/components"
