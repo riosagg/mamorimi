@@ -1,4 +1,4 @@
-"""Check release packaging and navigation between the installer and both guides."""
+"""Check release packaging and navigation across the homepages, installer and guides."""
 
 from datetime import datetime
 from hashlib import sha256
@@ -23,6 +23,7 @@ class Links(HTMLParser):
         self.by_id = {}
         self.ids = set()
         self.targets = set()
+        self.anchors = set()
         self.feed(page.decode())
 
     def handle_starttag(self, tag, attrs):
@@ -32,8 +33,11 @@ class Links(HTMLParser):
         for key in ("href", "src"):
             if values.get(key):
                 self.targets.add(values[key])
-        if tag == "a" and "id" in values:
-            self.by_id[values["id"]] = values
+        if tag == "a":
+            if "href" in values:
+                self.anchors.add(values["href"])
+            if "id" in values:
+                self.by_id[values["id"]] = values
 
 
 class ReleaseNavigationTest(unittest.TestCase):
@@ -46,6 +50,10 @@ class ReleaseNavigationTest(unittest.TestCase):
         cls.guide_pages = builder["load_source"](builder["ROOT"] / "user-guide",
                                                 builder["GUIDE_PAGES"] + builder["DATA_PAGES"])
         writing, guide = cls.linked_pages()
+        # Include the real assets shared with the homepages, without loading all guide screenshots.
+        guide.update(builder["load_source"](builder["ROOT"] / "user-guide",
+                                            (*builder["BRAND_FILES"], "images/placement.svg")))
+        writing.update(builder["load_source"](builder["INSTALLER"] / "site", ("licenses.html",)))
         cls.standalone = builder["release_archives"](writing, guide, cls.tag)
         cls.release = builder["release_archives"](writing, guide, cls.tag, cloudflare_pages=True)
         with cls.site() as site:
@@ -69,9 +77,8 @@ class ReleaseNavigationTest(unittest.TestCase):
         self.assertEqual(release.pop("SHA256SUMS"), builder["checksums"](release))
         with self.site() as site:
             self.assertEqual(site.read("_redirects").splitlines(),
-                             [b"/ /guide/ 302", b"/data/ /guide/data 302", b"/data/en/ /guide/data-en 302"])
-            self.assertIn(b"url=./guide/", site.read("index.html"))
-            self.assertIn(b"/guide/", site.read("404.html"))
+                             [b"/data/ /guide/data 302", b"/data/en/ /guide/data-en 302"])
+            self.assertTrue({"/", "/en/", "/guide/", "/guide/en"} <= Links(site.read("404.html")).anchors)
             for folder, name in (("writer", f"mamorimi-usb-writer-{self.tag}-agpl.zip"),
                                  ("guide", "mamorimi-user-guide-ja.zip")):
                 self.assertEqual(release[name], self.standalone[name])
@@ -79,6 +86,50 @@ class ReleaseNavigationTest(unittest.TestCase):
                     self.assertNotIn("_headers", part.namelist())
                     for path in part.namelist():
                         self.assertEqual(site.read(f"{folder}/{path}"), part.read(path))
+
+    def test_cloudflare_homepages(self):
+        sections = {"activity-alert", "inactivity-alert", "telegram-status", "notification-rules",
+                    "telegram-family", "placement-check"}
+        with self.site() as site:
+            files = {name: site.read(name) for name in site.namelist() if name != "SHA256SUMS"}
+            self.assertEqual(site.read("SHA256SUMS"), builder["checksums"](files))
+        self.assertEqual({name for name in files if not name.startswith(("writer/", "guide/"))},
+                         set(builder["PAGES_SOURCE"]))
+        aliases = {"/data/": "guide/data.html", "/data/en/": "guide/data-en.html"}
+        for lang, home, other, guide, data in (
+            ("ja", "/", "/en/", "/guide/", "/data/"),
+            ("en", "/en/", "/", "/guide/en", "/data/en/"),
+        ):
+            name = home.lstrip("/") + "index.html"
+            html = files[name].decode()
+            page = Links(files[name])
+            with self.subTest(page=name):
+                self.assertIn(f'<html lang="{lang}">', html)
+                self.assertNotRegex(html.lower(), r'noindex|nofollow|http-equiv="refresh"|<style\b| style=')
+                self.assertNotIn("mamorimi.tooluu.co.uk", html)
+                self.assertTrue({other, guide, data, "/writer/licenses", f"/writer/?lang={lang}#install"}
+                                <= page.anchors)
+                self.assertEqual({a for a in page.anchors if a.startswith("/guide/") and "#" in a},
+                                 {guide + "#" + section for section in sections})
+                self.assertEqual(html.count('class="cover"'), 6)
+                self.assertTrue({"/home.js", "/home.css", "/assets/morning-magazine.webp"}
+                                <= {urlsplit(u).path for u in page.targets})
+            for target in page.targets:
+                url = urlsplit(urljoin(home, target))
+                with self.subTest(page=name, target=target):
+                    if url.netloc or url.scheme:
+                        self.assertTrue(target.startswith("https://github.com/riosagg/mamorimi"))
+                        continue
+                    path = url.path.lstrip("/")
+                    if url.path.endswith("/"):
+                        path = aliases.get(url.path, path + "index.html")
+                    elif "." not in path:
+                        path += ".html"
+                    self.assertIn(path, files)
+                    if url.fragment:
+                        self.assertIn(url.fragment, Links(files[path]).ids)
+        self.assertIn(b'url("assets/feature-lines.svg")', files["home.css"])
+        self.assertNotIn(b"<style", files["assets/feature-lines.svg"])
 
     def test_cloudflare_pages_security_headers(self):
         with self.site() as site:

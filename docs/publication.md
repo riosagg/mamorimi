@@ -2,7 +2,9 @@
 
 初回配布版は、ESP32-C3とESP32-S3のどちらもPCからUSBで導入・更新します。スマホではQRからWi-Fiを設定し、ダッシュボードで計測とTelegramの設定を行えます。スマホとTelegramからのファームウェア更新は受け付けません。
 
-**[v0.1.1 試験公開版](releases/v0.1.1.md)**　USB版 `usb-20261221-01` の[リンク例外](licensing.md#v011-開発版の配布前確認)はESP-IDF v5.5.7用に更新済みです。再帰チェックアウトしたSDKを使い、配布ビルドで両機種のリンク結果とライブラリ原本の照合に合格したことを確認してください。以下の初回公開の記録はv0.1のものです。
+**[v0.1.2 試験公開版](releases/v0.1.2.md)**　USB版 `usb-20261226-01` ではC3のUSB入力を修正しました。ESP-IDF v5.5.7と[リンク例外](licensing.md#v011-開発版の配布前確認)はv0.1.1と同じです。再帰チェックアウトしたSDKを使い、配布ビルドで両機種のリンク結果とライブラリ原本を照合します。
+
+設定済みのC3では、配布ファイルを使ってv0.1からUSBで更新し、設定の保持と計測の再開を確認しました。公開前に、最終ZIPのC3用ファイルが[実機で照合したもの](development-status.md#v012-c3のusb更新)と一致することを確認します。ブラウザーからの書き込み、初回の鍵保存とQR①表示、S3の実機試験は未確認です。以下の初回公開の記録はv0.1のものです。
 
 ## 初回公開までのチェックリスト
 
@@ -58,12 +60,14 @@ python3 tools/build-public-release.py /path/to/mamorimi-dashboard-rc-20261208.zi
 
 | `build/public-release-pages/` の出力 | 用途 |
 | --- | --- |
-| `mamorimi-cloudflare-pages-<usbVersion>.zip` | サイト全体。トップは `/guide/` に転送し、`/writer/` で書き込み、`/data/` で検証データを確認できます。 |
+| `mamorimi-cloudflare-pages-<usbVersion>.zip` | サイト全体。日本語トップは `/`、英語トップは `/en/`。どちらからも利用者ガイド、書き込み、検証データへ進めます。 |
 | `mamorimi-usb-writer-dashboard-<usbVersion>-agpl.zip` | 書き込みページ、機種別ファームウェア、対応ソース、ライセンスを収録します。 |
 | `mamorimi-user-guide-ja.zip` | 日英のガイド、検証データ、画像を収録します。 |
 | `SHA256SUMS` | 上記3つのZIPを照合します。 |
 
-`--output` で版別の出力先を選べます。実機試験を始めたら、その時のZIPとハッシュを保管し、公開時に再ビルドしません。Cloudflare Pagesの[ダッシュボードから直接アップロード](https://developers.cloudflare.com/pages/get-started/direct-upload/)する場合は、一括ZIPだけを選びます。ルートに `_headers`、`_redirects`、`index.html`、`404.html`、`writer/`、`guide/` が並びます。リンクは相対指定のためドメインの事前指定は不要です。
+`--output` で版別の出力先を選べます。実機試験を始めたら、その時のZIPとハッシュを保管し、公開時に再ビルドしません。Cloudflare Pagesの[ダッシュボードから直接アップロード](https://developers.cloudflare.com/pages/get-started/direct-upload/)する場合は、一括ZIPだけを選びます。ルートに `_headers`、`_redirects`、`index.html`、`en/`、`home.css`、`home.js`、`assets/`、`404.html`、`writer/`、`guide/`、`SHA256SUMS` が並びます。
+
+[日本語トップ](../dashboard-installer/pages/index.html)と[英語トップ](../dashboard-installer/pages/en/index.html)は、ガイドのロゴと設置図を共用します。サイト内のリンクは同じドメインで開きます。書き込みページには `?lang=ja#install` または `?lang=en#install` を付け、ブラウザーの言語にかかわらず選んだ言語で開きます。トップだけを更新するときもサイト全体を用意し、公開済みの個別ZIPと `writer/`、`guide/` が一致することを確認します。公開済みのZIPと照合値は上書きせず、更新用の一括ZIPは別に保管します。
 
 検証データはガイドZIP内の `data.html`（日本語）と `data-en.html`（英語）です。Cloudflare Pagesでは [転送設定](../dashboard-installer/pages/_redirects) で `/data/` と `/data/en/` からも開けます。単体のZIPを展開した場合はガイド上部のリンクを使います。
 
@@ -148,7 +152,7 @@ ZIPを新しいフォルダに展開し、隠しファイルも含めて内容�
 
 ## OSSサイトに載せる紹介文とリンク
 
-OSSの総合紹介サイトは `tooluu.co.uk` です。mamorimiのガイドと書き込みページは専用のCloudflare Pagesプロジェクトで `mamorimi.tooluu.co.uk` に配置する予定です。一括ZIPにはドメイン名を固定していません。
+OSSの総合紹介サイトは `tooluu.co.uk` です。専用サイトの更新後は、総合サイトの紹介ページから[日本語トップ](https://mamorimi.tooluu.co.uk/)または[英語トップ](https://mamorimi.tooluu.co.uk/en/)に案内します。一括ZIPにはドメイン名を固定していません。
 
 HTTPSで各ページの表示を確認してから、下の紹介文のリンクを実際のURLに置き換えます。
 
@@ -186,7 +190,7 @@ GitHub Actionsの [web-tests](../.github/workflows/web-tests.yml) は、対象�
 | ジョブ | 確認範囲 |
 | --- | --- |
 | `browser-tests` | リポジトリ内のダッシュボードをFirefoxで操作。ローカルの模擬機器と仮想音声出力を使用 |
-| `guide-tests` | ロゴ・アイコン、日英ガイドと書き込みページのリンク、対応ソースのREADME、テスト用ZIPの構成、Cloudflare Pagesの転送とセキュリティヘッダー |
+| `guide-tests` | ロゴ・アイコン、日英トップと各機能からガイドへのリンク、書き込みページ、対応ソースのREADME、テスト用ZIPの構成、Cloudflare Pagesの転送とセキュリティヘッダー |
 
 通常のCIでは配布用ZIPの作成や公開は行いません。公開前には以下の手順で最終ZIPを展開し、模擬USB試験とUSB専用版のブラウザー試験も行います。
 
@@ -224,9 +228,9 @@ MAMORIMI_USB_DASHBOARD="$PWD/$preview/source/experiments/c3-csi-live/main/index.
 python3 -m http.server 8080 --bind 127.0.0.1 --directory "$preview/site"
 ```
 
-PCで `http://127.0.0.1:8080/` を開き、ガイドへの移動と日英での相互リンクを確認します。HTTPでは手順4のスマホ用QRが表示されないため、PCでの照合を試します。[Cloudflare Pagesの転送](https://developers.cloudflare.com/pages/configuration/serving-pages/)で `.html` が省かれるので、HTTPSの公開先でも英語ガイド、ライセンス、スマホ用QRからの手順4を確認します。
+PCで `http://127.0.0.1:8080/` と `http://127.0.0.1:8080/en/` を開き、トップの表示と言語切り替えを確認します。HTTPでは手順4のスマホ用QRが表示されないため、PCでの照合を試します。Pythonの簡易サーバーは [Cloudflare Pagesの転送](https://developers.cloudflare.com/pages/configuration/serving-pages/)と拡張子の省略に対応しません。`/data/`、`/data/en/`、`/guide/en`、`/writer/licenses` へのリンクはPages相当の環境で確認します。
 
-Pythonの簡易サーバーは [`_headers` のルール](https://developers.cloudflare.com/pages/configuration/headers/) を適用しません。Wranglerがある場合は上記の簡易サーバーを止め、`wrangler pages dev "$preview/site" --ip 127.0.0.1 --local-protocol https` でローカル確認できます。公開先でもブラウザーの開発者ツールで `/guide/`、`/data/`、`/writer/`、`/writer/check.html` の転送後の応答を確認します。`Content-Security-Policy` に `frame-ancestors 'none'` があり、`Permissions-Policy` の `serial` と `clipboard-read` が上表のとおりかを確認してください。
+Pythonの簡易サーバーは [`_headers` のルール](https://developers.cloudflare.com/pages/configuration/headers/) を適用しません。Wranglerがある場合は上記の簡易サーバーを止め、`wrangler pages dev "$preview/site" --ip 127.0.0.1 --local-protocol https` でローカル確認できます。公開先でも `/` と `/en/` がそれぞれトップを表示すること、各6項目の「＋」から同じ言語のガイドの該当箇所へ進めることを確認します。`/guide/`、`/data/`、`/writer/`、`/writer/check.html` も含めてブラウザーの開発者ツールで最終応答を確認します。`Content-Security-Policy` に `frame-ancestors 'none'` があり、`Permissions-Policy` の `serial` と `clipboard-read` が上表のとおりかを確認してください。
 
 1. OSSサイトの紹介ページから書き込みページ、利用者ガイド、検証データを開きます。検証データの「横切り」と「動き」を切り替え、通知例から同じ言語の設定手順に進めることを確認します。書き込みページからガイドのWi-Fi設定とTelegram章を開けること、日英のガイドと書き込みページから同じライセンス一覧を開けること、一覧から原文と対応ソースを取得できることを確認します。
 2. 新品の対応基板で公開する組み合わせを確認します。設定済みの検証用基板では、USBで更新したあとに初期設定を促されず、保存したダミー設定で計測が再開することも確認します。C3／S3のUSB書き込み、スマホのQR、家庭Wi-Fiと直結での計測、ダミーの通知先へのテスト通知を、使った版と端末とともに記録します。[実機での確認範囲](development-status.md)

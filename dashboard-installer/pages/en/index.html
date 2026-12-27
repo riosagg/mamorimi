@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf7">
+  <meta name="description" content="Check in on family who live elsewhere. mamorimi uses home Wi-Fi to detect movement and can send Telegram alerts for activity or inactivity. No camera or microphone needed.">
+  <title>mamorimi | Check in on family with home Wi-Fi</title>
+  <link rel="alternate" hreflang="ja" href="/">
+  <link rel="alternate" hreflang="en" href="/en/">
+  <link rel="icon" href="/guide/brand/mamorimi-favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/guide/brand/mamorimi-touch.png">
+  <link rel="stylesheet" href="/home.css?v=1">
+  <script src="/home.js?v=1" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14M9 5H5c-.6 0-1 .4-1 1v13c0 .6.4 1 1 1h13c.6 0 1-.4 1-1v-4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+    <symbol id="sun" viewBox="0 0 36 36"><circle cx="18" cy="18" r="8.5" fill="currentColor" stroke="none"/><path d="m18 2 0 3.6M6.5 6.4l2.7 2.8M2 18h3.5m1.2 11.2 2.5-2.5M18 34v-3.5m11.6-1-2.8-2.7M34 18h-3.7m-.9-11.6-2.7 2.8" stroke-width="2.7"/></symbol>
+    <symbol id="sprig" viewBox="0 0 42 37">
+      <path d="M40 34C28 28 16 22 8 9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path fill="currentColor" stroke="none" d="M17 19C8 18 2 10 1 3c7 0 16 4 16 16ZM28 27C23 20 23 11 28 4c6 10 4 17 0 23ZM30 29C22 35 11 32 6 27c6-3 16-3 24 2Z"/>
+    </symbol>
+    <symbol id="plane" viewBox="0 0 40 40"><circle fill="#2b9fda" cx="20" cy="20" r="20"/>
+      <path fill="white" d="M9 19.6 29 11.5c1.2-.5 1.9.2 1.7 1.5l-3.2 15.7c-.2 1.1-1.1 1.6-2.1 1l-6.7-4.9c-.8-.6-.9-1.2-.1-1.9l7.1-6.7c.5-.5.1-.7-.4-.4L15 22.1c-.6.4-1.2.5-2 .3L9 21.2c-1.2-.4-1.2-1.1 0-1.6Z"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="#top"><img src="/guide/brand/mamorimi-logo.svg" alt="mamorimi" width="438" height="80"></a>
+      <nav id="navigation" aria-label="Main menu">
+        <a href="#examples">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#start">Get started</a>
+        <a href="/data/en/">Test results</a>
+        <a class="wide" href="/guide/en">User guide</a>
+        <a class="compact" href="/writer/?lang=en#install">USB installer (computer only)</a>
+        <a href="/" lang="ja" hreflang="ja">日本語</a>
+      </nav>
+      <a class="shortcut wide" href="/writer/?lang=en#install">USB installer <svg class="ico" aria-hidden="true"><use href="#ext"/></svg></a>
+      <a class="shortcut compact" href="/guide/en"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>User guide</a>
+      <button id="menu" type="button" aria-label="Open menu" aria-controls="navigation" aria-expanded="false" hidden><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-text">
+        <p class="pre"><svg aria-hidden="true" class="ico"><use href="#sun"/></svg>No camera or microphone needed</p>
+        <h1 id="headline">Check in on family<br> with home <span>Wi-Fi</span>.</h1>
+        <p class="lead">mamorimi is free software for families who live apart. Get an alert on your phone when it detects movement at home or when a set time passes with no activity.</p>
+        <div class="actions">
+          <a class="btn solid" href="#examples">See features <svg class="ico" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="btn outline" href="#start">Get started <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a>
+        </div>
+      </div>
+      <div class="morning">
+        <img class="paint" src="/assets/morning-magazine.webp" width="1448" height="1086" fetchpriority="high" alt="A woman walks past a Wi-Fi router with a mug in her hand.">
+        <a href="#examples" class="toast" aria-label="Sample alert at 7:12 am. Activity detected. See features.">
+          <svg aria-hidden="true" class="plane"><use href="#plane"/></svg>
+          <span><b>mamorimi</b><time datetime="07:12">7:12</time><span>Activity detected</span></span>
+          <svg class="glint" viewBox="0 0 36 35" aria-hidden="true"><path d="m5 13 3-10m8 16 11-12m-5 22 11-3"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section id="examples" class="examples band" aria-labelledby="examples-title">
+      <svg class="wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35C212 -16 420 49 735 28S1170 -13 1440 27V54H0Z"/></svg>
+      <div class="wrap">
+        <h2 class="center" id="examples-title"><svg class="ico" aria-hidden="true"><use href="#sprig"/></svg>What mamorimi can do<svg class="ico" aria-hidden="true"><use href="#sprig"/></svg></h2>
+        <p class="intro">Use Telegram to get alerts and check for recent activity while you’re away.</p>
+        <ul class="features">
+          <li id="first">
+            <details>
+              <summary class="cover">
+                <span class="spot" aria-hidden="true"></span>
+                <span class="caption"><strong id="first-title">Activity alerts</strong><span id="first-intro">Get one alert for the first walk down the hall each morning.</span></span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="story">
+                <section>
+                  <h4>When it helps</h4>
+                  <p>You’d like one alert when someone first walks from the bedroom to the living room in the morning.</p>
+                </section>
+                <section>
+                  <h4>How to set it up</h4>
+                  <ul>
+                    <li>Under “When activity is detected”, choose Crossing, Motion or Possible breathing.</li>
+                    <li>Set a count for each signal, such as one crossing or three motion detections.</li>
+                    <li>Choose “Once per period” and set the hours, for example from 6 am to noon.</li>
+                  </ul>
+                </section>
+                <section>
+                  <h4>Example of a Telegram alert</h4>
+                  <div class="message">
+                    <strong><svg aria-hidden="true"><use href="#plane"/></svg>mamorimi<time datetime="07:12">7:12</time></strong>
+                    <b>Activity detected</b>
+                    Schedule 06:00–12:00 (JST)<br>Crossing ×1 (last 07:12, observed 72 min)
+                  </div>
+                </section>
+                <a class="btn solid" href="/guide/en#activity-alert" aria-label="View setup guide for morning activity alerts"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>View setup guide <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a>
+              </div>
+            </details>
+          </li>
+          <li id="quiet">
+            <details>
+              <summary class="cover">
+                <span class="spot" aria-hidden="true"></span>
+                <span class="caption"><strong id="quiet-title">Inactivity alerts</strong><span id="quiet-intro">Get an alert after 24 hours without activity, or choose your own time limit.</span></span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="story">
+                <section>
+                  <h4>When it helps</h4>
+                  <p>You’d like a reminder to call if a whole day passes without any activity in a busy hallway.</p>
+                </section>
+                <section>
+                  <h4>How to set it up</h4>
+                  <ul>
+                    <li>Under “When there is no activity”, choose which signals to watch.</li>
+                    <li>Choose how long to wait. With “All day”, you can set any time from 1 minute to 72 hours.</li>
+                    <li>You’ll get one alert per stretch of inactivity.</li>
+                  </ul>
+                </section>
+                <section>
+                  <h4>Example of a Telegram alert</h4>
+                  <div class="message">
+                    <strong><svg aria-hidden="true"><use href="#plane"/></svg>mamorimi<time datetime="09:08">9:08</time></strong>
+                    <b>No activity detected</b>
+                    Schedule All day (JST)<br>Crossing, Motion · Inactive for 24 h 00 min
+                  </div>
+                  <small>The timer pauses if readings stop. If the gap lasts over 5 minutes, including recovery checks, the timer resets. The device can send an interruption alert once a day.</small>
+                </section>
+                <a class="btn solid" href="/guide/en#inactivity-alert" aria-label="View setup guide for inactivity alerts"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>View setup guide <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a>
+              </div>
+            </details>
+          </li>
+          <li id="status">
+            <details>
+              <summary class="cover">
+                <span class="spot" aria-hidden="true"></span>
+                <span class="caption"><strong id="status-title">Check in anytime</strong><span id="status-intro">See the past six hours of activity on your phone, wherever you are.</span></span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="story">
+                <section>
+                  <h4>When it helps</h4>
+                  <p>On your lunch break, you want to see if there’s been any activity at your parents’ home.</p>
+                </section>
+                <section>
+                  <h4>How to set it up</h4>
+                  <ul>
+                    <li>Tap “Check status” in Telegram for the past six hours of activity and your alert settings.</li>
+                    <li>Choose “Detailed” replies to see if the device is still monitoring.</li>
+                    <li>See the count and the approximate time of the last detection for each signal.</li>
+                  </ul>
+                </section>
+                <section>
+                  <h4>Example of a detailed reply</h4>
+                  <div class="message">
+                    <strong><svg aria-hidden="true"><use href="#plane"/></svg>mamorimi<time datetime="12:40">12:40</time></strong>
+                    <b>Detections in the past 6 hours</b>
+                    Crossing: 2 (last within the past hour)<br>Motion: 1 (last about 5 h ago)<br>Possible breathing: Insufficient data
+                  </div>
+                  <small>“Insufficient data” means there weren’t enough readings to tell whether there was activity.</small>
+                </section>
+                <a class="btn solid" href="/guide/en#telegram-status" aria-label="View setup guide for detailed status replies"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>View setup guide <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a>
+              </div>
+            </details>
+          </li>
+          <li id="schedule">
+            <details>
+              <summary class="cover">
+                <span class="spot" aria-hidden="true"></span>
+                <span class="caption"><strong id="schedule-title">Set your alert schedule</strong><span id="schedule-intro">Set monitoring hours, detection counts and the time between alerts.</span></span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="story">
+                <section>
+                  <h4>When it helps</h4>
+                  <p>You’d like fewer alerts at work and a summary of the day’s activity in the evening.</p>
+                </section>
+                <section>
+                  <h4>How to set it up</h4>
+                  <ul>
+                    <li>Choose monitoring hours and a daily pause. All times use Japan Standard Time (UTC+9).</li>
+                    <li>Get one alert or set a minimum gap before new activity can trigger another.</li>
+                    <li>Turn on the end-of-period report to get a summary.</li>
+                    <li>Use Travel mode to pause only inactivity alerts.</li>
+                  </ul>
+                </section>
+                <section>
+                  <h4>Example of a Telegram report</h4>
+                  <div class="message">
+                    <strong><svg aria-hidden="true"><use href="#plane"/></svg>mamorimi<time datetime="18:00">18:00</time></strong>
+                    <b>Scheduled summary</b>
+                    Schedule 09:00–18:00 (JST)<br>Crossing ×5 (last 17:32, observed 540 min)<br>Motion ×12 (last 17:45, observed 540 min)
+                  </div>
+                </section>
+                <a class="btn solid" href="/guide/en#notification-rules" aria-label="View setup guide for hours, repeat alerts and reports"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>View setup guide <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a>
+              </div>
+            </details>
+          </li>
+          <li id="family">
+            <details>
+              <summary class="cover">
+                <span class="spot" aria-hidden="true"></span>
+                <span class="caption"><strong id="family-title">Share alerts with family</strong><span id="family-intro">Send the same updates to everyone in a private Telegram group.</span></span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="story">
+                <section>
+                  <h4>When it helps</h4>
+                  <p>You and your siblings want to see the same updates and decide together who will call.</p>
+                </section>
+                <section>
+                  <h4>How to set it up</h4>
+                  <ul>
+                    <li>Share alerts and replies in a private Telegram group.</li>
+                    <li>Give up to four people access to the controls, including the person who registered the group.</li>
+                    <li>Keep settings changes off to allow status checks only.</li>
+                  </ul>
+                </section>
+                <section>
+                  <h4>Example of a family group alert</h4>
+                  <div class="message">
+                    <strong><svg aria-hidden="true"><use href="#plane"/></svg>mamorimi<time datetime="09:30">9:30</time></strong>
+                    <b>Activity detected</b>
+                    Schedule 06:00–12:00 (JST)<br>Motion ×3 (last 09:30, observed 210 min)
+                  </div>
+                  <small>Agree with the person you’re checking on about who should receive updates.</small>
+                </section>
+                <a class="btn solid" href="/guide/en#telegram-family" aria-label="View setup guide for private family groups"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>View setup guide <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a>
+              </div>
+            </details>
+          </li>
+          <li id="adjust">
+            <details>
+              <summary class="cover">
+                <span class="spot" aria-hidden="true"></span>
+                <span class="caption"><strong id="adjust-title">Adjust sensitivity</strong><span id="adjust-intro">Take a short walk to test the sensor and adjust it for the room.</span></span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="story">
+                <section>
+                  <h4>When it helps</h4>
+                  <p>You’ve just set up the device or moved it. You want to check that it picks up a walk through the doorway.</p>
+                </section>
+                <section>
+                  <h4>How to set it up</h4>
+                  <ul>
+                    <li>Run “Quick placement check” to compare an empty room with someone walking through it. It takes about five minutes.</li>
+                    <li>Review the suggested changes and save only the ones you want.</li>
+                    <li>Use the live graph to adjust sensitivity by hand.</li>
+                  </ul>
+                </section>
+                <section>
+                  <h4>Example from the dashboard</h4>
+                  <div class="settings-example">
+                    <b>Results</b>
+                    <div><span>Daily movement</span><strong>Increase sensitivity</strong></div>
+                    <div><span>Crossing</span><strong>Reduce sensitivity</strong></div>
+                  </div>
+                  <small>Only “Daily movement” is selected in this example.</small>
+                </section>
+                <a class="btn solid" href="/guide/en#placement-check" aria-label="View setup guide for placement and sensitivity"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>View setup guide <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a>
+              </div>
+            </details>
+          </li>
+        </ul>
+        <p class="note">Automatic alerts are off by default. Turn on the ones you want.</p>
+      </div>
+    </section>
+
+    <section id="how" class="wrap how" aria-labelledby="how-title">
+      <div class="how-copy">
+        <p class="label">How it works</p>
+        <h2 id="how-title">Choose a path your family uses every day.</h2>
+        <p>mamorimi runs on a small board called an ESP32. Connect it to your family member’s home Wi-Fi and place the board and router on opposite sides of the path. When someone walks between them, mamorimi picks up changes in the Wi-Fi signal.</p>
+        <p>Movement is easiest to detect near the dotted line. Walk through the doorway to test the spot, then adjust the sensitivity if needed.</p>
+      </div>
+      <figure>
+        <div class="map" role="img" aria-label="A dotted line runs from the ESP32 in Room A through the doorway to the Wi-Fi router in the living room. A person crosses the line in the living room.">
+          <img src="/guide/images/placement.svg" width="600" height="316" alt="">
+          <b class="board">ESP32</b><b class="router">Wi-Fi router</b>
+          <span class="room-a">Room A</span><span class="room-b">Room B</span><span class="living">Living room</span>
+        </div>
+        <figcaption><span>Wi-Fi signal path</span><span>Doorway</span></figcaption>
+      </figure>
+      <a class="btn outline" href="/data/en/">See test results <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a>
+    </section>
+
+    <section id="start" class="band start" aria-labelledby="start-title">
+      <svg class="wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 31Q158 1 464 25T1056 21T1440 22V54H0Z"/></svg>
+      <div class="wrap">
+        <h2 class="center" id="start-title"><svg class="ico" aria-hidden="true"><use href="#sprig"/></svg>What you’ll need<svg class="ico" aria-hidden="true"><use href="#sprig"/></svg></h2>
+        <p class="intro">The software is free, with no monthly fee. You cover the hardware and internet costs.</p>
+        <ul class="kit">
+          <li>
+            <svg viewBox="0 0 104 74" aria-hidden="true">
+              <g transform="rotate(-9 52 37)"><rect x="15" y="11" width="79" height="51" rx="7" fill="#488869"/><rect x="15" y="8" width="79" height="51" rx="7" fill="#7bb493"/><path stroke="#fff7cd" stroke-width="5" stroke-dasharray="1 8" d="M22 15h66m-66 37h66"/><path d="M32 24v19h12V24z" fill="#285843"/><path d="M34 33H25m26-7h-6m7 12h-8"/><rect x="52" y="20" width="30" height="26" rx="2" fill="#f7f8de"/><path d="M59 27h15m-15 5h10"/><rect x="7" y="24" width="18" height="18" rx="3" fill="#ffedc1"/></g>
+            </svg>
+            <h3>ESP32 and USB power</h3><p>We recommend an ESP32-C3 with at least 4 MB of flash memory. Support for the ESP32-S3 is experimental.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 104 74" aria-hidden="true"><rect x="12" y="8" width="72" height="48" rx="4" fill="#b8d8c7"/><path d="M18 14h60v36H18Z" fill="#fffdf2"/><path d="m12 56-9 6q-1 4 4 4h82q5 0 4-4l-9-6Z" fill="#98bfa6"/><path d="M39 60h18M96 56c8 0 7-11-1-11H83"/><g transform="rotate(12 86 37)"><rect x="76" y="30" width="20" height="13" rx="2" fill="#f7b755"/><path d="M89 29v14"/></g><path d="M42 24l-9 8 9 7m13-15 9 8-9 7" stroke="#549473"/></svg>
+            <h3>Computer and USB cable</h3><p>Connect the board with a USB data cable. Open the installer in Chrome or Edge to install mamorimi.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 104 74" aria-hidden="true"><path d="M10 45V23m54 22V23" stroke-width="4"/><rect x="4" y="44" width="67" height="19" rx="5" fill="#f7c470"/><path d="M15 53h1m7 0h1m7 0h1m17 0h10" stroke-width="3"/><path d="M18 17q19-16 38 0M24 24q13-11 26 0M31 31q6-5 12 0m-6 6v0" stroke-width="3.5"/><g transform="rotate(7 84 39)"><rect x="68" y="10" width="31" height="56" rx="5" fill="#9ac6a8"/><path d="M72 16h23v41H72z" fill="#fffdf2"/><path d="M82 61h4"/></g></svg>
+            <h3>Home Wi-Fi and a phone</h3><p>The board needs 2.4 GHz Wi-Fi where you set it up. For alerts, you’ll also need internet access and Telegram.</p>
+          </li>
+        </ul>
+        <div class="actions">
+          <a class="btn solid" href="/guide/en"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>Read the user guide</a>
+          <a class="btn outline" href="/writer/?lang=en#install">Open USB installer <svg class="ico" aria-hidden="true"><use href="#ext"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap about" aria-labelledby="about-title">
+      <h2 id="about-title">Before you get started</h2>
+      <details><summary>What information leaves the home?</summary><p>mamorimi analyses Wi-Fi signals on the ESP32. It doesn’t record video or audio. If you use Telegram, the alerts you choose and replies to status checks go to your registered chat. Agree on what to share with your family before you set it up.</p></details>
+      <details><summary>How do Crossing, Motion and Possible breathing differ?</summary><p>Crossing looks for changes in the Wi-Fi signal as someone passes between the router and the board. Motion picks up movement nearby. A single movement can trigger both.</p><p>Possible breathing means the signal changed in a rhythm similar to breathing. It can’t tell you whether someone is breathing.</p></details>
+      <details open><summary>Can mamorimi tell me if someone is safe?</summary><p>No. It can miss movement or detect activity in an empty room. Power cuts or connection problems can also prevent alerts from reaching you. Make sure you can also reach your family or call for help by phone.</p></details>
+      <details><summary>Where can I find the source code?</summary><p>mamorimi is open source. You can browse the code and its history on <a href="https://github.com/riosagg/mamorimi">GitHub</a>.</p></details>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="/guide/brand/mamorimi-logo.svg" width="438" height="80" alt="mamorimi, back to top"></a>
+      <a class="version" href="https://github.com/riosagg/mamorimi/releases/tag/v0.1.2">v0.1.2 pre-release</a>
+      <nav aria-label="Related links"><a href="/guide/en">User guide</a><a href="/" lang="ja" hreflang="ja">日本語</a><a href="https://github.com/riosagg/mamorimi">GitHub</a><a href="/writer/licenses">Licenses</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

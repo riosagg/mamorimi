@@ -19,7 +19,7 @@
 
 ## ホームページに載せる
 
-Cloudflare Pagesでは、[一括ZIP](../docs/publication.md#usb専用の初回配布版を作る)の中身をサイトのルートに置きます。トップから日本語ガイドの `/guide/` に進み、ページ上部から英語版に移動できます。`/writer/` と `/guide/` の相対リンクを使うので、両方を同時に更新します。別サイトに分ける場合だけ、[公開URLを指定](../docs/publication.md#公開urlを指定する)して個別ZIPを作ります。
+Cloudflare Pagesでは、[一括ZIP](../docs/publication.md#usb専用の初回配布版を作る)の中身をサイトのルートに置きます。日本語トップ `/` からは `/guide/`、英語トップ `/en/` からは `/guide/en` に進めます。各機能の「＋」を開くと、同じ言語の設定手順に直接移動できます。トップ、`/writer/`、`/guide/` を同時に更新します。別サイトに分ける場合だけ、[公開URLを指定](../docs/publication.md#公開urlを指定する)して個別ZIPを作ります。
 
 書き込みページからWi-Fi設定とTelegramの章を開けることを確認します。日英の目次から[本体のUSB更新](index.html#firmware-update)に進み、更新のリンクが書き込みページの `#usb-update` を開くこと、ページ下部から同じ配布版のライセンス一覧を開けることも確認します。
 

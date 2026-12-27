@@ -8,7 +8,9 @@ mamorimi is free, open-source software that helps you check in on family members
 
 [Setup guide](https://mamorimi.tooluu.co.uk/guide/en) · [USB installer](https://mamorimi.tooluu.co.uk/writer/?lang=en#install) · [Placement and test results](https://mamorimi.tooluu.co.uk/data/en/)
 
-**v0.1.1 pre-release · USB build `usb-20261221-01`** · [Release files](https://github.com/riosagg/mamorimi/releases/tag/v0.1.1) · [Release notes and board tests (Japanese)](docs/releases/v0.1.1.md) · [Licenses and corresponding source](https://mamorimi.tooluu.co.uk/writer/licenses)
+**v0.1.2 pre-release · USB build `usb-20261226-01`** · [Release files](https://github.com/riosagg/mamorimi/releases/tag/v0.1.2) · [Release notes and board tests (Japanese)](docs/releases/v0.1.2.md) · [Licenses and corresponding source](https://mamorimi.tooluu.co.uk/writer/licenses)
+
+Version 0.1.2 fixes an issue that could stall setup on the ESP32-C3 after flashing over USB, before the QR code appeared. Detection and notification rules are unchanged.
 
 ## What can I do with mamorimi?
 
@@ -27,12 +29,14 @@ For best results, place the ESP32 and router on opposite sides of a path people 
 
 You’ll need a supported board with at least 4 MiB of flash memory, a USB data cable, a computer running Chrome or Edge, and a phone. For Telegram alerts, the ESP32 needs a 2.4 GHz Wi-Fi network with internet access.
 
-| Board | What we tested in v0.1.1 |
+| Board | What we tested in v0.1.2 |
 | --- | --- |
-| **ESP32-C3 (recommended)** | We built the firmware and ran simulated USB tests. The physical C3 tests for settings retention, Wi-Fi reconnection and Telegram alerts used [v0.1](docs/releases/v0.1.md). |
+| **ESP32-C3 (recommended)** | We updated a configured C3 from v0.1 over USB. It kept its settings, reconnected to Wi-Fi and resumed sensing. We also confirmed that we could sign in on a phone and receive a reply from the Telegram bot. |
 | **ESP32-S3 (experimental)** | We built the firmware and ran simulated USB tests. We haven’t tested this release on a physical S3. |
 
-See the [v0.1.1 test records (Japanese)](docs/development-status.md#v011-開発版の互換性確認). If your router supports it, use a [guest network](https://mamorimi.tooluu.co.uk/guide/en#guest-wifi) isolated from your main network. To open the dashboard, your phone must be on the same network as the ESP32, and the router must allow the two devices to communicate.
+We used `esptool` for the C3 update. We haven’t tested browser-based flashing or first-time setup on a physical board with this release. [Test details (Japanese)](docs/releases/v0.1.2.md#確認した範囲)
+
+If your router supports it, use a [guest network](https://mamorimi.tooluu.co.uk/guide/en#guest-wifi) isolated from your main network. To open the dashboard, your phone must be on the same network as the ESP32, and the router must allow the two devices to communicate.
 
 ### Install and verify the device
 

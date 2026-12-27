@@ -8,7 +8,9 @@ mamorimiは、カメラやマイクを使わずに、離れて暮らす家族を
 
 [セットアップガイド](https://mamorimi.tooluu.co.uk/guide/) · [PCでUSB書き込み](https://mamorimi.tooluu.co.uk/writer/) · [設置例と検証データ](https://mamorimi.tooluu.co.uk/data/) · [English guide](https://mamorimi.tooluu.co.uk/guide/en)
 
-**v0.1.1 試験公開版 · USB版 `usb-20261221-01`**　[配布ファイル](https://github.com/riosagg/mamorimi/releases/tag/v0.1.1) · [リリースノートと機種別の確認状況](docs/releases/v0.1.1.md) · [ライセンスと対応ソース](https://mamorimi.tooluu.co.uk/writer/licenses)
+**v0.1.2 試験公開版 · USB版 `usb-20261226-01`**　[配布ファイル](https://github.com/riosagg/mamorimi/releases/tag/v0.1.2) · [リリースノートと機種別の確認状況](docs/releases/v0.1.2.md) · [ライセンスと対応ソース](https://mamorimi.tooluu.co.uk/writer/licenses)
+
+v0.1.2では、ESP32-C3でUSB書き込み後に初期設定が進まず、QRコードが表示されないことがある問題を修正しました。検知方法と通知条件はこれまでと同じです。
 
 ## どんなことができる？
 
@@ -23,7 +25,12 @@ Wi-FiルーターとESP32を結ぶ線の近くを通ると、動きに反応し�
 
 ESP32-C3またはESP32-S3の対応基板（フラッシュメモリ4 MiB以上）、データ通信対応のUSBケーブル、ChromeかEdgeを使えるPC、スマホを用意します。Telegram通知を使う場合は、インターネットにつながる家庭の2.4 GHz Wi-Fiを用意します。
 
-初めて使う方には **ESP32-C3** をおすすめします。**ESP32-S3は試験対応**です。v0.1.1では両機種のビルドと模擬USB試験を行いました。この版の実機での導入・更新は未確認です。C3で設定を残した更新、Wi-Fi再接続、Telegramの中断通知を確認したのは[前回のv0.1](docs/releases/v0.1.md)です。
+| 機種 | v0.1.2で確認したこと |
+| --- | --- |
+| **ESP32-C3（おすすめ）** | 設定済みの実機をv0.1からUSBで更新しました。設定を引き継ぎ、Wi-Fiへの再接続、計測の再開、スマホでのログイン、Telegramの返信を確認しました。 |
+| **ESP32-S3（試験対応）** | ビルドと模擬USB試験を行いました。実機では未確認です。 |
+
+C3の実機試験には `esptool` を使いました。今回の配布版では、ブラウザーからの書き込みと初回セットアップは実機で試していません。[試験の詳細](docs/releases/v0.1.2.md#確認した範囲)
 
 ルーターが対応していれば、**家庭内の機器と分離できるゲストWi-Fi**をおすすめします。ダッシュボードを開くときは、スマホも本体と同じゲストWi-Fiにつなぎます。[ゲストWi-Fiの設定と確認](https://mamorimi.tooluu.co.uk/guide/#guest-wifi)
 

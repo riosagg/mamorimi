@@ -2,6 +2,7 @@
 
 PCのChrome／EdgeからC3／S3にUSBで書き込み、更新もできる静的サイトです。新規導入では本体専用のQRを表示し、設定を引き継いだ更新ではダッシュボードを開き直すよう案内します。ページとファームウェアは同じサイトから配信します。
 
+- Cloudflare Pages用の一括ZIPには、[日本語トップ](pages/index.html)と[英語トップ](pages/en/index.html)が入ります。共有のCSS、JavaScript、イラストは `pages/` にあり、ロゴと設置図は `guide/` のものを使います。配布対象のファイルを追加するときは[作成ツール](../tools/build-public-release.py)の `PAGES_SOURCE` も更新します。
 - `site/index.html` と `site/assets/site.css` はページと表示スタイルです。
 - `site/licenses.html` は配布版のライセンス一覧のひな形です。配布物の組み立て時に、第三者の表示から部品の版と原文へのリンクを入れます。
 - `site/assets/ui.js` は表示、言語切り替え、USB操作の進行、QRの描画を担当します。

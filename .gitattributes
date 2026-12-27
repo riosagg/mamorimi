@@ -28,6 +28,7 @@
 *.elf   binary
 *.png   binary
 *.jpg   binary
+*.webp  binary
 *.svg   text eol=lf
 
 # Preserve upstream license bytes for licenses/manifest.json SHA-256.

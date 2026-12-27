@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240"
+     fill="none" stroke="#244f39" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- SPDX-License-Identifier: MIT. Six 120 × 120 illustrations in the order of the feature list. -->
+  <!-- Walking past -->
+  <g>
+    <path fill="#d2dfd1" stroke="none" d="M48 19C51 9 66 6 72 18Q82 32 63 34L52 23Z"/>
+    <path d="M47 20C50 8 67 6 73 18Q81 33 63 34M53 16Q56 23 65 24Q68 29 61 30L63 35"/>
+    <path d="M49 19L46 24Q45 25 48 26Q48 34 54 32L55 36"/>
+    <circle fill="#244f39" stroke="none" cx="51.5" cy="22.5" r="1.45"/>
+    <path d="M63 78L77 96L91 89L72 63M55 62L36 92L49 99L68 70"/>
+    <path d="M39 94L36 98Q29 94 25 99Q24 102 44 108L48 99M80 96L82 100Q73 102 75 107Q78 110 96 100L89 91"/>
+    <path fill="#f8a264" stroke="none" d="M55 36L64 33Q73 35 74 50L76 68Q57 67 48 62L52 47Z"/>
+    <path d="M53 40Q56 36 64 33Q72 34 74 50L76 67Q61 68 48 62L50 54M57 37L55 43M64 44Q66 63 45 51L48 44L58 48"/>
+    <path fill="#fffefa" d="M33 39L44 39L44 47Q42 50 34 48Z"/>
+    <path d="M44 41Q51 42 47 46M45 51Q39 53 37 49"/>
+    <path d="M86 45L96 43M85 53L91 54"/>
+  </g>
+
+  <!-- An empty chair and the passing time -->
+  <g transform="translate(120)">
+    <circle fill="#fffefa" cx="88" cy="33" r="20"/>
+    <path fill="#f8a264" stroke="none" d="M88 18A15 15 0 0 1 101 40.5L88 33Z"/>
+    <path d="M88 21V33L97 38"/>
+    <path d="M22 60L21 50Q20 35 32 34Q45 33 54 34Q64 35 66 51L67 60"/>
+    <path fill="#f8a264" d="M34 66Q34 60 29 54Q28 49 32 48L46 45Q51 44 51 48L55 66"/>
+    <path fill="#d2dfd1" stroke="none" d="M22 80L73 79V89H22Z"/>
+    <path fill="#fffefa" d="M28 78V73Q28 66 37 66Q51 65 57 66Q63 66 63 73V78Z"/>
+    <path d="M28 78L28 66C28 57 12 56 12 67L15 84Q16 90 22 90H69Q76 90 77 83L79 68C80 57 63 57 63 67L63 78H31"/>
+    <path d="M23 91L21 101M68 90L70 101"/>
+  </g>
+
+  <!-- A message on the phone -->
+  <g transform="translate(240)">
+    <g transform="rotate(-9 47 60)">
+      <rect fill="#fffefa" x="22" y="20" width="50" height="84" rx="9"/>
+      <path d="M41 28H53M42 96H52"/>
+      <path fill="#d2dfd1" stroke="none" d="M30 67H61V82H39L31 87Z"/>
+      <path d="M37 73H48M37 80H55"/>
+    </g>
+    <path fill="#f8a264" stroke="none" d="M60 21Q54 22 54 30L55 47Q55 53 62 54H68L65 65L81 54H98Q105 54 105 45L104 28Q104 20 96 20Z"/>
+    <path d="M87 18H61Q52 18 52 27V44Q52 52 60 52H65L62 64L79 52H95Q103 52 103 44V27Q103 19 95 18"/>
+    <g fill="#244f39" stroke="none">
+      <circle cx="67" cy="35" r="2.4"/><circle cx="77.5" cy="35" r="2.4"/><circle cx="88" cy="35" r="2.4"/>
+    </g>
+  </g>
+
+  <!-- Notification schedule -->
+  <g transform="translate(0 120)">
+    <rect fill="#fffefa" x="35" y="24" width="68" height="65" rx="8"/>
+    <path fill="#d2dfd1" stroke="none" d="M37 41V32Q37 26 43 26H95Q101 26 101 32V41Z"/>
+    <path d="M36 42H102M52 17V31M85 17V31M65 55H71M83 55H89M65 68H71M83 68H89"/>
+    <g transform="rotate(-13 39 73)">
+      <circle fill="#fffefa" cx="38" cy="91" r="8"/>
+      <path fill="#fffefa" d="M33 48V45Q33 38 39 39Q45 39 44 48"/>
+      <path fill="#f8a264" d="M37 47C16 48 24 74 13 83Q9 89 17 89L60 89Q67 89 63 83C52 74 62 47 37 47Z"/>
+      <path d="M32 58Q29 60 29 65"/>
+    </g>
+    <path d="M12 57L7 54M19 48L15 41"/>
+  </g>
+
+  <!-- Two family members -->
+  <g transform="translate(120 120)">
+    <path fill="#f8a264" stroke="none" d="M18 96Q19 77 31 74Q38 83 47 74Q61 77 62 98Z"/>
+    <path fill="#d2dfd1" stroke="none" d="M61 96Q63 77 75 74Q82 83 89 74Q103 76 104 96Z"/>
+    <path fill="#fffefa" d="M24 51Q26 69 38 69Q53 69 53 48L42 40Z"/>
+    <path d="M24 58C12 43 27 28 39 31Q49 31 53 36Q57 41 53 50Q46 48 42 41Q35 51 24 51"/>
+    <path d="M34 69L33 74Q41 83 47 74L46 67M32 74Q16 76 16 97M48 74Q60 78 61 96M27 90V97"/>
+    <path fill="#fffefa" d="M68 50Q68 71 83 70Q97 68 96 50L81 41Z"/>
+    <path d="M70 72Q58 72 63 61C67 55 59 33 82 33Q99 33 99 53C99 62 108 69 96 72M69 50Q77 49 80 42Q85 51 95 52"/>
+    <path d="M77 69L76 75Q81 82 89 75L88 69M75 75Q67 76 63 84M90 75Q105 78 105 97M94 90V97"/>
+    <path d="M38 61Q40 63 43 61M78 61Q81 64 84 61" stroke-width="2"/>
+    <g fill="#244f39" stroke="none">
+      <circle cx="35" cy="54" r="1.7"/><circle cx="46" cy="54" r="1.7"/>
+      <circle cx="75" cy="54" r="1.7"/><circle cx="86" cy="54" r="1.7"/>
+    </g>
+    <path fill="#f8a264" stroke="none" d="M60 31Q44 20 52 15Q56 12 60 17Q67 10 70 17Q72 23 60 31"/>
+  </g>
+
+  <!-- Sensitivity at home -->
+  <g transform="translate(240 120)">
+    <path fill="#f8a264" stroke="none" d="M10 54L57 15Q60 13 63 15L108 53L101 62L60 28L18 62Z"/>
+    <path d="M11 53L56 15Q60 12 64 15L109 53M18 61L60 27L102 61M24 56V94Q24 101 32 101H65M76 101H89Q96 101 96 94V57"/>
+    <path d="M39 60H81M39 81H81"/>
+    <circle fill="#d2dfd1" cx="52" cy="60" r="6.5"/>
+    <circle fill="#f8a264" cx="70" cy="81" r="6.5"/>
+  </g>
+</svg>

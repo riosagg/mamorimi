@@ -1622,8 +1622,15 @@ static void capture_loop(void)
 
 static void open_user_storage(void)
 {
+#if CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG
+    // The default USB Serial/JTAG backend polls the hardware FIFO without
+    // waiting. In IDF 5.5.7, setting O_NONBLOCK skips that poll and checks
+    // only the RX ring buffer of the optional driver, which we don't install.
+    console_enabled = true;
+#else
     int flags = fcntl(STDIN_FILENO, F_GETFL);
     console_enabled = flags >= 0 && fcntl(STDIN_FILENO, F_SETFL, flags | O_NONBLOCK) == 0;
+#endif
     for (;;) {
         nvs_handle_t identity;
         storage_check_requested = false;

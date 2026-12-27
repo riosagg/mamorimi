@@ -58,6 +58,10 @@ GUIDE_EN_IMAGES = (
 )
 GUIDE_PAGES = ("index.html", "en.html")
 DATA_PAGES = ("data.html", "data-en.html")
+PAGES_SOURCE = (
+    "index.html", "en/index.html", "404.html", "_redirects", "_headers",
+    "home.css", "home.js", "assets/morning-magazine.webp", "assets/feature-lines.svg",
+)
 GUIDE_SOURCE = (
     *GUIDE_PAGES, *BRAND_FILES, "guide.css", "guide.js", "LICENSE", "IMAGE_NOTICES.txt",
     *DATA_PAGES, "data.css", "day.js", "data.js", "images/placement.svg",
@@ -585,7 +589,7 @@ def release_archives(writing, guide, tag, *, cloudflare_pages=False):
     }
     if cloudflare_pages:
         # Keep the two directories identical to the standalone ZIPs, including their checksums.
-        site = load_source(INSTALLER / "pages", ("index.html", "404.html", "_redirects", "_headers"))
+        site = load_source(INSTALLER / "pages", PAGES_SOURCE)
         for folder, contents in (("writer", writing), ("guide", guide)):
             site.update({f"{folder}/{name}": data for name, data in contents.items()})
             site[f"{folder}/SHA256SUMS"] = checksums(contents)
@@ -599,7 +603,7 @@ def main():
     parser.add_argument("candidate", type=Path, help="pinned dashboard RC ZIP")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--cloudflare-pages", action="store_true",
-                        help="also package the USB installer and guide together at /writer/ and /guide/")
+                        help="also package the Japanese and English homepages, USB installer and guides for Pages")
     parser.add_argument("--local-update", metavar="ota-YYYYMMDD-NN", help="opt in to the separate phone-update test build")
     parser.add_argument("--signing-key", type=Path, help="RSA-3072 signing key for --local-update only")
     parser.add_argument("--installer-url", type=https_url, help="public USB writing page")
