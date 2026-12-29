@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 
 import md5 from "js-md5";
 
@@ -79,4 +84,52 @@ test("the former full-flash G0 factory gives only its last six erased sectors to
   assert.deepEqual(updated, parsePartitionTable(release.table));
   assert.deepEqual(updated.slice(0, 2), parsePartitionTable(original).slice(0, 2));
   assert.throws(() => planInstallation(table([...base, factory(0x3ed000)]), release));
+});
+
+test("the packaged installer ships both esp-flasher-stub licenses and their notice", t => {
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  const tmp = mkdtempSync(join(tmpdir(), "mamorimi-installer-"));
+  t.after(() => rmSync(tmp, { recursive: true, force: true }));
+  const out = join(tmp, "dist");
+  // Exercise the real build in an empty directory without requiring ESP-IDF.
+  function fixture(chip) {
+    const dir = join(tmp, String(chip));
+    mkdirSync(join(dir, "bootloader"), { recursive: true });
+    mkdirSync(join(dir, "partition_table"));
+    const image = Buffer.alloc(36);
+    image[0] = 0xe9;
+    image[1] = 1;
+    image.writeUInt16LE(chip, 12);
+    image.writeUInt32LE(0x40370000, 4); // Entry point in the single RAM segment.
+    image.writeUInt32LE(0x40370000, 24);
+    image.writeUInt32LE(4, 28);
+    writeFileSync(join(dir, "bootloader/bootloader.bin"), image);
+    writeFileSync(join(dir, "partition_table/partition-table.bin"), release.table);
+    writeFileSync(join(dir, "mamorimi_g0.bin"), image);
+    writeFileSync(join(dir, "mimamori_provisioner.bin"), image);
+    return dir;
+  }
+  const c3 = fixture(5), s3 = fixture(9);
+  execFileSync(process.execPath, ["build.mjs", c3, c3, s3, s3], {
+    cwd: root, env: { ...process.env, MAMORIMI_INSTALLER_OUT: out },
+  });
+
+  const packaged = name => readFileSync(join(out, name));
+  const lock = JSON.parse(packaged("installer-dependencies.json"));
+  const stub = lock.packages["node_modules/esp-flasher-stub"];
+  const section = packaged("THIRD_PARTY_NOTICES").toString().split("\n## G0/G2の書き込みページ\n")[1];
+  assert.ok(section, "missing G0/G2 notices");
+  for (const kind of ["APACHE", "MIT"]) {
+    const file = `licenses/esp-flasher-stub-${kind}.txt`;
+    const original = readFileSync(join(root, "node_modules/esp-flasher-stub", `LICENSE-${kind}`));
+    assert.ok(original.length && packaged(file).equals(original), `not a verbatim copy: ${file}`);
+    assert.ok(section.includes(file), `missing notice for ${file}`);
+  }
+  assert.ok(section.includes(`[esp-flasher-stub ${stub.version}]`), "wrong stub version");
+  assert.ok(section.includes(stub.license), "wrong stub license expression");
+  const mit = packaged("licenses/esp-flasher-stub-MIT.txt").toString();
+  const copyright = mit.split(/\r?\n/).find(line => line.startsWith("Copyright "));
+  assert.ok(copyright && section.includes(copyright), "missing stub copyright");
+  assert.ok(section.includes(`https://github.com/espressif/esp-flasher-stub/tree/v${stub.version}`),
+    "wrong stub source URL");
 });

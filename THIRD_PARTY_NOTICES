@@ -57,4 +57,11 @@ ESP-IDF v5.5.7: 90072eb93770b5edeea9fe97456a240fc71645fd。mDNS: 1.15.1、compon
 
 ## G0/G2の書き込みページ
 
-G0/G2の書き込みサイトにはesptool-js、js-md5、qrcode-generator、atob-lite、pakoが含まれる。版とライセンスはソースの installer/package-lock.json（サイトでは installer-dependencies.json）に記載する。ビルド時に各ライセンスとpakoのzlib由来の表示をサイトの licenses/ に同梱する。
+G0/G2の書き込みページには、esptool-js、js-md5、qrcode-generator、atob-lite、pako、esp-flasher-stubが含まれます。各部品の版とライセンスは `installer/package-lock.json`（配布物では `installer-dependencies.json`）に記載しています。ライセンス原文とpakoのzlib由来の表示は `licenses/` に同梱します。
+
+[esp-flasher-stub 1.5.0](https://github.com/espressif/esp-flasher-stub/tree/v1.5.0) は、esptool-jsが書き込み時にESP32のRAM上で実行する補助プログラムです。ライセンスは `Apache-2.0 OR MIT` です。
+
+Copyright (c) 2025 Espressif Systems (Shanghai) CO LTD
+
+- Apache License 2.0 原文 `licenses/esp-flasher-stub-APACHE.txt`
+- MIT License 原文 `licenses/esp-flasher-stub-MIT.txt`
