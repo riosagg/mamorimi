@@ -9,7 +9,7 @@ import { planInstallation, SECTOR_SIZE } from "./src/flash-layout.js";
 import { ramImage, TARGETS } from "./src/firmware.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const out = join(root, "dist");
+const out = process.env.MAMORIMI_INSTALLER_OUT || join(root, "dist");
 const [c3App, c3Ram, s3App, s3Ram, ...extra] = process.argv.slice(2);
 if (!s3Ram || extra.length) {
   throw new Error("Usage: npm run build -- C3_APP_BUILD C3_RAM_BUILD S3_APP_BUILD S3_RAM_BUILD");
@@ -79,6 +79,9 @@ await Promise.all([
   copyFile(join(root, "index.html"), join(out, "index.html")),
   copyFile(join(root, "style.css"), join(out, "style.css")),
   copyFile(join(root, "qrcode-license.txt"), join(out, "licenses", "qrcode-generator.txt")),
+  ...["APACHE", "MIT"].map(kind =>
+    copyFile(join(root, "node_modules/esp-flasher-stub", `LICENSE-${kind}`),
+      join(out, "licenses", `esp-flasher-stub-${kind}.txt`))),
   ...Object.entries(licenses).map(([pkg, license]) =>
     copyFile(join(root, "node_modules", pkg, license), join(out, "licenses", `${pkg}.txt`))),
 ]);
